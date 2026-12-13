@@ -122,12 +122,18 @@ The writer's account and project are theirs; Semipress doesn't host anything for
 Walk through, one screen at a time, asking them to tell you when each is done:
 
 1. Go to https://supabase.com, choose **Start your project**, and sign up.
-2. Create a **New project**. Name it after the publication. Choose a **database
-   password**: have them make a long one using **letters and numbers only** (symbols
-   like @ or # break the connection string later) and **save it in their password
-   manager (or a note)**, because they'll need it in a minute and Supabase won't
-   show it again. Choose the region closest to them. Create it and wait about two
-   minutes until it says it's ready.
+2. Create a **New project**. Name it after the publication. For the **database
+   password**, click **Generate a password** and let Supabase make it (don't type
+   one yourself). Have them **copy it into their password manager or a note
+   straight away**, because they'll need it in stage 4 and Supabase won't show it
+   again. Choose the region closest to them.
+   - **Leave the data access options as they are.** The site reads its published
+     posts through Supabase's Data API, so **Enable Data API must stay on**
+     (it's on by default). Automatic row-level security on new tables is fine to
+     leave on. Letting Supabase **grant API access to new tables automatically**
+     must also stay on: without it the site can't read its own posts. If any of
+     these look different from what's described, ask what they see; don't guess.
+   - Then create the project and wait about two minutes until it says it's ready.
 3. Leave that tab open. They'll copy three things from it in stage 4.
 
 ## Stage 4: the secrets, typed by the writer
