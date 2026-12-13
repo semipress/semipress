@@ -39,7 +39,8 @@ They need only a Mac, a Supabase account and Claude. Setup is for macOS; if
 ## The folders
 
 Everything lives in one **home folder** (the folder Claude Code is open in). The
-writer makes it themselves, named after their publication (for example
+writer makes it themselves in their **home folder** (not Documents or Desktop,
+which are often synced to iCloud), named after their publication (for example
 `The Quiet Desk`), so don't rename it. If they named it something else, that's fine too.
 
 ```
@@ -75,7 +76,8 @@ Check `git --version` and `node --version`.
 - **Node.js** must be 22.9 or newer. If it's missing or older: ask the writer to go
   to https://nodejs.org, download the macOS installer (the "LTS" one) and run it,
   clicking through. Then they must **close Claude Code and open it again in this
-  same folder** so it can find the new Node, and say "continue setting up
+  same folder** (in Terminal: type `/exit`, then `claude` again; in an editor such
+  as VS Code: close the Claude session and start a new one in the same folder) so it can find the new Node, and say "continue setting up
   Semipress". (Say this clearly: it's the one thing that confuses people.)
 
 ## Stage 2: get Semipress, and set up the safety files
@@ -90,8 +92,9 @@ Check `git --version` and `node --version`.
    diagrams into pictures. Tell them it's safe to wait).
 4. Back in the home folder: `cp -Rn semipress/setup/home/. .` This adds a `.claude/`
    safety setting and a `CLAUDE.md` of notes. (`-n` never overwrites; if it says some files already exist, that's fine.)
-5. **Ask the writer to restart Claude Code in this same folder** (type `/exit`,
-   then run `claude` again) so the safety setting is active before any secret goes
+5. **Ask the writer to restart Claude Code in this same folder** (in Terminal: type `/exit`,
+   then `claude` again; in an editor such as VS Code: start a new Claude session in
+   the same folder; if they can't tell, ask what they're using) so the safety setting is active before any secret goes
    into a file, and to say "continue setting up Semipress". Explain why in one
    sentence: "this makes sure I can't read the files where your keys will live."
 

@@ -18,9 +18,14 @@ You don't need a technical background. You need a Mac, a free
 [Supabase](https://supabase.com) account (it holds your site's published copy,
 and it's yours) and [Claude Code](https://claude.com/claude-code).
 
-1. Make an empty folder named after your publication, for example `The Quiet Desk`
-   in your Documents. Everything for your publication will live in it.
-2. Open Claude Code in that folder.
+1. Make an empty folder named after your publication, for example `The Quiet Desk`,
+   in your **home folder** (the one named after you in Finder's sidebar), not in
+   Documents or Desktop: those are often synced to iCloud, which doesn't suit a
+   folder full of software. Everything for your publication will live in it.
+2. Open Claude Code in that folder. In Terminal (Cmd+Space, type "Terminal"), type
+   `cd ~/"The Quiet Desk"` (with your folder's name, in quotes), press Enter, then
+   type `claude` and press Enter. If you use Claude Code inside an editor such as
+   VS Code, open the folder there instead (File, then Open Folder).
 3. Paste this and press Enter:
 
 > I'm a writer, not a developer, and I want to set up Semipress, an open-source
