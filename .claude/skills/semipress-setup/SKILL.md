@@ -73,11 +73,22 @@ Check `git --version` and `node --version`.
 
 - **Git missing:** run `xcode-select --install`. A window appears; the writer
   clicks Install and waits a few minutes. Then check again.
-- **Node.js** must be 22.9 or newer. If it's missing or older: ask the writer to go
-  to https://nodejs.org, download the macOS installer (the "LTS" one) and run it,
-  clicking through. Then they must **close Claude Code and open it again in this
+- **Node.js** must be 22.9 or newer. If it's missing or older, **download the
+  installer for them**; don't send them to the nodejs.org download page, which asks
+  them to choose a chip type (x64 or ARM64) that most people don't know. The
+  macOS `.pkg` installer works on every Mac:
+  ```
+  pkg=$(curl -fsSL https://nodejs.org/dist/latest-v24.x/ | grep -o 'node-v[0-9.]*\.pkg' | head -1)
+  curl -fsSLo ~/Downloads/$pkg https://nodejs.org/dist/latest-v24.x/$pkg
+  open ~/Downloads/$pkg
+  ```
+  The installer opens; tell them to click Continue, Agree and Install, and to type
+  their Mac password when asked (that's normal: it's installing software), then
+  Close. Don't use nvm or Homebrew: they need extra setup and often aren't found by
+  the next session. Then they must **close Claude Code and open it again in this
   same folder** (in Terminal: type `/exit`, then `claude` again; in an editor such
-  as VS Code: close the Claude session and start a new one in the same folder) so it can find the new Node, and say "continue setting up
+  as VS Code: close the Claude session and start a new one in the same folder) so it
+  can find the new Node, and say "continue setting up
   Semipress". (Say this clearly: it's the one thing that confuses people.)
 
 ## Stage 2: get Semipress, and set up the safety files
