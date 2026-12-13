@@ -39,7 +39,7 @@ and it's yours) and [Claude Code](https://claude.com/claude-code).
 Claude walks you through it: it installs what's needed, you create your Supabase
 project and paste its keys into a file yourself (Claude never sees them), and it
 brings over one of your published posts so you can see it on your own site, with
-the Studio to edit it. Nothing goes on the internet yet. If you stop halfway, open
+the Studio to edit it. Nothing goes on the internet yet. (Some files Claude adds have names starting with a dot, which Finder hides; press Cmd+Shift+. in a Finder window to see them.) If you stop halfway, open
 Claude Code in the same folder and say "continue setting up Semipress".
 
 ## Getting started yourself

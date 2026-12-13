@@ -103,6 +103,12 @@ Check `git --version` and `node --version`.
    diagrams into pictures. Tell them it's safe to wait).
 4. Back in the home folder: `cp -Rn semipress/setup/home/. .` This adds a `.claude/`
    safety setting and a `CLAUDE.md` of notes. (`-n` never overwrites; if it says some files already exist, that's fine.)
+   Tell the writer plainly what was added: a notes file `CLAUDE.md` (visible in
+   Finder) and a safety setting in a folder called `.claude`. macOS **hides**
+   anything whose name starts with a dot, so they won't see `.claude` in Finder
+   unless they press **Cmd+Shift+.** (period) in that folder, which shows hidden
+   files (press it again to hide them). The same goes for the key files in
+   stage 4 (`.env`). Nothing is wrong if they can't see them.
 5. **Ask the writer to restart Claude Code in this same folder** (in Terminal: type `/exit`,
    then `claude` again; in an editor such as VS Code: start a new Claude session in
    the same folder; if they can't tell, ask what they're using) so the safety setting is active before any secret goes
