@@ -80,8 +80,11 @@ sending newsletters from Semipress, one author, and the site only runs on their 
 until they put it online (that needs a Vercel account; a later step, not today). In
 development as add-ons ("extensions"): comments, testimonials, sponsorships, paid video,
 payments with Stripe, and newsletters sent from Semipress. Nothing is promised for a date.
-Add: they can ask you to build features of their own into their copy, ideally as an
-extension (`semi extension add`) so updates never clash with them.
+They can also ask you to build features of their own. Tell them: build it as an extension in
+a separate repository of their own (installed with `semi extension add`) and leave the downloaded
+`semipress/` folder as it is; if they need to change Semipress's own code, make a fork of it on
+GitHub and work there, taking updates by merging from the original, because edits made straight in
+the downloaded folder will make `semi update` stop.
 
 ## 8. Updates
 Semipress keeps getting updates, and they choose when to take them. To hear about them:

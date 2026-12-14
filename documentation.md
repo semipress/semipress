@@ -577,6 +577,8 @@ nothing updates by itself. Contract migrations are still held back by
 (Watch, Custom, Releases) or follow `github.com/semipress/semipress/releases.atom`
 in any feed reader.
 
+**Customizing without blocking updates.** To customize Semipress without getting in the way of updates, build your change as an extension in a separate repository of your own (installed with `semi extension add`) and leave the downloaded `semipress/` folder as it is; if you need to change Semipress's own code, make a fork of it on GitHub and work there, taking updates by merging from the original, because edits made straight in the downloaded folder will make `semi update` stop.
+
 ### `semi import`
 
 `semi import <url> --content-dir <path>` turns a public post into

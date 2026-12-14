@@ -26,8 +26,10 @@ or their keys.
 
 ## If something is in the way
 - **"You've changed Semipress's own files" or "your own changes":** nothing was changed. Ask
-  what they changed and why. Explain that custom features belong in an extension or the content
-  folder because updates never touch those. Don't discard or overwrite their changes. To keep
+  what they changed and why. Explain that custom features belong in an extension in a separate
+  repository of their own (installed with `semi extension add`), or, for changes to Semipress's own
+  code, in a fork of it on GitHub updated by merging from the original; updates never touch the
+  content folder or extensions. Don't discard or overwrite their changes. To keep
   both, help them (with their agreement) commit their changes on a separate branch and combine them, one
   step at a time, explaining each; if it gets complicated, stop and tell them it's fine to stay
   on their current version until they're ready.
