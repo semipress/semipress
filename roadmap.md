@@ -132,12 +132,10 @@ Proposed shape (a recommendation, not decided):
   publish only after the writer confirms. The server reads `cli/.env`
   itself, so the agent never sees secrets.
 - Setup and update stay skills (they run before the CLI exists, or change it).
-- Extensions: add an optional `tools` entry to the CLI part
-  (`defineCliExtension({ tools })`: name, description, JSON-schema input,
-  handler with the same `ctx` as sync), namespaced `<id>_<tool>` like
-  secrets and tables. Cheap to add now (the API is versioned, `api: 1`) and
-  a breaking change later only if tools need new context. Build it with the
-  first extension that wants to expose one (for example comments: "list
+- Extensions: the optional `tools` entry on the CLI part is in the API
+  types and designed (extensions spec §14e), namespaced `<id>_<tool>`. Nothing
+  loads or calls it until `semi mcp` exists. Build the loading with the
+  server; a first extension can use it (for example comments: "list
   unanswered questions").
 - Build when the Claude desktop app becomes a supported path, or when the
   first extension needs tools.

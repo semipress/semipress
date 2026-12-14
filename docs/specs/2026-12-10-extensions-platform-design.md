@@ -1,6 +1,6 @@
 # Extensions platform
 
-Status: v1 built (§1–§13). §14 designed, not built. Date: 2026-12-10.
+Status: v1 built (§1–§13). §14 designed, not built (§14e has its types in the API package). Date: 2026-12-10.
 
 ## Goal
 
@@ -513,3 +513,25 @@ reader features has no sign-in.
   of its own. Built ahead of reader context (see
   `2026-12-10-email-sending-design.md`); it doesn't need a signed-in reader.
   Newsletter sending stays out of scope (CLAUDE.md, Email v1).
+
+### 14e. Agent tools (for the planned `semi mcp`)
+
+An MCP server for clients with no shell is on the roadmap ("MCP server for
+non-terminal clients"). It isn't built; the seam is fixed now, while no
+extension exists, so it never has to break one.
+
+- An extension's `./cli` may export `tools: { [name]: ToolDef }`:
+  `description`, a JSON-Schema `inputSchema`, `readOnly`, and
+  `handler(args, ctx)` returning JSON. `ctx` gives the extension's settings,
+  its content folder path and the database connection `semi publish` uses.
+  The types are in `@semipress/extension-api`; the API stays `api: 1`
+  because the entry is optional.
+- Names are lowercase words joined by underscores. The agent sees
+  `<id>_<name>` (hyphens in the id become underscores), so extensions can't
+  collide with each other or with the core's tools.
+- `readOnly: true` lets a client run the tool without asking; anything else
+  asks the writer first. Same full-trust model as the rest of the platform.
+- Nothing loads or calls tools until `semi mcp` exists. When it does, it
+  reads the generated CLI registry (no new registry), and `semi extension
+  list` shows each extension's tools.
+

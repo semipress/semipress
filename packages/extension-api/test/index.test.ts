@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { ID_RE, isMailError, SettingsError, escapeHtml, parseWidgetMarker, secretPrefix, settingsError, tablePrefix, widgetHtml } from "../src/index.ts";
+import { ID_RE, isMailError, SettingsError, escapeHtml, parseWidgetMarker, secretPrefix, settingsError, tablePrefix, widgetHtml, TOOL_NAME_RE, toolName, defineCliExtension } from "../src/index.ts";
 
 test("ids are lowercase words joined by single hyphens", () => {
   for (const ok of ["hello", "my-ext", "a1"]) assert.ok(ID_RE.test(ok), ok);
@@ -45,4 +45,18 @@ test("isMailError recognises a MailError by name and code", () => {
   assert.ok(isMailError(err));
   assert.ok(!isMailError(new Error("x")));
   assert.ok(!isMailError("MailError"));
+});
+
+test("tool names are namespaced by the extension id", () => {
+  assert.equal(toolName("comments", "list_unanswered"), "comments_list_unanswered");
+  assert.equal(toolName("my-ext", "ping"), "my_ext_ping");
+  for (const ok of ["ping", "list_unanswered", "a1"]) assert.ok(TOOL_NAME_RE.test(ok), ok);
+  for (const bad of ["Ping", "list-it", "_a", "a_", "a__b", ""]) assert.ok(!TOOL_NAME_RE.test(bad), bad);
+});
+
+test("a CLI extension may declare tools", () => {
+  const ext = defineCliExtension({
+    tools: { ping: { description: "Ping", inputSchema: { type: "object" }, readOnly: true, handler: async () => "pong" } },
+  });
+  assert.deepEqual(Object.keys(ext.tools ?? {}), ["ping"]);
 });

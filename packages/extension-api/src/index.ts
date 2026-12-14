@@ -104,9 +104,41 @@ export type DirectiveDef<S = unknown> = {
   check?: (node: DirectiveNode, ctx: DirectiveContext<S>) => string | undefined;
 };
 
+/**
+ * A tool the extension offers to an agent (served by the planned `semi mcp`;
+ * nothing calls it yet). Names are lowercase letters, digits and underscores;
+ * the agent sees them as toolName(id, name).
+ */
+export type ToolContext<S = unknown> = {
+  settings: S;
+  /** The same database connection `semi publish` uses (a plain connection, not a transaction). */
+  sql: Sql;
+  /** Absolute path of the extension's content folder. */
+  folder: string;
+};
+
+export type ToolDef<S = unknown> = {
+  description: string;
+  /** JSON Schema (an object schema) for the arguments. */
+  inputSchema: Record<string, unknown>;
+  /** True if the tool changes nothing, so a client can run it without asking. */
+  readOnly: boolean;
+  /** Arguments and result are JSON. */
+  handler: (args: Record<string, unknown>, ctx: ToolContext<S>) => Promise<unknown>;
+};
+
+export const TOOL_NAME_RE = /^[a-z0-9]+(_[a-z0-9]+)*$/;
+
+/** The name an agent sees for an extension's tool: "<id>_<name>", with hyphens in the id as underscores. */
+export function toolName(id: string, name: string): string {
+  return `${id.replace(/-/g, "_")}_${name}`;
+}
+
 export type CliExtension<S = unknown> = {
   sync?: (ctx: SyncContext<S>) => Promise<SyncItem[]>;
   directives?: Record<string, DirectiveDef<S>>;
+  /** Tools for an agent, keyed by name (see ToolDef). Not served yet. */
+  tools?: Record<string, ToolDef<S>>;
 };
 
 export function defineCliExtension<S>(ext: CliExtension<S>): CliExtension<S> {
