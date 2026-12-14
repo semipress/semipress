@@ -68,7 +68,10 @@ function decode(url: string): string {
 }
 
 /** Reads and checks every local image a post uses. One entry per distinct address. */
-export async function loadPostImages(tree: Root, contentDir: string, postFile: string): Promise<PostImage[]> {
+export async function loadPostImages(tree: Root, contentDirArg: string, postFileArg: string): Promise<PostImage[]> {
+  // `--content-dir ../content` is a relative path: compare real addresses, not as written.
+  const contentDir = path.resolve(contentDirArg);
+  const postFile = path.resolve(postFileArg);
   const postDir = path.dirname(postFile);
   const where = path.relative(contentDir, postFile);
   const out = new Map<string, PostImage>();

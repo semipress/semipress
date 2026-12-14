@@ -107,3 +107,12 @@ test("refuses an image that is a shortcut to a file outside the post's folder", 
   await assert.rejects(loadPostImages(parseBody("![x](images/link.png)"), dir, postFile), /shortcut to a file outside/);
   assert.equal((await loadPostImages(parseBody("![x](images/real.png)"), dir, postFile)).length, 1);
 });
+
+test("works when the content folder is given as a relative path (--content-dir ../content)", async () => {
+  const { dir, postFile } = await setup({ "images/a.png": PNG });
+  const relDir = path.relative(process.cwd(), dir);
+  const relPost = path.relative(process.cwd(), postFile);
+  const imgs = await loadPostImages(parseBody("![x](images/a.png)"), relDir, relPost);
+  assert.equal(imgs.length, 1);
+  assert.equal(imgs[0].rel, path.join("posts", "hello", "images", "a.png"));
+});

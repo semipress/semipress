@@ -83,3 +83,16 @@ test("web images are left alone and nothing is uploaded", { skip: !RUN_DB_TESTS 
     await sql`delete from post where slug = ${slug}`;
   }
 });
+
+test("publishes when the content folder is given as a relative path", { skip: !RUN_DB_TESTS }, async () => {
+  const slug = "img-sync-relative";
+  const { dir, postFile } = await makePost(slug, "![A](images/a.png)", { "a.png": PNG });
+  const sql = getSql();
+  try {
+    const result = await syncPost(path.relative(process.cwd(), postFile), path.relative(process.cwd(), dir), { imageStore: async (i) => `https://cdn.test/${i.storagePath}` });
+    assert.equal(result.action, "synced");
+    assert.deepEqual(result.sources.slice(1), [path.join("posts", slug, "images", "a.png")]);
+  } finally {
+    await sql`delete from post where slug = ${slug}`;
+  }
+});
