@@ -127,12 +127,15 @@ Walk through, one screen at a time, asking them to tell you when each is done:
    one yourself). Have them **copy it into their password manager or a note
    straight away**, because they'll need it in stage 4 and Supabase won't show it
    again. Choose the region closest to them.
-   - **Leave the data access options as they are.** The site reads its published
-     posts through Supabase's Data API, so **Enable Data API must stay on**
-     (it's on by default). Automatic row-level security on new tables is fine to
-     leave on. Letting Supabase **grant API access to new tables automatically**
-     must also stay on: without it the site can't read its own posts. If any of
-     these look different from what's described, ask what they see; don't guess.
+   - **Leave the data access options as they are** (the safe defaults). Only
+     **Enable Data API** is ticked, and it must stay on: the site reads its
+     published posts through it. The other two (automatic row-level security, and
+     granting API access to new tables automatically) should stay **unticked**:
+     Semipress turns on row-level security itself and grants the public key
+     read-only access to just the tables the site needs, so nothing else is
+     exposed. If they've already ticked them, that works too, but start over only
+     if they want the stricter setup. If the options look different from this,
+     ask what they see; don't guess.
    - Then create the project and wait about two minutes until it says it's ready.
 3. Leave that tab open. They'll copy three things from it in stage 4.
 

@@ -69,7 +69,7 @@ settings and the creator bio), `redirect` (one table for the old addresses of
 posts, pages and series: old path → exactly one of `post_id`, `page_id`,
 `series_id`, each a real foreign key with on delete cascade; see *Renaming and
 removing*), `extension_setting` (see *Extensions*), the read-only row-level
-security policies, and the `diagrams`, `site-assets` and `post-images` public Storage buckets (the last from migration 0002).
+security policies, and the `diagrams`, `site-assets` and `post-images` public Storage buckets (the last from migration 0002). Migration 0003 grants the public (`anon`) and signed-in (`authenticated`) roles read-only access to just the tables the site reads, so Semipress works whether or not the Supabase project grants API access to new tables automatically (a project can leave that, and automatic row-level security, off).
 On 2026-12-11, before the first release, it replaced the first seventeen
 migrations. Both the old chain and the hosted project give exactly this schema
 (compared column by column, constraint by constraint and policy by policy; the
@@ -182,7 +182,7 @@ JavaScript is involved.
 
 ### Tests
 
-`cli`: 279 tests, some of them DB-gated (they run only with
+`cli`: 280 tests, some of them DB-gated (they run only with
 `SUPABASE_DB_URL`; parsing, rendering, email rendering, theme, diagrams, sync
 modules, renaming and removing posts, extensions). The suite runs with `--test-concurrency=1` because the DB tests share one database. Point `SUPABASE_DB_URL` at a throwaway
 database, never a live publication's: the DB-gated tests write rows. A local
