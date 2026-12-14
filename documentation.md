@@ -282,7 +282,7 @@ items are written (every sync is hash-gated), so re-running is safe.
 | `semi publish --content-dir <path> [--dry-run] [--json]` | Syncs the content folder to Supabase |
 | `semi schema [--json]` | Prints the frontmatter fields and directives the CLI understands. No database needed |
 | `semi migrate [--dry-run] [--baseline] [--contract] [--json]` | Brings the database to the schema this version expects (core and installed extensions) |
-| `semi init --content-dir <path> --name <text> --byline <text> [--welcome-post] [--no-git] [--json]` | Creates a new content folder (`site.yml`, About page, `CLAUDE.md`, drafts and assets folders) and starts a local Git history. Only works on a new or empty folder |
+| `semi init --content-dir <path> --name <text> --byline <text> [--welcome-post] [--no-git] [--json]` | Creates a new content folder (`site.yml`, About page, `CLAUDE.md`, drafts and assets folders, and privacy and terms templates in `drafts/legal/`) and starts a local Git history. Only works on a new or empty folder |
 | `semi import <url> --content-dir <path> [--slug <slug>] [--draft] [--json]` | Brings one of your own published posts (from Substack or any public page) into the content folder as Markdown, with its images stored beside it. Never changes the words |
 | `semi doctor [--content-dir <path>] [--json]` | Checks your setup (tools, credentials, database, migrations, extensions) and says how to fix what's wrong. Read-only |
 

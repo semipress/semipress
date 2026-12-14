@@ -94,6 +94,76 @@ This is a placeholder post so your new site has something on it. Replace it with
 your own writing, or delete this folder once you have a post of your own.
 `;
 
+const today = () => new Date().toISOString().slice(0, 10);
+
+// Starting points, not legal advice. They sit in drafts/ (never published) until the
+// writer has filled the blanks, changed what doesn't fit and had them reviewed.
+const privacyTemplate = (name: string, byline: string) => `---
+title: "Privacy policy"
+slug: "privacy"
+description: ${q(`How ${name} handles your information.`)}
+---
+
+*(Template: read it, change anything that doesn't match how your site works, and have it reviewed before you publish it. Then delete this line.)*
+
+Last updated: ${today()}.
+
+${name} is a publication by ${byline}. This page explains what information the site collects and what happens to it.
+
+## What this site collects
+
+Today, the site does not ask readers for an account and does not store personal information about them. Like any website, the hosting provider may keep standard server logs (such as IP address, browser type and the pages requested) for security and reliability.
+
+## Newsletter signups
+
+The subscribe form on this site sends you to the newsletter provider's own page, where you complete your signup. The provider collects and stores your email address, and its own privacy policy applies to that information. [FILL IN: the name of your newsletter provider, for example Substack.] This site does not receive or store the email address you type into the form.
+
+## Links to other sites
+
+Posts and pages may link to other websites. Their privacy practices are their own.
+
+## Changes
+
+If the site starts collecting more information, for example if accounts, comments or analytics are added, this policy will be updated first, and the date above will change.
+
+## Contact
+
+You can reach ${byline} at [FILL IN: your contact email address].
+`;
+
+const termsTemplate = (name: string, byline: string) => `---
+title: "Terms of service"
+slug: "terms"
+description: ${q(`The terms for using ${name}.`)}
+---
+
+*(Template: read it, change anything that doesn't match how you work, and have it reviewed before you publish it. Then delete this line.)*
+
+Last updated: ${today()}.
+
+By using this site you agree to these terms. If you don't agree, please don't use the site.
+
+## Content and copyright
+
+Unless noted otherwise, the writing and other material on this site are © ${byline} (or the credited guest author). You are welcome to read, share and link to it. Please don't republish substantial portions without permission, and credit the source when you quote it.
+
+## No professional advice or warranty
+
+The content is provided "as is," without warranties of any kind. It reflects the author's views and experience and is not professional, legal or financial advice. The author is not liable for losses that result from using the site or acting on its content.
+
+## Links to other sites
+
+Third-party sites have their own terms and policies.
+
+## Changes
+
+These terms may change. Continued use of the site after a change means you accept the updated terms.
+
+## Contact
+
+You can reach ${byline} at [FILL IN: your contact email address].
+`;
+
 const contentClaude = (name: string, byline: string) => `# ${name} content folder
 
 The content for ${name}, written by ${byline} and published with Semipress. The
@@ -134,7 +204,8 @@ export async function initContentFolder(opts: InitOptions): Promise<InitResult> 
     "pages/about.md": aboutPage(name, byline),
     "CLAUDE.md": contentClaude(name, byline),
     ".gitignore": ".DS_Store\n*.log\n",
-    "drafts/.gitkeep": "",
+    "drafts/legal/privacy.md": privacyTemplate(name, byline),
+    "drafts/legal/terms.md": termsTemplate(name, byline),
     "assets/.gitkeep": "",
   };
   if (opts.welcomePost) files["posts/welcome/post.md"] = welcomePostMd(name);

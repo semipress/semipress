@@ -11,6 +11,7 @@ import { initContentFolder, parseInitArgs } from "../src/init/init.js";
 import { parseSiteYml } from "../src/sync/sync-site.js";
 import { parseFrontmatter } from "../src/content/frontmatter.js";
 import { UsageError, ValidationError } from "../src/errors.js";
+import { findPlaceholders } from "../src/sync/shared.js";
 
 const run = promisify(execFile);
 const tmp = () => fs.mkdtemp(path.join(os.tmpdir(), "semi-init-"));
@@ -91,4 +92,23 @@ test("a name with a backslash or quote still gives a valid welcome post", async 
   await initContentFolder({ dir, name: 'C:\\x "q"', byline: "B", git: false, welcomePost: true });
   const post = parseFrontmatter(await fs.readFile(path.join(dir, "posts", "welcome", "post.md"), "utf8"));
   assert.equal(post.data.title, 'Welcome to C:\\x "q"');
+});
+
+test("adds privacy and terms templates as unpublished drafts, with blanks to fill in", async () => {
+  const dir = path.join(await tmp(), "legal");
+  await initContentFolder({ dir, name: "The Quiet Desk", byline: "Sam Writer", git: false });
+  for (const [file, slug] of [["privacy.md", "privacy"], ["terms.md", "terms"]]) {
+    const raw = await fs.readFile(path.join(dir, "drafts", "legal", file), "utf8");
+    const { data, body } = parseFrontmatter(raw);
+    assert.equal(data.slug, slug);
+    assert.match(body, /Sam Writer/);
+    assert.match(body, /Template: read it/);
+    assert.ok(findPlaceholders(body).length >= 1);
+    await assert.rejects(fs.access(path.join(dir, "pages", file)));
+  }
+});
+
+test("findPlaceholders lists each [FILL IN: ...] blank", () => {
+  assert.deepEqual(findPlaceholders("a [FILL IN: your email] b [FILL IN:  the provider ] c"), ["your email", "the provider"]);
+  assert.deepEqual(findPlaceholders("nothing here"), []);
 });

@@ -6,7 +6,7 @@ import { parseBody } from "../content/parse-markdown.js";
 import { renderHtml } from "../content/render-html.js";
 import { checkDirectives, directiveFingerprint, EMPTY_RUNTIME, type DirectiveRuntime } from "../extensions/directives.js";
 import { getSql } from "../db.js";
-import { assertNotReserved, assertValidSlug, sha256, type SyncAction } from "./shared.js";
+import { assertNotReserved, assertValidSlug, findPlaceholders, sha256, type SyncAction } from "./shared.js";
 import { findRow, readPreviousSlugs, writeRedirects } from "./identity.js";
 
 // The checks a page's frontmatter must pass to publish. Shared with the Studio,
@@ -32,6 +32,9 @@ export async function syncPage(
   const tree = parseBody(body);
   const directives = opts.directives ?? EMPTY_RUNTIME;
   checkDirectives(tree, directives, path.relative(contentDir, filePath), opts.warn ?? (() => {}));
+  for (const blank of new Set(findPlaceholders(body))) {
+    (opts.warn ?? (() => {}))(`This page still has a blank to fill in: "${blank}". Replace the [FILL IN: ...] text before you publish it.`, sourcePath);
+  }
   const fingerprint = directiveFingerprint(tree, directives);
   const contentHash = fingerprint ? sha256(raw + "\u0000" + fingerprint) : sha256(raw);
   const sql = getSql();

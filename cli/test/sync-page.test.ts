@@ -45,3 +45,14 @@ test("syncs a page, reports unchanged on a repeat, and would-sync on a dry run a
 
   await sql`delete from page where slug = ${"agent-test-page"}`;
 });
+
+test("warns about a [FILL IN: ...] blank left in a page", { skip: !process.env.SUPABASE_DB_URL }, async () => {
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), "semi-fill-"));
+  await fs.mkdir(path.join(dir, "pages"), { recursive: true });
+  const file = path.join(dir, "pages", "blank.md");
+  await fs.writeFile(file, ["---", "title: Blank", "slug: blank-page", "---", "", "Write to [FILL IN: your contact email address].", ""].join("\n"));
+  const warnings: string[] = [];
+  await syncPage(file, dir, { dryRun: true, warn: (m) => warnings.push(m) });
+  assert.equal(warnings.length, 1);
+  assert.match(warnings[0], /your contact email address/);
+});

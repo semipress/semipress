@@ -27,3 +27,9 @@ export function assertNotReserved(slug: string, kind: "post" | "page", filePath:
     throw new ValidationError(`"${slug}" is a reserved slug and cannot be used for a ${kind}, in ${filePath}`);
   }
 }
+
+// Blanks left in a template, written [FILL IN: what goes here]. Publishing still
+// works; the warning is there so a page isn't published with its blanks showing.
+export function findPlaceholders(text: string): string[] {
+  return [...text.matchAll(/\[FILL IN:\s*([^\]]+)\]/g)].map((m) => m[1].trim());
+}
