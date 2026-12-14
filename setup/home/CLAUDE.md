@@ -16,6 +16,7 @@ missing or incomplete, read `semipress/.claude/skills/semipress-setup/SKILL.md`
 and follow it from where I left off.
 
 ## Other things I can ask for
+- "Start the site and the Studio", or "stop them": they run in the background of this session, so you stop them
 - "Show me what Semipress can do": `semipress/.claude/skills/semipress-tour/SKILL.md`
 - "Get my site ready": `semipress/.claude/skills/semipress-site-prep/SKILL.md`
 - "Update Semipress": `semipress/.claude/skills/semipress-update/SKILL.md`

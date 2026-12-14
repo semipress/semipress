@@ -232,7 +232,10 @@ stage 8. (If they come back later and you're resuming, ask before trying stage 7
 4. Start the Studio in the background from `semipress/`:
    `npm run semi -- studio --content-dir ../content`. It opens in their browser.
    Explain: the site is what readers will see; the Studio is where they edit, and
-   the imported post is there if they want to change anything.
+   the imported post is there if they want to change anything. Tell them they can
+   always ask you to "stop the site and the Studio" or "start them again": they're
+   running in the background of this session, so you stop them (if they started them
+   in a Terminal window of their own, Ctrl+C there does it).
 
 ## Stage 9: wrap-up
 

@@ -24,6 +24,12 @@ Say plainly what each AI feature does and that it uses their own Claude plan.
 2. Run `npm run semi -- doctor --content-dir ../content`. If something fails, fix that first.
 3. Open their imported post in the Studio and use it for everything below.
 
+**Stopping and starting them.** You started them, so you stop them: they're running in the
+background of this session. Say what you're stopping. If the writer started them themselves in
+a Terminal window, Ctrl+C in that window stops them; otherwise `lsof -ti tcp:3000 -ti tcp:4000 | xargs kill`
+does (the site uses port 3000, the Studio 4000). Tell the writer they can always just ask you to
+"stop the site and the Studio" or "start them again".
+
 ## 1. The Studio
 Show, in this order: the **Posts** list (drafts first); the post's **Details** form
 (title, search description, status, series) and **Write**, which is the Markdown text
