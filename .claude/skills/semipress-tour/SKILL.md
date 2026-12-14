@@ -51,6 +51,12 @@ Use Substack as the reference, since that's what they know:
   http://localhost:3000. To put it online, you host it yourself (that needs a hosting account such as
   Vercel; a later step, not today). Hosting from Semipress itself is planned but not available.
 
+If they notice the two addresses look different (the site at `localhost:3000`, the Studio at
+`127.0.0.1:4000` followed by a long link), explain: `localhost` and `127.0.0.1` are two names for
+the same thing, this computer, and the number after the colon says which program you're talking to
+(3000 is the site, 4000 is the Studio), like doors on one building. The Studio's long link carries a
+private token that changes each time it starts, so only that link can open it.
+
 Check they've followed it ("does that make sense so far?") before moving on.
 
 ## 2. The Studio
