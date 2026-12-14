@@ -116,6 +116,32 @@ code grows.
   `@semipress/extension-api` to npm (until then, extensions depend on it by
   Git URL or local path).
 
+## MCP server for non-terminal clients (idea, not scheduled)
+
+Today the agent runs the `semi` CLI through Bash, guided by the skills. That
+works in Claude Code and is the supported path. An MCP server would matter
+when a writer works in a client with no shell (the Claude desktop app,
+claude.ai chat). Nothing is built, and the extensions platform has no MCP
+seam yet (its surfaces are CLI sync and directives, site routes, widgets and
+the Studio panel).
+
+Proposed shape (a recommendation, not decided):
+- `semi mcp`: a local stdio server inside the CLI that calls the CLI's own
+  modules, so it can't drift from the commands. Local only, never hosted.
+- Start small: status, list and read posts, `doctor`, the publish preview;
+  publish only after the writer confirms. The server reads `cli/.env`
+  itself, so the agent never sees secrets.
+- Setup and update stay skills (they run before the CLI exists, or change it).
+- Extensions: add an optional `tools` entry to the CLI part
+  (`defineCliExtension({ tools })`: name, description, JSON-schema input,
+  handler with the same `ctx` as sync), namespaced `<id>_<tool>` like
+  secrets and tables. Cheap to add now (the API is versioned, `api: 1`) and
+  a breaking change later only if tools need new context. Build it with the
+  first extension that wants to expose one (for example comments: "list
+  unanswered questions").
+- Build when the Claude desktop app becomes a supported path, or when the
+  first extension needs tools.
+
 ## Database migrations (follow-ups to `semi migrate`)
 
 `semi migrate` shipped 2026-12-11 (see `docs/specs/2026-12-11-semi-migrate-design.md`).
