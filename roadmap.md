@@ -139,6 +139,28 @@ the migration state anyway.
   documented. Treat a database as in use only when its tracking rows predate the
   current run's start by a finished run, if it ever causes confusion.
 
+## Importing posts (follow-ups and future optimizations)
+- **Videos uploaded straight to Substack.** `semi import` now reports one and leaves
+  it out (the page only holds an empty placeholder with a media id). Bringing it
+  across means downloading the file (Substack's public
+  `/api/v1/video/upload/<id>/src?type=mp4` redirects to a signed Mux MP4; it's
+  undocumented, so it can change, and the signed link expires) and hosting it
+  somewhere that suits video: never Supabase Storage (CLAUDE.md). Staged plan:
+  (1) leave an invisible marker where the video was, such as an HTML comment with
+  the media id and original post address, so a later step can find the spot;
+  (2) the migration skill downloads the file into a folder, the writer uploads it
+  to YouTube (or the planned paid-video extension uploads to Bunny Stream through
+  its API), and the skill swaps the marker for `::video{youtube=...}`; (3) a poster
+  frame for the click-to-load facade, captions, and the email thumbnail. Pairs with
+  the planned embedded-YouTube support.
+- **Doubled formatting.** Where Substack splits a phrase into pieces, the
+  conversion can give odd bold/italic markers (for example `__.__` after a bold
+  sentence). It displays correctly; merge adjacent marks when converting.
+- **Large images** (a 4000 px wide, several-megabyte picture): resize and compress
+  on publish; see *Post images* below.
+- Other platform adapters (Beehiiv, Ghost, WordPress) where the generic extraction
+  falls short; reference-style `![alt][ref]` images in `body_md`.
+
 ## Post images (follow-ups)
 - Clean up images in the `post-images` bucket that no post uses any more
   (they're named after their contents, so they only add storage).

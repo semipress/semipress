@@ -30,7 +30,13 @@ export const substack: Adapter = {
   slug(url) {
     return url.pathname.match(/^\/p\/([^/]+)/)?.[1];
   },
-  tidy(body, _url, dropped) {
+  tidy(body, url, dropped) {
+    // A video uploaded straight to Substack is only an empty placeholder in the page
+    // (the player is added by JavaScript), so it would vanish without a trace.
+    for (const el of [...body.querySelectorAll(".native-video-embed, [data-component-name='VideoPlaceholder'], [data-component-name='VideoEmbedPlayer']")]) {
+      dropped.push(`Video uploaded to Substack (it can't come across yet, and stays on Substack: ${url.origin}${url.pathname})`);
+      el.remove();
+    }
     // Buttons ("Share", "Subscribe now", ...) are Substack's, not the writing.
     for (const el of [...body.querySelectorAll("p.button-wrapper, .button-wrapper")]) {
       dropped.push(`Button "${text(el)}"`);

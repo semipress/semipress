@@ -46,6 +46,7 @@ test("Substack: buttons, the subscribe form and embeds are dropped and reported"
   const { dropped } = extractArticle(page("substack-post.html"), "https://quiet.example/p/x");
   assert.ok(dropped.some((d) => /Button "Share"/.test(d)), dropped.join("|"));
   assert.ok(dropped.some((d) => /Subscribe form/.test(d)), dropped.join("|"));
+  assert.ok(dropped.some((d) => /Video uploaded to Substack.*quiet\.example\/p\/x/.test(d)), dropped.join("|"));
   assert.ok(dropped.some((d) => /Embedded content.*youtube-nocookie\.com/.test(d)), dropped.join("|"));
 });
 

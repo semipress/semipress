@@ -211,7 +211,7 @@ If they gave a link:
 `npm run semi -- import "<link>" --content-dir ../content`
 
 Read the result to them in plain words: the title, the date, how many images came
-across, and **everything it left out** (buttons, subscribe forms, embeds). Say this
+across, and **everything it left out** (buttons, subscribe forms, embeds, and any video uploaded directly to Substack, which can't come across yet: tell them it stays on Substack and that video support is planned). Say this
 is a taste of how moving their writing here works, and that they never have to
 write Markdown to use Semipress. This only converts formatting; their words are
 untouched. It is for their **own** writing only.
