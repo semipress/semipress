@@ -54,7 +54,7 @@ export function explainDbError(err: unknown, host: string, dbUrl: string): Expla
     return {
       detail: `Couldn't find a database at ${host}.`,
       fix: direct
-        ? "Your network may not support IPv6, which Supabase's direct connection needs. In the Supabase dashboard, copy the \"Session pooler\" connection string instead and put it in SUPABASE_DB_URL."
+        ? "Your network may not support IPv6, which Supabase's direct connection needs. In the Supabase dashboard click Connect, open the \"Direct, Connection string\" tab, choose \"Session pooler\" under Connection Method, copy that string instead and put it in SUPABASE_DB_URL."
         : "Check the host name in SUPABASE_DB_URL against the connection string in the Supabase dashboard.",
     };
   }

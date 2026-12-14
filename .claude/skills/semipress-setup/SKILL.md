@@ -162,12 +162,16 @@ the access it needs keeps your secret key away from the website."
        projects call it `service_role`). Project Settings, then **API Keys**. It's
        private: never shared or posted. (If they only see old-style keys, use the
        `service_role` one under "Legacy API Keys".)
-     - `SUPABASE_DB_URL`: click **Connect** at the top, open the **Direct**
-       connection string option, then change its connection method to **Session
-       pooler** (don't use the direct connection itself). Copy that connection
-       string, paste it, and replace `[YOUR-PASSWORD]` (square brackets
-       included) with the database password from stage 3. Always the Session
-       pooler: the other one fails on many home networks.
+     - `SUPABASE_DB_URL`: click the **Connect** button at the top. In the "Connect
+       to your project" window, click the third tab, **Direct, Connection string**.
+       Under **Connection Method**, select **Session pooler** (the third choice;
+       leave **Type** as URI). Copy the string with the copy button at the end of
+       its line (the line is long and scrolls sideways), paste it into the file,
+       and replace `[YOUR-PASSWORD]` (square brackets included) with the database
+       password from stage 3. Always the Session pooler: Supabase's own note there
+       says it's meant for IPv4 networks, which is what most home internet is,
+       and it works on others too; the plain direct connection fails on many home
+       networks.
    - **`web/.env.local`**
      - `NEXT_PUBLIC_SUPABASE_URL`: the same project URL.
      - `NEXT_PUBLIC_SUPABASE_ANON_KEY`: the **publishable** key (starts
