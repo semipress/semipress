@@ -70,14 +70,32 @@ never rewrite. Mention **Pages**, **Series** and **Site** (name, menu, footer, f
 colours) as tabs they'll use later.
 
 ## 3. Diagrams (the showpiece)
-In the Studio, select a paragraph of their post that describes a process, a comparison or
-a set of parts, and choose **Make diagram**. Claude Code on their own machine, using their
-own Claude plan, draws it in the site's fonts and colours. Show the result in the preview,
-then use a follow-up message to change it ("make it simpler", "use three boxes"): that's
-**Refine diagram**. When they save, a `::diagram` line is added to the post. Explain:
-the diagram is stored as a file in their folder, Git keeps its history, and publishing
-turns it into a picture with their watermark. Nothing is changed until they Save. If it
-fails, check Claude Code is signed in and that Chromium was installed (setup stage 2).
+Claude Code on their own machine, using their own Claude plan, draws a diagram of a paragraph in
+the site's fonts and colours. Walk them through it one step at a time:
+
+1. In the Studio, open their post and the **Write** tab. **Select a paragraph** that describes a
+   process, a comparison or a set of parts (drag across it with the mouse).
+2. Click **Make diagram**, the button at the top right of the editor, next to **Copy for
+   newsletter**. It stays greyed out until some text is selected (hovering explains this).
+3. A window opens. Under **Format**, leave **Diagram** selected (boxes, labels and arrows, for ideas and
+   comparisons); the other choice, **Entity relationship diagram**, is for tables and how they relate. The
+   **Instructions** box is optional: a hint such as "compare Slack and Notion side by side". Click **Generate**.
+4. Wait: it says "Claude Code is drawing… this can take a minute or two", and there's a **Cancel**
+   button. The diagram then appears in the window.
+5. To change it, type what they want in **What to change** ("make it flow top-down", "use three boxes")
+   and click **Make this change**. Each attempt becomes a version tab (v1, v2, ...) they can switch between.
+   **Preview as published** shows the final picture, with their watermark, as readers will see it.
+6. When it looks right, check **Folder**, **File name**, **Alt text** (a short description for
+   screen readers) and **Caption**, then click **Save diagram**. That writes the diagram as a file in
+   their `content/diagrams/` folder and adds a `::diagram` line after the paragraph. Then they
+   **Save** the post as usual (Cmd+S).
+   Closing the window before saving throws the versions away (it asks first).
+
+Explain: nothing is changed until they click Save diagram; the diagram is a file in their folder
+with its Git history; publishing turns it into a picture. To change one later, put the cursor on its
+`::diagram` line: the button becomes **Refine diagram**. If generating fails, check Claude Code is
+installed and signed in and that Chromium was installed (setup stage 2). There's also a link at
+the bottom of the window to copy the prompt for Claude Design if they prefer to draw it there.
 
 ## 4. Search and AI metadata
 Click **Suggest metadata**: Claude drafts the search description, summary, "questions this
