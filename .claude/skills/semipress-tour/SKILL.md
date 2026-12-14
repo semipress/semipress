@@ -92,13 +92,21 @@ the site's fonts and colours. Walk them through it one step at a time:
    their other diagrams use, or one named after the post) and created if it doesn't exist, so they can
    leave it. **File name** and the text boxes are filled in from Claude's answer. That writes the diagram as a file in
    their `content/diagrams/` folder and adds a `::diagram` line after the paragraph. Then they
-   **Save** the post as usual (Cmd+S).
+   **Save** the post as usual (Cmd+S). To see it, they scroll to that paragraph in the **preview** on the
+   right of the editor: the diagram now sits inline there, styled as it will be on the site.
    Closing the window before saving throws the versions away (it asks first).
 
 **The watermark.** Say what it is, since they've not met the word: a small logo stamped in the corner of
 every diagram picture, so the diagram still carries their name when someone shares or copies it. It
 only appears if they've set one (**Site**, **Images**, **Watermark**, a picture file in `content/assets/`);
 by default there is none. Claude is told to leave that corner empty so the logo never covers anything.
+
+**Size.** Diagrams are drawn on a canvas 1600 pixels wide, in a 16:9, 4:3 or 1:1 shape (Claude picks what
+suits the diagram), with 64 pixels of space around the edge; the saved picture is cropped to its content,
+and the site shows it at the width of the text column. To change this for one diagram, they say so in the
+**Instructions** box ("make it square") or in **What to change**. To change it for all, edit the `canvas:` part
+of `diagram-style.yml` (`width`, `aspect_ratios`, `padding`; the file lists the defaults as comments); you
+make the edit when they ask.
 
 **Their diagram style guide.** Diagrams follow a style guide so they all look like the same publication.
 Two places control it: the site's **Theme** (Site tab: font, text colour, main accent colour) and

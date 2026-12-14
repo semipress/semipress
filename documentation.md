@@ -1426,6 +1426,11 @@ The style brief comes from two places in the content folder, plus a few fixed ho
   font loaded from Google Fonts. A theme font that isn't on Google Fonts
   falls back in generated diagrams.
 
+- **Canvas** (`canvas` in `diagram-style.yml`, all optional): `width` (default 1600 px),
+  `aspect_ratios` (default 16:9, 4:3 and 1:1; Claude picks one per diagram) and `padding`
+  (default 64 px). The file `semi init` creates lists them as comments. The saved
+  picture is cropped to its content, so these set the canvas Claude draws on, not the
+  published size.
 - **Layout** (`layout` in `diagram-style.yml`): `centered`, the default,
   tells Claude to centre a canvas diagram's content with even space on each
   side; `left` aligns it to the left padding. Mermaid ERDs are laid out by

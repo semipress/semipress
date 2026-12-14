@@ -110,6 +110,14 @@ palette:
 
 # How content sits on the canvas: centered (the default) or left.
 layout: centered
+
+# The canvas Claude draws on, in pixels. These are the defaults; remove the # to change one.
+# Claude picks whichever aspect ratio suits the diagram, and the saved picture is cropped to
+# its content. (For one diagram, you can also just ask: "make it square" in the Instructions.)
+# canvas:
+#   width: 1600
+#   aspect_ratios: ["16:9", "4:3", "1:1"]
+#   padding: 64
 `;
 
 const today = () => new Date().toISOString().slice(0, 10);
