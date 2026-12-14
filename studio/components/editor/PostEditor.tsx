@@ -77,6 +77,10 @@ export function PostEditor({
   const [newsletterOpen, setNewsletterOpen] = useState(false);
   // The body text box's selection, for Make diagram / Refine diagram.
   const [selection, setSelection] = useState({ start: 0, end: 0 });
+  // Where to scroll the preview to: the cursor's block, when the author clicks
+  // or moves between lines in the Write tab. `seq` makes each request new.
+  const [previewFocus, setPreviewFocus] = useState<{ offset: number; seq: number } | null>(null);
+  const followCursor = (el: HTMLTextAreaElement) => setPreviewFocus((f) => ({ offset: el.selectionStart, seq: (f?.seq ?? 0) + 1 }));
   const [diagramTarget, setDiagramTarget] = useState<DiagramTarget | null>(null);
   const [previewRefresh, setPreviewRefresh] = useState(0);
 
@@ -407,6 +411,10 @@ export function PostEditor({
                 value={body}
                 onChange={(e) => setBody(e.target.value)}
                 onSelect={(e) => setSelection({ start: e.currentTarget.selectionStart, end: e.currentTarget.selectionEnd })}
+                onClick={(e) => followCursor(e.currentTarget)}
+                onKeyUp={(e) => {
+                  if (["ArrowUp", "ArrowDown", "PageUp", "PageDown"].includes(e.key)) followCursor(e.currentTarget);
+                }}
                 spellCheck
                 className="mx-auto block h-full min-h-[60vh] w-full max-w-[74ch] resize-none bg-transparent font-mono text-[13.5px] leading-[1.8] text-ink/90 outline-none selection:bg-accent/20"
               />
@@ -415,7 +423,7 @@ export function PostEditor({
           </div>
         </>
         }
-        right={<Preview title={String(data.title ?? "")} subtitle={isPost && typeof data.subtitle === "string" ? data.subtitle : ""} body={body} themeCss={themeCss} refresh={previewRefresh} folder={isPost ? folder : undefined} />}
+        right={<Preview title={String(data.title ?? "")} subtitle={isPost && typeof data.subtitle === "string" ? data.subtitle : ""} body={body} themeCss={themeCss} refresh={previewRefresh} folder={isPost ? folder : undefined} focus={previewFocus} />}
       />
       {diagramTarget && (
         <DiagramDialog

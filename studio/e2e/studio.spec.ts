@@ -115,6 +115,63 @@ test("edits, previews and saves without touching other lines", async ({ page }) 
   expect(raw).toContain("Added line.");
 });
 
+test("typing above a diagram leaves its image alone", async ({ page }) => {
+  await signIn(page);
+  await page.goto("/posts/hello-world");
+  const bodyBox = page.getByLabel("Post body (Markdown)");
+  const preview = page.frameLocator('iframe[title="Preview"]');
+  // The diagram's image (an earlier test leaves another <img> in the post).
+  const img = preview.locator('img[src*="/api/diagram"]');
+  await expect(img).toHaveCount(1);
+  // A property, not an attribute: an attribute would make the node differ from the new HTML.
+  await img.evaluate((el) => {
+    (el as HTMLImageElement & { kept?: boolean }).kept = true;
+  });
+  // Typing at the very start moves every block below it in the Markdown, which
+  // must not make the preview replace (and reload) the diagram.
+  await bodyBox.evaluate((el: HTMLTextAreaElement) => {
+    el.focus();
+    el.setSelectionRange(0, 0);
+  });
+  await bodyBox.pressSequentially("Typed above. ");
+  await expect(preview.locator("body")).toContainText("Typed above.");
+  expect(await img.evaluate((el) => (el as HTMLImageElement & { kept?: boolean }).kept === true)).toBe(true);
+});
+
+test("scrolls the preview to the paragraph you click in the Write tab", async ({ page }) => {
+  await signIn(page);
+  await page.goto("/posts/hello-world");
+  await page.getByRole("tab", { name: "Write" }).click();
+  const bodyBox = page.getByLabel("Post body (Markdown)");
+  // Long enough that the end of the post is far below the preview's first screen.
+  await bodyBox.fill(Array.from({ length: 40 }, (_, i) => `Paragraph number ${i + 1} of the long post.`).join("\n\n") + "\n");
+  const preview = page.frameLocator('iframe[title="Preview"]');
+  await expect(preview.locator("body")).toContainText("Paragraph number 40 of");
+  const paragraph = (n: number) => preview.getByText(`Paragraph number ${n} of`);
+  const clickIn = async (n: number) => {
+    await bodyBox.evaluate((el: HTMLTextAreaElement, text: string) => {
+      const at = el.value.indexOf(text) + 5;
+      el.focus();
+      el.setSelectionRange(at, at);
+    }, `Paragraph number ${n} of`);
+    await bodyBox.dispatchEvent("click");
+  };
+
+  await expect(paragraph(40)).not.toBeInViewport();
+  await clickIn(40);
+  await expect(paragraph(40)).toBeInViewport();
+  await clickIn(3);
+  await expect(paragraph(3)).toBeInViewport();
+
+  // A paragraph already on screen leaves the preview where it is.
+  const scrollY = () => preview.locator("body").evaluate(() => window.scrollY);
+  await expect(paragraph(4)).toBeInViewport();
+  const before = await scrollY();
+  await clickIn(4);
+  await page.waitForTimeout(600);
+  expect(await scrollY()).toBe(before);
+});
+
 test("resizes the editor/preview split and remembers it", async ({ page }) => {
   await signIn(page);
   await page.goto("/posts/hello-world");

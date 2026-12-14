@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { api } from "@/lib/client";
+import { pickBlock, stripSourceAttrs } from "@/lib/preview-sync";
 
 const escapeHtml = (text: string) =>
   text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -14,6 +15,32 @@ const escapeHtml = (text: string) =>
 // rendered, and typing doesn't reload the frame or lose its scroll position.
 const SANDBOX = "allow-same-origin";
 
+// Two nodes show the same thing. Source offsets (data-src-*) are left out of
+// the comparison: typing in one paragraph moves every later block's offsets,
+// and that mustn't make them look changed, or each diagram <img> after it
+// would be replaced and reload.
+function sameBlock(a: Node, b: Node): boolean {
+  if (a.nodeType === 1 && b.nodeType === 1) return stripSourceAttrs((a as Element).outerHTML) === stripSourceAttrs((b as Element).outerHTML);
+  return a.isEqualNode(b);
+}
+
+// A block that stayed the same may have moved in the Markdown: give it (and
+// the marked blocks inside it) the new offsets.
+function copySourceAttrs(from: Node, to: Node): void {
+  if (from.nodeType !== 1 || to.nodeType !== 1) return;
+  const source = [from as Element, ...Array.from((from as Element).querySelectorAll("[data-src-start]"))];
+  const target = [to as Element, ...Array.from((to as Element).querySelectorAll("[data-src-start]"))];
+  source.forEach((el, i) => {
+    const t = target[i];
+    if (!t) return;
+    for (const name of ["data-src-start", "data-src-end"]) {
+      const value = el.getAttribute(name);
+      if (value === null) t.removeAttribute(name);
+      else t.setAttribute(name, value);
+    }
+  });
+}
+
 // Replaces only the top-level blocks that changed: it keeps the unchanged run
 // at the start and at the end and swaps the middle. Editing one paragraph
 // leaves every diagram <img> alone, so nothing reloads or shifts.
@@ -23,16 +50,40 @@ export function patchChildren(container: Element, html: string): void {
   const next = Array.from(template.content.childNodes);
   const prev = Array.from(container.childNodes);
   let start = 0;
-  while (start < prev.length && start < next.length && prev[start].isEqualNode(next[start])) start++;
+  while (start < prev.length && start < next.length && sameBlock(prev[start], next[start])) start++;
   let endPrev = prev.length;
   let endNext = next.length;
-  while (endPrev > start && endNext > start && prev[endPrev - 1].isEqualNode(next[endNext - 1])) {
+  while (endPrev > start && endNext > start && sameBlock(prev[endPrev - 1], next[endNext - 1])) {
     endPrev--;
     endNext--;
   }
+  for (let i = 0; i < start; i++) copySourceAttrs(next[i], prev[i]);
+  for (let k = 0; endPrev + k < prev.length; k++) copySourceAttrs(next[endNext + k], prev[endPrev + k]);
   const anchor = prev[endPrev] ?? null;
   for (const node of prev.slice(start, endPrev)) node.remove();
   for (const node of next.slice(start, endNext)) container.insertBefore(node, anchor);
+}
+
+// Scrolls the frame so the block at `offset` (a position in the Markdown) is in
+// view, a third of the way down. A block that is already fully visible is left
+// alone, so clicking around on screen doesn't make the preview jump.
+function scrollToOffset(doc: Document, offset: number): void {
+  const content = doc.getElementById("content");
+  const win = doc.defaultView;
+  if (!content || !win) return;
+  const marked = Array.from(content.querySelectorAll("[data-src-start]"));
+  const at = pickBlock(
+    marked.map((el) => ({ start: Number(el.getAttribute("data-src-start")), end: Number(el.getAttribute("data-src-end")) })),
+    offset,
+  );
+  const el = marked[at];
+  if (!el) return;
+  const rect = el.getBoundingClientRect();
+  const view = win.innerHeight;
+  if (rect.top >= 0 && rect.bottom <= view) return;
+  const lead = rect.height >= view ? 16 : (view - rect.height) / 3;
+  const behavior = win.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+  win.scrollTo({ top: Math.max(0, win.scrollY + rect.top - lead), behavior });
 }
 
 // The Studio page's stylesheets, and the classes on its <html> that define the
@@ -70,6 +121,7 @@ export function Preview({
   themeCss,
   refresh = 0,
   folder,
+  focus = null,
 }: {
   title: string;
   subtitle: string;
@@ -78,8 +130,12 @@ export function Preview({
   refresh?: number;
   /** The post's folder, so images stored next to it show before publishing. */
   folder?: string;
+  /** Scroll to the block at this offset in `body`; a new `seq` asks again for the same offset. */
+  focus?: { offset: number; seq: number } | null;
 }) {
   const [html, setHtml] = useState("");
+  // The body the shown HTML was rendered from, to tell when it is out of date.
+  const [renderedBody, setRenderedBody] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const seq = useRef(0);
 
@@ -90,6 +146,7 @@ export function Preview({
         const r = await api<{ html: string }>("/api/preview", { method: "POST", body: JSON.stringify({ body, folder }) });
         if (mine !== seq.current) return;
         setHtml(r.html);
+        setRenderedBody(body);
         setError(null);
       } catch (err) {
         if (mine !== seq.current) return;
@@ -123,6 +180,18 @@ export function Preview({
   useEffect(() => {
     if (ready) fill();
   }, [ready, fill]);
+
+  // Follow the cursor: scroll to the block it is in. The offsets belong to the
+  // rendered HTML, so wait if the text has changed since it was rendered; this
+  // runs again when the new render lands. Each request is handled once.
+  const handled = useRef(0);
+  useEffect(() => {
+    if (!focus || !ready || focus.seq === handled.current || renderedBody !== body) return;
+    const doc = frame.current?.contentDocument;
+    if (!doc) return;
+    handled.current = focus.seq;
+    scrollToOffset(doc, focus.offset);
+  }, [focus, ready, renderedBody, body, html]);
 
   return (
     <div className="flex h-full min-h-[24rem] flex-col">

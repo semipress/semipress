@@ -27,6 +27,7 @@ function inlineDirectives(
       const innerHtml = unified().use(rehypeStringify).stringify(innerHast as any);
       (parent.children as any[])[index] = {
         type: "html",
+        position: node.position,
         value: `<blockquote class="prompt-block"><p><strong>${escapeHtml(title)}</strong></p>${innerHtml}</blockquote>`,
       };
     }
@@ -39,14 +40,41 @@ function inlineDirectives(
       const dimAttrs = dims ? ` width="${dims.width}" height="${dims.height}"` : "";
       (parent.children as any[])[index] = {
         type: "html",
+        position: node.position,
         value: `<figure class="diagram"><img src="${escapeHtml(url)}" alt="${escapeHtml(alt)}"${dimAttrs} loading="lazy"><figcaption>${escapeHtml(caption)}</figcaption></figure>`,
       };
     }
     if ((node.type === "leafDirective" || node.type === "containerDirective") && node.name !== "prompt" && node.name !== "diagram" && parent && index !== undefined) {
       const html = extensionHtml(node, directives, source);
-      if (html !== null) (parent.children as any[])[index] = { type: "html", value: html };
+      if (html !== null) (parent.children as any[])[index] = { type: "html", value: html, position: node.position };
     }
   });
+}
+
+// Block-level elements that get their source offsets when asked (see
+// `sourcePositions`): what the cursor can be "in".
+const BLOCK_TAGS = new Set(["p", "h1", "h2", "h3", "h4", "h5", "h6", "ul", "ol", "li", "pre", "blockquote", "table", "hr"]);
+
+// Marks blocks with `data-src-start` / `data-src-end`, the offsets of the
+// Markdown they came from, so the Studio can scroll its preview to the block
+// the cursor is in. Top-level blocks that came from a directive or raw HTML
+// are marked through their first tag.
+function markSourcePositions(hast: any): void {
+  const mark = (node: any, topLevel: boolean) => {
+    const start = node.position?.start?.offset;
+    const end = node.position?.end?.offset;
+    if (typeof start !== "number" || typeof end !== "number") return;
+    if (node.type === "element" && BLOCK_TAGS.has(node.tagName)) {
+      node.properties = { ...node.properties, dataSrcStart: start, dataSrcEnd: end };
+    } else if (topLevel && node.type === "raw") {
+      node.value = node.value.replace(/^(\s*<[a-zA-Z][\w:-]*)/, `$1 data-src-start="${start}" data-src-end="${end}"`);
+    }
+  };
+  const walk = (node: any, topLevel: boolean) => {
+    mark(node, topLevel);
+    for (const child of node.children ?? []) walk(child, false);
+  };
+  for (const child of hast.children ?? []) walk(child, true);
 }
 
 export function renderHtml(
@@ -56,9 +84,12 @@ export function renderHtml(
   directives: DirectiveRuntime = EMPTY_RUNTIME,
   /** The file being rendered, named in an extension's errors. */
   source?: string,
+  /** `sourcePositions`: mark blocks with the offsets of their Markdown (the Studio's preview). Off for published HTML. */
+  options: { sourcePositions?: boolean } = {},
 ): string {
   const clone: Root = structuredClone(tree);
   inlineDirectives(clone, diagramUrls, diagramDims, directives, source);
   const hast = unified().use(remarkRehype, { allowDangerousHtml: true }).use(rehypeSlug).runSync(clone);
+  if (options.sourcePositions) markSourcePositions(hast);
   return unified().use(rehypeStringify, { allowDangerousHtml: true }).stringify(hast as any);
 }

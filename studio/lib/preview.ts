@@ -45,5 +45,6 @@ export async function renderPreview(body: string, contentDir?: string, folder?: 
     ),
   );
   const urls = new Map(srcs.map((src, i) => [src, diagramPreviewUrl(src, versions[i])]));
-  return renderHtml(tree, urls, new Map(), contentDir ? await loadDirectiveRuntime(contentDir) : undefined);
+  // sourcePositions: the editor scrolls the preview to the block the cursor is in.
+  return renderHtml(tree, urls, new Map(), contentDir ? await loadDirectiveRuntime(contentDir) : undefined, undefined, { sourcePositions: true });
 }

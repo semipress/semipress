@@ -701,7 +701,10 @@ link without opening the browser. Stop it with Ctrl+C.
   `semi schema`; **Write** is the Markdown body; the preview uses the site's
   styles and shows diagrams as they'll be published. Drag the divider between
   the editor and the preview to resize them (double-click it to reset); the
-  Studio remembers the width. The top bar shows a live word count of the
+  Studio remembers the width. Click a paragraph in **Write** (or move between
+  lines with the up and down keys) and the preview scrolls to that block, a
+  third of the way down; a block already fully on screen leaves the preview
+  where it is. The top bar shows a live word count of the
   body (link text counts, URLs, images, directives and HTML tags don't). **Save** rewrites
   only the frontmatter lines of the fields you changed (a changed field keeps
   its trailing comment, quotes and `[a, b]` list style), so every other line
