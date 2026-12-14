@@ -113,3 +113,28 @@ test("a site without Substack's post list gets a plain message", async () => {
   const missing = (async () => new Response("", { status: 404 })) as unknown as typeof fetch;
   await assert.rejects(listSubstackArchive("https://blog.example", missing), /works for Substack publications/);
 });
+
+test("a post's address from the list is used only if it's on the publication's own address", async () => {
+  const fakeFetch = (async () =>
+    new Response(JSON.stringify({ posts: [
+      { slug: "a", title: "A", type: "newsletter", audience: "everyone", canonical_url: "https://quiet.example/p/a-renamed" },
+      { slug: "b", title: "B", type: "newsletter", audience: "everyone", canonical_url: "http://169.254.169.254/latest" },
+      { slug: "c", title: "C", type: "newsletter", audience: "everyone", canonical_url: "https://other.example/p/c" },
+    ], nextCursor: null }), { headers: { "content-type": "application/json" } })) as unknown as typeof fetch;
+  const list = await listSubstackArchive("https://quiet.example", fakeFetch);
+  assert.deepEqual(list.map((e) => e.url), ["https://quiet.example/p/a-renamed", "https://quiet.example/p/b", "https://quiet.example/p/c"]);
+});
+
+test("a list that says there is more but gives nothing new stops with a plain message", async () => {
+  const stuck = (async () =>
+    new Response(JSON.stringify({ posts: [{ slug: "a", title: "A", type: "newsletter", audience: "everyone" }], nextCursor: "same" }), { headers: { "content-type": "application/json" } })) as unknown as typeof fetch;
+  await assert.rejects(listSubstackArchive("https://quiet.example", stuck), /may be incomplete/);
+});
+
+test("a full first page with no way to ask for more is an error, not a quiet half-import", async () => {
+  const rows = Array.from({ length: 25 }, (_, i) => ({ slug: `p${i}`, title: `P${i}`, type: "newsletter", audience: "everyone" }));
+  const full = (async () => new Response(JSON.stringify(rows), { headers: { "content-type": "application/json" } })) as unknown as typeof fetch;
+  await assert.rejects(listSubstackArchive("https://quiet.example", full), /may be incomplete/);
+  const short = (async () => new Response(JSON.stringify(rows.slice(0, 3)), { headers: { "content-type": "application/json" } })) as unknown as typeof fetch;
+  assert.equal((await listSubstackArchive("https://quiet.example", short)).length, 3);
+});

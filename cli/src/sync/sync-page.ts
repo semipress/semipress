@@ -33,7 +33,7 @@ export async function syncPage(
   const directives = opts.directives ?? EMPTY_RUNTIME;
   checkDirectives(tree, directives, path.relative(contentDir, filePath), opts.warn ?? (() => {}));
   for (const blank of new Set(findPlaceholders(body))) {
-    (opts.warn ?? (() => {}))(`This page still has a blank to fill in: "${blank}". Replace the [FILL IN: ...] text before you publish it.`, sourcePath);
+    (opts.warn ?? (() => {}))(`This page still has something to finish before you publish it: ${blank.startsWith("the ") ? blank : `fill in "${blank}"`}.`, sourcePath);
   }
   const fingerprint = directiveFingerprint(tree, directives);
   const contentHash = fingerprint ? sha256(raw + "\u0000" + fingerprint) : sha256(raw);

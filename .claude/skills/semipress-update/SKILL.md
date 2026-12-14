@@ -12,12 +12,16 @@ or their keys.
 ## Steps
 1. From `semipress/`: `npm run semi -- update --check`. If it says "up to date", say so and stop.
 2. If an update is available, tell them in plain words what's in it (the list is the change
-   titles; summarise, don't just paste) and the latest release name if there is one. If a change
-   mentions a database change or "breaking", say so and say what it means for them. Ask:
-   "Want me to update now?"
-3. On yes: `npm run semi -- update`. It updates the files, installs new packages if needed, and brings
-   the database up to date. Read the result to them.
-4. If the site or the Studio is running, restart them (stop and start again as in setup stage 8).
+   titles; summarise, don't just paste) and the latest release name if there is one. The titles
+   don't reliably say whether the database changes, so also look (read-only):
+   `git diff --stat HEAD..@{u} -- supabase/migrations extensions.json` (from `semipress/`). New
+   files under `supabase/migrations` mean the database will be changed too; say so and say what
+   it means (their tables get a new addition; their writing is never touched). If you can't tell,
+   say that plainly. Ask: "Want me to update now?"
+3. On yes, **stop the site and the Studio first** (the update reinstalls packages, which they
+   can break while running). Then `npm run semi -- update`. It updates the files, installs new
+   packages if needed, and brings the database up to date. Read the result to them.
+4. Start the site and the Studio again (as in setup stage 8).
 5. `npm run semi -- doctor --content-dir ../content` and report. Everything green is done.
 
 ## If something is in the way

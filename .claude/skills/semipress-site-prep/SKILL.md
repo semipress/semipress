@@ -43,8 +43,9 @@ someone qualified, especially before taking payments or if readers are in the EU
 2. Fill every `[FILL IN: ...]` blank with what they tell you (contact email; the newsletter
    provider's name). Don't guess. Publishing warns about any blank left.
 3. When they're satisfied (or have had it reviewed), remove the "Template: read it..." line
-   and move the file: `mv ../content/drafts/legal/privacy.md ../content/pages/privacy.md`, likewise terms.
-   Check the "Last updated" date.
+   (publishing warns if it's still there) and move the file for them (they can't do this in the
+   Studio): `mv ../content/drafts/legal/privacy.md ../content/pages/privacy.md`, likewise terms.
+   Say what you're moving and why. Check the "Last updated" date.
 4. Link them in the footer: Studio, **Site**, **Footer**, add "Privacy policy" (`/privacy`) and
    "Terms of service" (`/terms`).
 5. `semi publish --dry-run`, then publish. Remind them to update the pages whenever the site

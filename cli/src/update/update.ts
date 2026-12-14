@@ -4,6 +4,7 @@
 // then installs what changed and runs `semi migrate`. See
 // docs/specs/2026-12-11-guided-setup-design.md.
 import { execFile } from "node:child_process";
+import fs from "node:fs/promises";
 import path from "node:path";
 import { ConfigError, NetworkError, UsageError, ValidationError } from "../errors.js";
 
@@ -59,7 +60,9 @@ const NOT_GIT =
 
 export async function checkUpdate(root: string, run: Runner = defaultRunner): Promise<UpdateCheck> {
   try {
-    await git(run, root, "rev-parse", "--is-inside-work-tree");
+    // The folder must be a Git copy in its own right, not a folder inside someone else's repository.
+    const top = await git(run, root, "rev-parse", "--show-toplevel");
+    if ((await fs.realpath(top)) !== (await fs.realpath(root))) throw new Error("inside another repository");
   } catch {
     throw new ConfigError(NOT_GIT);
   }
@@ -105,7 +108,11 @@ export async function applyUpdate(root: string, run: Runner = defaultRunner): Pr
     );
   }
   const before = await git(run, root, "rev-parse", "HEAD");
-  await git(run, root, "merge", "--ff-only", check.upstream);
+  try {
+    await git(run, root, "merge", "--ff-only", check.upstream);
+  } catch (err) {
+    throw new ValidationError(`The update couldn't be applied, so nothing was changed. This usually means a file you added yourself has the same name as one in the update. Ask Claude to help you move yours aside.\n${(err as Error).message}`);
+  }
   const changed = (await git(run, root, "diff", "--name-only", `${before}..HEAD`)).split("\n");
   let installed = false;
   if (changed.some((f) => ["package.json", "package-lock.json"].includes(path.basename(f)))) {

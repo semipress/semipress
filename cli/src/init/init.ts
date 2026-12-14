@@ -112,15 +112,15 @@ ${name} is a publication by ${byline}. This page explains what information the s
 
 ## What this site collects
 
-Today, the site does not ask readers for an account and does not store personal information about them. Like any website, the hosting provider may keep standard server logs (such as IP address, browser type and the pages requested) for security and reliability.
+Today, the site does not ask readers for an account, and the site itself does not store personal information about them. Like any website, the hosting provider may keep standard server logs (such as IP address, browser type and the pages requested) for security and reliability.
 
 ## Newsletter signups
 
-The subscribe form on this site sends you to the newsletter provider's own page, where you complete your signup. The provider collects and stores your email address, and its own privacy policy applies to that information. [FILL IN: the name of your newsletter provider, for example Substack.] This site does not receive or store the email address you type into the form.
+The subscribe form on this site opens the newsletter provider's own signup page in a new tab, with the email you typed filled in, and you complete your signup there. The provider collects and stores your email address, and its own privacy policy applies to that information. [FILL IN: the name of your newsletter provider, for example Substack.] This site does not receive or store the email address you type into the form.
 
-## Links to other sites
+## Links and embedded videos
 
-Posts and pages may link to other websites. Their privacy practices are their own.
+Posts and pages may link to other websites, and may embed videos (for example from YouTube). A video only loads after you click it, and the video host may then collect information about you under its own policy. Other sites' privacy practices are their own.
 
 ## Changes
 

@@ -41,6 +41,7 @@ export async function listSubstackArchive(site: string, fetchImpl: typeof fetch 
     throw new ValidationError(`"${site}" isn't a web address. Use your publication's address, such as https://yourname.substack.com`);
   }
   const out: ArchiveEntry[] = [];
+  const seen = new Set<string>();
   let cursor: string | null = null;
   for (let page = 0; page < MAX_PAGES; page++) {
     let res: Response;
@@ -61,19 +62,42 @@ export async function listSubstackArchive(site: string, fetchImpl: typeof fetch 
     }
     const rows: any[] = Array.isArray(body) ? body : Array.isArray(body?.posts) ? body.posts : [];
     cursor = typeof body?.nextCursor === "string" && body.nextCursor ? body.nextCursor : null;
+    let added = 0;
     for (const r of rows) {
-      if (typeof r?.slug !== "string") continue;
+      if (typeof r?.slug !== "string" || seen.has(r.slug)) continue;
+      seen.add(r.slug);
+      added++;
       out.push({
         slug: r.slug,
         title: String(r.title ?? r.slug),
         type: String(r.type ?? "newsletter"),
         audience: String(r.audience ?? "everyone"),
-        url: typeof r.canonical_url === "string" && r.canonical_url ? r.canonical_url : `${origin}/p/${r.slug}`,
+        url: sameOriginUrl(r.canonical_url, origin) ?? `${origin}/p/${r.slug}`,
       });
     }
-    if (!cursor || rows.length === 0) break;
+    // The list said there was more but gave nothing new (a changed response, or an API that
+    // ignores the cursor): stop rather than loop, and say so rather than look complete.
+    if (cursor && added === 0) throw new NetworkError("Substack's list of posts didn't move on to the next page, so the list may be incomplete. Nothing was imported. Try again later, or import posts one at a time with `semi import <link>`.");
+    if (!cursor) {
+      if (rows.length >= PAGE) {
+        throw new NetworkError(`Substack returned a full page of ${PAGE} posts and no way to ask for more, so the list may be incomplete. Nothing was imported. Import posts one at a time with \`semi import <link>\`, or try again later.`);
+      }
+      break;
+    }
   }
   return out;
+}
+
+// A post's own address from the list, only if it's on the publication's own address:
+// the list is data from the network, and we only fetch the site the writer named.
+function sameOriginUrl(value: unknown, origin: string): string | null {
+  if (typeof value !== "string" || !value) return null;
+  try {
+    const u = new URL(value);
+    return u.origin === origin ? u.toString() : null;
+  } catch {
+    return null;
+  }
 }
 
 const exists = (p: string) => fs.access(p).then(() => true, () => false);

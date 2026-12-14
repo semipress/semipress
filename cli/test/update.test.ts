@@ -133,3 +133,17 @@ test("parses flags", () => {
   assert.deepEqual(parseUpdateArgs(["--check", "--json"]), { help: false, json: true, check: true });
   assert.throws(() => parseUpdateArgs(["--bogus"]), UsageError);
 });
+
+test("a Semipress folder inside someone else's Git repository is not treated as a Git copy", async () => {
+  const { base } = await repos();
+  const inner = path.join(base, "user", "not-semipress");
+  await fs.mkdir(inner, { recursive: true });
+  await assert.rejects(checkUpdate(inner, runner([])), (e: Error) => e instanceof ConfigError && /downloaded with Git/.test(e.message));
+});
+
+test("an update blocked by one of the writer's own untracked files says so in plain words", async () => {
+  const { user, publish } = await repos();
+  await fs.writeFile(path.join(user, "b.txt"), "mine, not tracked");
+  await publish("b.txt", "two", "Add the thing");
+  await assert.rejects(applyUpdate(user, runner([])), (e: Error) => e instanceof ValidationError && /nothing was changed/.test(e.message) && /same name/.test(e.message));
+});
