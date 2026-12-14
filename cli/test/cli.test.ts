@@ -151,3 +151,10 @@ test("import --all needs an address and a folder, and --limit needs a whole numb
   assert.equal((await runCli(["import", "--all", "https://x.substack.com", "--content-dir", "/tmp/x", "--limit", "abc"])).exitCode, 2);
   assert.match((await runCli(["import", "--help"])).stdout, /--all/);
 });
+
+test("update --help shows an example, and an unknown option is a usage error (exit 2)", async () => {
+  const help = await runCli(["update", "--help"]);
+  assert.equal(help.exitCode, 0);
+  assert.match(help.stdout, /semi update --check|update --check/);
+  assert.equal((await runCli(["update", "--bogus"])).exitCode, 2);
+});

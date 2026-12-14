@@ -139,6 +139,12 @@ the migration state anyway.
   documented. Treat a database as in use only when its tracking rows predate the
   current run's start by a finished run, if it ever causes confusion.
 
+## Updating (follow-ups)
+- Publish tagged releases (0.1.0 first) with release notes, so `semi update --check`
+  and GitHub's "Releases" watch have something to say.
+- Offer to update from the Studio (a banner when `--check` finds something).
+- Updating while the site and Studio are running: restart them automatically.
+
 ## Importing posts (follow-ups and future optimizations)
 - **Videos uploaded straight to Substack.** `semi import` now reports one and leaves
   it out (the page only holds an empty placeholder with a media id). Bringing it

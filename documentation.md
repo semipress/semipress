@@ -283,6 +283,7 @@ items are written (every sync is hash-gated), so re-running is safe.
 | `semi schema [--json]` | Prints the frontmatter fields and directives the CLI understands. No database needed |
 | `semi migrate [--dry-run] [--baseline] [--contract] [--json]` | Brings the database to the schema this version expects (core and installed extensions) |
 | `semi init --content-dir <path> --name <text> --byline <text> [--welcome-post] [--no-git] [--json]` | Creates a new content folder (`site.yml`, About page, `CLAUDE.md`, drafts and assets folders, and privacy and terms templates in `drafts/legal/`) and starts a local Git history. Only works on a new or empty folder |
+| `semi update [--check] [--json]` | Brings Semipress itself up to date from GitHub: `--check` only lists what's new. Updating only fast-forwards (it stops and changes nothing if you've changed Semipress's own code), installs new packages if needed, then runs `semi migrate`. Your writing, settings and keys aren't touched |
 | `semi import --all <site address> --content-dir <path> [--limit <n>] [--draft] [--json]` | Brings every free post of a Substack publication in one go (paid posts, podcasts and posts already in the folder are skipped, each with its reason; one failing post doesn't stop the rest) |
 | `semi import <url> --content-dir <path> [--slug <slug>] [--draft] [--json]` | Brings one of your own published posts (from Substack or any public page) into the content folder as Markdown, with its images stored beside it. Never changes the words |
 | `semi doctor [--content-dir <path>] [--json]` | Checks your setup (tools, credentials, database, migrations, extensions) and says how to fix what's wrong. Read-only |
@@ -548,6 +549,21 @@ uses `SUPABASE_DB_URL` like `semi publish` and needs no content folder.
   pending, heldBack, warnings }`. Exit codes: 0 success, 2 usage, 4 config
   (missing `SUPABASE_DB_URL`, a badly named file, an untracked database), 5 a
   database error, including a migration whose SQL failed.
+
+### `semi update`
+
+Writers get new Semipress features by updating their copy. `semi update --check`
+fetches from GitHub and lists what's new (and the latest release, once there are
+tagged releases); `semi update` applies it: `git merge --ff-only`, `npm ci` only if
+`package.json` or `package-lock.json` changed, then `semi migrate`. It refuses, and
+changes nothing, if Semipress's own files have edits in them or if the writer has
+commits of their own (a fast-forward isn't possible); in both cases the message
+says to ask Claude for help and to keep customizations in the content folder or an
+extension, which updates never touch. Updates are applied when the writer asks:
+nothing updates by itself. Contract migrations are still held back by
+`semi migrate`, as always. To hear about releases, watch the repo on GitHub
+(Watch, Custom, Releases) or follow `github.com/semipress/semipress/releases.atom`
+in any feed reader.
 
 ### `semi import`
 
