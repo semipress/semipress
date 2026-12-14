@@ -14,8 +14,8 @@ migration, a hosting account, environment variables and a terminal.
       in plain language and macOS first, from nothing to their own site and
       Studio running locally with one of their own posts imported. Secrets are
       typed into the `.env` files by the writer, never into the chat. Written
-      and checked piece by piece; **still to do: a full run on a clean Mac
-      account, and an independent review**
+      and checked piece by piece; a tour, a get-the-site-ready path and an
+      update skill follow it. **Still to do: a full run on a clean Mac account**
 - [ ] Fewer accounts and steps: look at one provider instead of several, or a
       one-click deploy, and cut every step an agent can't do for the writer
 

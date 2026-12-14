@@ -60,6 +60,16 @@ Writes only under the content folder's `posts/<slug>/`, never overwrites an exis
 
 Creates the content folder from a starter: `site.yml` (name and byline from the two answers, neutral fallbacks elsewhere), an About page, a placeholder post (used only as the import fallback), and `git init`. Idempotent: refuses to touch a non-empty folder. Content folder `CLAUDE.md` is included so the writer's agent keeps the house rules.
 
+## After setup: two paths (agreed 2026-12-14)
+
+When setup ends the agent offers a **tour** (recommended for a new writer) and **getting
+the site ready**, each its own skill: `semipress-tour`, `semipress-site-prep`. A third,
+`semipress-update`, applies updates on request. Supporting code: `semi import --all`
+(a Substack archive in one go), privacy and terms templates created by `semi init`
+as unpublished drafts, with `[FILL IN: ...]` blanks that publishing warns about, and
+`semi update [--check]`. The tour states what Semipress cannot do yet. Putting the site
+online (Vercel) and a custom domain are not offered at this stage.
+
 ## How the folders are laid out (decided while building, to confirm)
 
 Claude Code only loads a project's safety settings and notes from the folder it

@@ -15,6 +15,11 @@ If I say "set up Semipress" or "continue", or `semipress/` or `content/` is
 missing or incomplete, read `semipress/.claude/skills/semipress-setup/SKILL.md`
 and follow it from where I left off.
 
+## Other things I can ask for
+- "Show me what Semipress can do": `semipress/.claude/skills/semipress-tour/SKILL.md`
+- "Get my site ready": `semipress/.claude/skills/semipress-site-prep/SKILL.md`
+- "Update Semipress": `semipress/.claude/skills/semipress-update/SKILL.md`
+
 ## Rules for you
 - I'm a writer, not a developer. Explain what you're about to do in plain words
   and why, then do it. One step at a time. Tell me what to click when I have to.

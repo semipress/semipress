@@ -1,0 +1,98 @@
+---
+name: semipress-tour
+description: Use after Semipress is set up, when the writer wants to learn what it can do (and can't do yet): a hands-on walkthrough of the Studio, diagrams, search metadata, copy for the newsletter, the newsletter signup, what's planned, and how updates work. Triggers include "show me what Semipress can do", "give me a tour", "what can I do with this", and the first option offered at the end of setup.
+---
+
+# A tour of Semipress
+
+The writer has Semipress running with one of their own posts. Your job is to show them
+what it can do by **doing it with them on their own post**, and to be honest about what it
+can't do yet. Aim for 20 to 30 minutes. Every part is skippable: ask before each one
+("want to see diagrams next?") and move on if they'd rather not.
+
+## How to behave
+Same rules as the setup skill (`semipress/.claude/skills/semipress-setup/SKILL.md`):
+plain words, one step at a time, explain jargon. Never ask for a secret in chat, never
+read `.env` files, never write or rewrite their words. When you make something for them
+(a diagram, a description), say what it is and that nothing is saved until they choose to.
+Say plainly what each AI feature does and that it uses their own Claude plan.
+
+## Before you start
+1. Make sure the site and the Studio are running (stage 8 of setup started them). If
+   not, start them from the home folder: site with `cd semipress/web && npm run dev`
+   (background), Studio with `cd semipress && npm run semi -- studio --content-dir ../content`.
+2. Run `npm run semi -- doctor --content-dir ../content`. If something fails, fix that first.
+3. Open their imported post in the Studio and use it for everything below.
+
+## 1. The Studio
+Show, in this order: the **Posts** list (drafts first); the post's **Details** form
+(title, search description, status, series) and **Write**, which is the Markdown text
+with a live preview beside it; **Save** (or Cmd+S). Be honest: the Studio edits the text
+with a preview; it isn't a Word-style editor yet. Many writers write in Google Docs or
+Claude and bring it in: they can ask you to bring a document in, and you only format,
+never rewrite. Mention **Pages**, **Series** and **Site** (name, menu, footer, fonts and
+colours) as tabs they'll use later.
+
+## 2. Diagrams (the showpiece)
+In the Studio, select a paragraph of their post that describes a process, a comparison or
+a set of parts, and choose **Make diagram**. Claude Code on their own machine, using their
+own Claude plan, draws it in the site's fonts and colours. Show the result in the preview,
+then use a follow-up message to change it ("make it simpler", "use three boxes"): that's
+**Refine diagram**. When they save, a `::diagram` line is added to the post. Explain:
+the diagram is stored as a file in their folder, Git keeps its history, and publishing
+turns it into a picture with their watermark. Nothing is changed until they Save. If it
+fails, check Claude Code is signed in and that Chromium was installed (setup stage 2).
+
+## 3. Search and AI metadata
+Click **Suggest metadata**: Claude drafts the search description, summary, "questions this
+answers", FAQ and topics from the post, filling the form only; nothing is saved until they
+Save. Explain that the last two are for AI tools, not readers: every post is also
+available as plain Markdown at `/p/<slug>.md` and the site has `/llms.txt`, so AI tools can
+read it. (Say it neutrally; it's their choice what to keep.)
+
+## 4. Update site, then look
+Click **Update site**: it shows what will change, asks, then sends it. Open the post at
+http://localhost:3000 to see the diagram, image and formatting as readers will. Explain
+that "Update site" sends changes to their Supabase and commits them to their folder's Git
+history, and that nothing is on the internet for anyone else yet.
+
+## 5. Copy for the newsletter
+Open the post's **Copy for newsletter**. **Full post** copies the whole post as clean
+formatting to paste into a new post in Substack's editor (title and subtitle have their
+own Copy buttons); **Teaser** is a short blurb with the summary, a diagram and a link. Read
+the dialog's warnings to them. It needs the **Site address** (Site tab) to build the
+link back to the post: if they don't have one yet, show the dialog and explain that it
+will work properly once the site is online; don't set a made-up address.
+
+## 6. The newsletter signup (how it works today)
+Semipress doesn't send newsletters or keep a subscriber list yet: the newsletter stays on
+Substack. The site's signup box (on the home page and under every post) takes an email
+and sends the reader to the writer's Substack signup page with it filled in, so they finish
+there. To turn it on, they paste their Substack signup address (for example
+`https://yourname.substack.com/subscribe`) into **Site, Newsletter, Subscribe URL** in the
+Studio; with none set, the box is hidden. Offer the alternative in one sentence: instead,
+they can paste Substack's own embed code into a page or post, but that form can't be
+styled to match the site. Don't push either; ask which they prefer and help set it.
+
+## 7. What it can't do yet, and what's coming
+Say this plainly, as a list: no comments, no paid subscriptions or memberships, no
+sending newsletters from Semipress, one author, and the site only runs on their computer
+until they put it online (that needs a Vercel account; a later step, not today). In
+development as add-ons ("extensions"): comments, testimonials, sponsorships, paid video,
+payments with Stripe, and newsletters sent from Semipress. Nothing is promised for a date.
+Add: they can ask you to build features of their own into their copy, ideally as an
+extension (`semi extension add`) so updates never clash with them.
+
+## 8. Updates
+Semipress keeps getting updates, and they choose when to take them. To hear about them:
+on https://github.com/semipress/semipress click **Watch**, then **Custom**, tick
+**Releases** (needs a free GitHub account), or follow
+`github.com/semipress/semipress/releases.atom` in any feed reader. To update, they say
+"update Semipress" and you follow `semipress/.claude/skills/semipress-update/SKILL.md`.
+Updates never touch their writing, settings or keys. The one thing that can get in the way is
+changes made to Semipress's own code, which is why custom features belong in extensions.
+
+## Finish
+Ask what they thought and what was unclear. Then offer the other path: "Want to get your
+site ready next (bring over all your posts, your privacy policy and terms, your About page and the look)?"
+If yes, follow `semipress/.claude/skills/semipress-site-prep/SKILL.md`.

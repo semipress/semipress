@@ -1,0 +1,39 @@
+---
+name: semipress-update
+description: Use when the writer wants to update Semipress to the latest version, or asks what's new. Checks for updates, explains what's in them, asks, then updates safely. Triggers include "update Semipress", "is there a new version", "what's new in Semipress".
+---
+
+# Updating Semipress
+
+Updates bring new features and fixes. The writer decides when. **Never update without asking.**
+An update changes Semipress's own files only: never their writing (`content/`), their settings
+or their keys.
+
+## Steps
+1. From `semipress/`: `npm run semi -- update --check`. If it says "up to date", say so and stop.
+2. If an update is available, tell them in plain words what's in it (the list is the change
+   titles; summarise, don't just paste) and the latest release name if there is one. If a change
+   mentions a database change or "breaking", say so and say what it means for them. Ask:
+   "Want me to update now?"
+3. On yes: `npm run semi -- update`. It updates the files, installs new packages if needed, and brings
+   the database up to date. Read the result to them.
+4. If the site or the Studio is running, restart them (stop and start again as in setup stage 8).
+5. `npm run semi -- doctor --content-dir ../content` and report. Everything green is done.
+
+## If something is in the way
+- **"You've changed Semipress's own files" or "your own changes":** nothing was changed. Ask
+  what they changed and why. Explain that custom features belong in an extension or the content
+  folder because updates never touch those. Don't discard or overwrite their changes. To keep
+  both, help them (with their agreement) commit their changes on a separate branch and combine them, one
+  step at a time, explaining each; if it gets complicated, stop and tell them it's fine to stay
+  on their current version until they're ready.
+- **Database couldn't be updated:** the files are updated. Run `npm run semi -- doctor`, fix
+  what it names (usually a key in `cli/.env`, typed by them, never read by you), then
+  `npm run semi -- migrate`.
+- **Couldn't reach GitHub:** check their internet and try again.
+- **Held-back "contract" migrations:** `semi migrate` holds these back until the site that
+  doesn't need the old thing is running. Never use `--contract` unless the release notes say to.
+
+## Keeping up
+They can watch https://github.com/semipress/semipress (Watch, Custom, Releases) or follow
+`github.com/semipress/semipress/releases.atom` in a feed reader to hear about releases.

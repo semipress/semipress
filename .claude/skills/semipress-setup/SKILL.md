@@ -240,8 +240,15 @@ stage 8. (If they come back later and you're resuming, ask before trying stage 7
 2. Tell them, briefly and warmly, what they now have: their own database, their
    own writing folder (with its history on their computer), their site running
    here, and the Studio.
-3. Say what's next, and that you can help with any of these whenever they're ready:
-   put the site online, import the rest of their posts from Substack, give it
-   their own domain, add a newsletter signup.
+3. Offer the **two paths**, plainly, and recommend the first for someone new:
+   1. **A tour** (recommended): "Learn what Semipress can do, and can't do yet": the Studio,
+      making diagrams, search metadata for AI tools, copying a post into your newsletter,
+      how the newsletter signup works, what's coming and how updates work. Follow
+      `semipress/.claude/skills/semipress-tour/SKILL.md`.
+   2. **Get the site ready**: bring over all their posts, put in their own privacy policy and
+      terms, write the About page, set the look, and back up their writing. Follow
+      `semipress/.claude/skills/semipress-site-prep/SKILL.md`.
+   They can do either now, or come back to it in any order. Don't offer to put the site online or
+   connect a domain yet: if asked, say it needs a Vercel account and comes later.
 4. Remind them: next time, open Claude Code in this same folder, and ask to
    "start the site and the Studio" or "publish my changes".

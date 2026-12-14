@@ -238,8 +238,20 @@ empty folder; it downloads Semipress and follows the repo's
 6. The writer pastes the link to one of their own published posts and
    `semi import` brings it in (a placeholder post if they have none).
 7. `semi publish`, then the site (http://localhost:3000) and the Studio start.
-8. A last `semi doctor`, and what comes next (putting the site online, importing
-   more posts, a domain).
+8. A last `semi doctor`, then two paths are offered (each is its own skill, and the
+   writer can do either, in any order, now or later):
+   - **A tour** (`semipress-tour`, recommended first): the Studio, making diagrams,
+     Suggest metadata and the AI-readable copies, Copy for the newsletter, how the
+     newsletter signup works today (a Substack signup address in `site.yml`; Substack's
+     own embed only as pasted HTML), an honest list of what Semipress can't do yet
+     and what's planned, and how updates work.
+   - **Get the site ready** (`semipress-site-prep`): `semi import --all` for the
+     whole Substack archive, the privacy and terms templates (put in
+     `drafts/legal/` by `semi init`, filled in and moved to `pages/` after review),
+     the About page (the writer's own words), the site's look, and a backup of the
+     content folder (Time Machine and a private GitHub repository).
+   Updating is a third skill (`semipress-update`) on top of `semi update`. Putting
+   the site online (Vercel) and a custom domain are deliberately not offered yet.
 
 Each stage is skipped when it's already done, so a writer can stop and say
 "continue setting up Semipress". macOS only for now. Design:
