@@ -135,3 +135,10 @@ test("a canvas sized in a <style> block is accepted; a page with no sized root d
   await assert.rejects(generateDiagram(dir, { format: "canvas", selection: "S", title: "T", body: "B" }, { bin }), /no sized <div>.*saved in/s);
   assert.match(await fs.readFile(REJECTED_ANSWER_FILE, "utf8"), /No canvas/);
 });
+
+test("a new diagram's folder falls back to an existing one, or to one named after the post", async () => {
+  const { fallbackTopic } = await import("../lib/diagram-text.ts");
+  assert.equal(fallbackTopic(["schema-design", "other"], "Whatever"), "schema-design");
+  assert.equal(fallbackTopic([], "The Technicality Spectrum"), "the-technicality-spectrum");
+  assert.equal(fallbackTopic([], "???"), "diagrams");
+});

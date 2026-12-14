@@ -1,5 +1,6 @@
 // Text helpers for Make diagram that run in the browser as well as on the
 // server: finding and writing ::diagram lines, and the ERD page wrapper.
+import { slugify } from "./slug";
 
 export type DiagramFormat = "canvas" | "erd";
 export type DiagramAttrs = { src: string; alt: string; caption: string };
@@ -123,4 +124,10 @@ export function isErdPage(html: string): boolean {
 export function erdSource(html: string): string | null {
   const m = /<script type="text\/plain" id="erd-source">\n?([\s\S]*?)\n?<\/script>/.exec(html);
   return m ? m[1].replace(/<\\\/script/gi, "</script").trim() : null;
+}
+
+// The Folder a new diagram goes in when the post has none yet: the first existing folder, or one
+// named after the post, so the field is never left empty (the Save button needs it).
+export function fallbackTopic(topics: string[], title: string): string {
+  return topics[0] ?? (slugify(title) || "diagrams");
 }

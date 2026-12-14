@@ -79,17 +79,35 @@ the site's fonts and colours. Walk them through it one step at a time:
    newsletter**. It stays greyed out until some text is selected (hovering explains this).
 3. A window opens. Under **Format**, leave **Diagram** selected (boxes, labels and arrows, for ideas and
    comparisons); the other choice, **Entity relationship diagram**, is for tables and how they relate. The
-   **Instructions** box is optional: a hint such as "compare Slack and Notion side by side". Click **Generate**.
+   **Instructions** box is optional: anything that steers the drawing (what to emphasise, how many boxes, which
+   way it should read). Click **Generate**.
 4. Wait: it says "Claude Code is drawing… this can take a minute or two", and there's a **Cancel**
    button. The diagram then appears in the window.
 5. To change it, type what they want in **What to change** ("make it flow top-down", "use three boxes")
    and click **Make this change**. Each attempt becomes a version tab (v1, v2, ...) they can switch between.
-   **Preview as published** shows the final picture, with their watermark, as readers will see it.
+   **Preview as published** shows the final picture as readers will see it.
 6. When it looks right, check **Folder**, **File name**, **Alt text** (a short description for
-   screen readers) and **Caption**, then click **Save diagram**. That writes the diagram as a file in
+   screen readers) and **Caption**, then click **Save diagram**. **Folder** is just a name for a group of
+   related diagrams, inside `diagrams/` in their content folder. It's filled in for them (the folder
+   their other diagrams use, or one named after the post) and created if it doesn't exist, so they can
+   leave it. **File name** and the text boxes are filled in from Claude's answer. That writes the diagram as a file in
    their `content/diagrams/` folder and adds a `::diagram` line after the paragraph. Then they
    **Save** the post as usual (Cmd+S).
    Closing the window before saving throws the versions away (it asks first).
+
+**The watermark.** Say what it is, since they've not met the word: a small logo stamped in the corner of
+every diagram picture, so the diagram still carries their name when someone shares or copies it. It
+only appears if they've set one (**Site**, **Images**, **Watermark**, a picture file in `content/assets/`);
+by default there is none. Claude is told to leave that corner empty so the logo never covers anything.
+
+**Their diagram style guide.** Diagrams follow a style guide so they all look like the same publication.
+Two places control it: the site's **Theme** (Site tab: font, text colour, main accent colour) and
+`content/diagram-style.yml`, a short commented file with the diagram-only choices (background colour, an
+optional second colour for telling two groups apart, and whether content sits centred or to the left). To
+make it their own, they change the Theme in the Studio, and ask you to edit `diagram-style.yml` in
+plain words ("make the background white and add a second colour"); you change only that file and show
+them the change. Say that it applies to diagrams made or refined from then on; diagrams they've already
+made keep their look until refined.
 
 Explain: nothing is changed until they click Save diagram; the diagram is a file in their folder
 with its Git history; publishing turns it into a picture. To change one later, put the cursor on its

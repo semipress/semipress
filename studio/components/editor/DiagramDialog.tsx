@@ -6,6 +6,7 @@ import { Modal } from "@/components/Modal";
 import { INPUT } from "@/lib/ui";
 import {
   defaultTopic,
+  fallbackTopic,
   diagramLineAt,
   erdPage,
   formatDiagramLine,
@@ -65,7 +66,7 @@ export function DiagramDialog({
       .then((r) => {
         setTopics(r.topics);
         setAvailable(r.available);
-        setTopic((t) => t || r.topics[0] || "");
+        setTopic((t) => t || fallbackTopic(r.topics, title));
       })
       .catch((err) => setError(err.message));
     if (target.kind === "refine") {
@@ -232,7 +233,7 @@ export function DiagramDialog({
                   <span className={LABEL}>
                     Instructions <span className="font-normal text-muted">(optional)</span>
                   </span>
-                  <textarea value={instructions} onChange={(e) => setInstructions(e.target.value)} rows={3} className={`${input} mt-1`} placeholder="For example: compare Slack and Notion side by side" />
+                  <textarea value={instructions} onChange={(e) => setInstructions(e.target.value)} rows={3} className={`${input} mt-1`} placeholder="For example: show this as three steps, left to right" />
                 </label>
               </>
             )}
@@ -320,6 +321,7 @@ export function DiagramDialog({
                   <label>
                     <span className={LABEL}>Folder</span>
                     <input list="diagram-topics" value={topic} onChange={(e) => setTopic(e.target.value)} disabled={refining} className={`${input} mt-1`} />
+                    {!refining && <span className="mt-1 block text-xs text-muted">Groups related diagrams inside diagrams/. Pick one or type a new name; it's created if it doesn&apos;t exist.</span>}
                     <datalist id="diagram-topics">
                       {topics.map((t) => (
                         <option key={t} value={t} />

@@ -65,6 +65,9 @@ nav:
     href: "/about"
 footer:
   copyright: ${q(byline)}
+# A small logo stamped in the corner of every diagram picture (optional; put the file in assets/):
+# images:
+#   watermark: "assets/watermark.png"
 # Where your newsletter signup lives (for example your Substack's /subscribe page).
 # subscribe_url: "https://yourname.substack.com/subscribe"
 # Your site's address once it has one, with no path.
@@ -92,6 +95,21 @@ status: published
 
 This is a placeholder post so your new site has something on it. Replace it with
 your own writing, or delete this folder once you have a post of your own.
+`;
+
+// The diagrams' style guide, with the defaults the Studio uses made visible and editable.
+const diagramStyle = () => `# diagram-style.yml: the style guide for diagrams you make in the Studio.
+# The font, text colour and main accent colour come from site.yml's \`theme\` (Studio:
+# Site, then Theme), so diagrams match your site. This file holds what is specific to
+# diagrams. Changes apply to diagrams made or refined from now on; a diagram you've
+# already made keeps its look until you Refine it.
+
+palette:
+  background: "#fdfcfa"   # the diagram's background colour
+  # secondary: "#53d3f3"  # an optional second colour, used only to tell two groups apart
+
+# How content sits on the canvas: centered (the default) or left.
+layout: centered
 `;
 
 const today = () => new Date().toISOString().slice(0, 10);
@@ -207,6 +225,8 @@ export async function initContentFolder(opts: InitOptions): Promise<InitResult> 
     "drafts/legal/privacy.md": privacyTemplate(name, byline),
     "drafts/legal/terms.md": termsTemplate(name, byline),
     "assets/.gitkeep": "",
+    "diagrams/.gitkeep": "",
+    "diagram-style.yml": diagramStyle(),
   };
   if (opts.welcomePost) files["posts/welcome/post.md"] = welcomePostMd(name);
 

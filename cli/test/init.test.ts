@@ -112,3 +112,14 @@ test("findPlaceholders lists each [FILL IN: ...] blank", () => {
   assert.deepEqual(findPlaceholders("a [FILL IN: your email] b [FILL IN:  the provider ] c"), ["your email", "the provider"]);
   assert.deepEqual(findPlaceholders("nothing here"), []);
 });
+
+test("creates the diagrams folder and a diagram style guide the Studio can read", async () => {
+  const dir = path.join(await tmp(), "dg");
+  await initContentFolder({ dir, name: "A", byline: "B", git: false });
+  await fs.access(path.join(dir, "diagrams"));
+  const yaml = (await import("yaml")).parse(await fs.readFile(path.join(dir, "diagram-style.yml"), "utf8"));
+  assert.equal(yaml.palette.background, "#fdfcfa");
+  assert.equal(yaml.layout, "centered");
+  const site = parseSiteYml(await fs.readFile(path.join(dir, "site.yml"), "utf8"), "site.yml");
+  assert.equal(site.images, undefined);
+});

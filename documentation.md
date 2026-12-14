@@ -294,7 +294,7 @@ items are written (every sync is hash-gated), so re-running is safe.
 | `semi publish --content-dir <path> [--dry-run] [--json]` | Syncs the content folder to Supabase |
 | `semi schema [--json]` | Prints the frontmatter fields and directives the CLI understands. No database needed |
 | `semi migrate [--dry-run] [--baseline] [--contract] [--json]` | Brings the database to the schema this version expects (core and installed extensions) |
-| `semi init --content-dir <path> --name <text> --byline <text> [--welcome-post] [--no-git] [--json]` | Creates a new content folder (`site.yml`, About page, `CLAUDE.md`, drafts and assets folders, and privacy and terms templates in `drafts/legal/`) and starts a local Git history. Only works on a new or empty folder |
+| `semi init --content-dir <path> --name <text> --byline <text> [--welcome-post] [--no-git] [--json]` | Creates a new content folder (`site.yml`, About page, `CLAUDE.md`, drafts and assets folders, a `diagrams/` folder, a commented `diagram-style.yml`, and privacy and terms templates in `drafts/legal/`) and starts a local Git history. Only works on a new or empty folder |
 | `semi update [--check] [--json]` | Brings Semipress itself up to date from GitHub: `--check` only lists what's new. Updating only fast-forwards (it stops and changes nothing if you've changed Semipress's own code), installs new packages if needed, then runs `semi migrate`. Your writing, settings and keys aren't touched |
 | `semi import --all <site address> --content-dir <path> [--limit <n>] [--draft] [--json]` | Brings every free post of a Substack publication in one go (paid posts, podcasts and posts already in the folder are skipped, each with its reason; one failing post doesn't stop the rest) |
 | `semi import <url> --content-dir <path> [--slug <slug>] [--draft] [--json]` | Brings one of your own published posts (from Substack or any public page) into the content folder as Markdown, with its images stored beside it. Never changes the words |
@@ -1389,7 +1389,7 @@ the diagram live; **Preview as published** runs it through the real renderer
 (crop and watermark).
 
 **Save diagram** writes `diagrams/<topic>/<name>.html`. The folder defaults to
-the one this post's diagrams use most, and the file name, alt text and caption
+the one this post's diagrams use most, else the first existing folder, else one named after the post (and is created if it doesn't exist; a line under the field says so), and the file name, alt text and caption
 come from Claude's answer, all editable. A new diagram never overwrites a file;
 refining overwrites its own file, since diagram paths are permanent. Saving
 inserts `::diagram{src alt caption}` after the selected paragraph (or updates
