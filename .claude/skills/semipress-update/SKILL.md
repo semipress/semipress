@@ -24,6 +24,14 @@ or their keys.
    How to stop them: you started them, so you stop them: they're running in the background of this session. Say what you're stopping. If the writer started them themselves in a Terminal window, Ctrl+C in that window stops them; otherwise `lsof -ti tcp:3000 -ti tcp:4000 | xargs kill` does (the site uses port 3000, the Studio 4000). Tell the writer they can always just ask you to "stop the site and the Studio" or "start them again".
 4. Start the site and the Studio again (as in setup stage 8).
 5. `npm run semi -- doctor --content-dir ../content` and report. Everything green is done.
+6. **Refresh the home folder's notes.** Setup copied two files from `semipress/setup/home/` into the home
+   folder (`CLAUDE.md` and `.claude/settings.json`) and never overwrites them, so an update can leave them
+   out of date (a new skill missing from the list, a stronger safety rule). From the home folder, compare:
+   `diff semipress/setup/home/CLAUDE.md CLAUDE.md` and
+   `diff semipress/setup/home/.claude/settings.json .claude/settings.json`. If they differ, explain in plain
+   words what's new, and **ask before changing anything**: the writer may have added notes of their own, so
+   add what's new rather than replacing the file, and never remove a safety rule. If the safety settings
+   changed, tell them to restart Claude Code in this folder so the new rules apply.
 
 ## If something is in the way
 - **"You've changed Semipress's own files" or "your own changes":** nothing was changed. Ask
