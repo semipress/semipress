@@ -3,11 +3,13 @@
 import { UsageError } from "../errors.js";
 import { downloadImage, fetchPage, renderPage } from "./fetch-page.js";
 import { importPost, type ImportReport } from "./import-post.js";
+import { importAll, listSubstackArchive, type ImportAllReport } from "./import-all.js";
 
 export const IMPORT_HELP = `semi import — bring one of your own published posts into your content folder
 
 Usage:
   semi import <url> --content-dir <path> [--slug <slug>] [--draft] [--json]
+  semi import --all <your publication's address> --content-dir <path> [--limit <n>] [--draft] [--json]
 
 Reads a public post from its link (Substack, Beehiiv, Ghost, WordPress, your own
 blog: any page anyone can open), and writes it as posts/<slug>/post.md with its
@@ -15,30 +17,44 @@ pictures stored beside it. Formatting is converted; your words are never changed
 Buttons, subscribe forms and embeds can't come across; the result lists each one.
 Use it for your own writing only.
 
+--all brings over every free post of a Substack publication in one go (paid posts,
+podcasts and posts already in your folder are skipped, and each skip is listed). It
+works one post at a time with a short pause between them, so a big archive takes a
+while. For other platforms, import posts one at a time.
+
 Options:
   --content-dir <path>   Required. Your content folder (the one with site.yml).
   --slug <slug>          Name the post's folder and address yourself (default: the post's own).
+  --all                  Treat the link as a publication's address and import all its free posts (Substack).
+  --limit <n>            With --all, stop after n posts (handy for a trial run).
   --draft                Import as a draft instead of a published post.
   --json                 Print a single machine-readable JSON result.
   --help, -h             Show this help.
 
-Example:
+Examples:
   npm run semi -- import https://yourname.substack.com/p/my-best-post --content-dir ~/my-publication
+  npm run semi -- import --all https://yourname.substack.com --content-dir ~/my-publication
 
 Then run \`semi publish --content-dir <path> --dry-run\` to see it on your site.
 
 Exit codes:
   0 success   2 usage error   3 the post can't be imported (paid-only, no article found, already exists)   5 the page couldn't be reached`;
 
-export type ImportFlags = { help: boolean; json: boolean; url?: string; contentDir?: string; slug?: string; draft: boolean };
+export type ImportFlags = { help: boolean; json: boolean; url?: string; contentDir?: string; slug?: string; draft: boolean; all: boolean; limit?: number };
 
 export function parseImportArgs(args: string[]): ImportFlags {
-  const flags: ImportFlags = { help: false, json: false, draft: false };
+  const flags: ImportFlags = { help: false, json: false, draft: false, all: false };
   for (let i = 0; i < args.length; i++) {
     const a = args[i];
     if (a === "--help" || a === "-h") flags.help = true;
     else if (a === "--json") flags.json = true;
     else if (a === "--draft") flags.draft = true;
+    else if (a === "--all") flags.all = true;
+    else if (a === "--limit") {
+      const v = Number(args[++i]);
+      if (!Number.isInteger(v) || v < 1) throw new UsageError("--limit needs a whole number of posts, such as --limit 3");
+      flags.limit = v;
+    }
     else if (a === "--content-dir" || a === "--slug") {
       const v = args[++i];
       if (!v || v.startsWith("--")) throw new UsageError(`${a} needs a value, such as ${a === "--slug" ? "--slug my-post" : "--content-dir ~/my-publication"}`);
@@ -64,10 +80,44 @@ export function formatReport(r: ImportReport): string[] {
   return lines;
 }
 
+export function formatAllReport(r: ImportAllReport): string[] {
+  const lines = [`Imported ${r.imported.length} of ${r.total} posts.`];
+  for (const i of r.imported) lines.push(`  ✓ ${i.title}${i.report.images.saved.length ? ` (${i.report.images.saved.length} image${i.report.images.saved.length === 1 ? "" : "s"})` : ""}`);
+  for (const s of r.skipped) lines.push(`  - Skipped "${s.title}": ${s.reason}`);
+  for (const f of r.failed) lines.push(`  ! Couldn't import "${f.title}": ${f.error}`);
+  const dropped = new Map<string, number>();
+  for (const i of r.imported) for (const d of i.report.dropped) {
+    const kind = d.replace(/ \(.*$/, "").replace(/ ".*$/, "");
+    dropped.set(kind, (dropped.get(kind) ?? 0) + 1);
+  }
+  if (dropped.size) lines.push("  Left out of the posts (they don't come across): " + [...dropped].map(([k, n]) => `${k} (${n})`).join(", "));
+  const kept = r.imported.reduce((n, i) => n + i.report.images.kept.length, 0);
+  if (kept) lines.push(`  ! ${kept} image${kept === 1 ? "" : "s"} couldn't be saved and still point${kept === 1 ? "s" : ""} at the original site.`);
+  lines.push("", "Next: run `semi publish --content-dir <your folder> --dry-run` to see what would go on your site, and read a few posts to check them.");
+  return lines;
+}
+
 export async function runImportCommand(args: string[]): Promise<void> {
   const flags = parseImportArgs(args);
   if (flags.help) {
     console.log(IMPORT_HELP);
+    return;
+  }
+  if (flags.all) {
+    if (!flags.url) throw new UsageError("semi import --all needs your publication's address, such as: semi import --all https://yourname.substack.com --content-dir ~/my-publication");
+    if (!flags.contentDir) throw new UsageError("semi import needs --content-dir, such as --content-dir ~/my-publication");
+    const report = await importAll(
+      { site: flags.url, contentDir: flags.contentDir, limit: flags.limit, draft: flags.draft },
+      {
+        listArchive: (s) => listSubstackArchive(s),
+        fetchPage: (u) => fetchPage(u),
+        downloadImage: (u) => downloadImage(u),
+        renderPage,
+        sleep: (ms) => new Promise((r) => setTimeout(r, ms)),
+      },
+    );
+    if (flags.json) console.log(JSON.stringify({ ok: true, command: "import", all: true, ...report }));
+    else for (const line of formatAllReport(report)) console.log(line);
     return;
   }
   if (!flags.url) throw new UsageError("semi import needs the link to a post, such as: semi import https://yourname.substack.com/p/my-post --content-dir ~/my-publication");

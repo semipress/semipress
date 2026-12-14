@@ -144,3 +144,10 @@ test("import reports an unreachable page as a network error (exit 5)", async () 
   assert.equal(JSON.parse(r.stdout).error.type, "network");
   assert.deepEqual(await fs.readdir(dir), []);
 });
+
+test("import --all needs an address and a folder, and --limit needs a whole number (exit 2)", async () => {
+  assert.equal((await runCli(["import", "--all"])).exitCode, 2);
+  assert.equal((await runCli(["import", "--all", "https://x.substack.com"])).exitCode, 2);
+  assert.equal((await runCli(["import", "--all", "https://x.substack.com", "--content-dir", "/tmp/x", "--limit", "abc"])).exitCode, 2);
+  assert.match((await runCli(["import", "--help"])).stdout, /--all/);
+});

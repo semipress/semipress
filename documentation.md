@@ -283,6 +283,7 @@ items are written (every sync is hash-gated), so re-running is safe.
 | `semi schema [--json]` | Prints the frontmatter fields and directives the CLI understands. No database needed |
 | `semi migrate [--dry-run] [--baseline] [--contract] [--json]` | Brings the database to the schema this version expects (core and installed extensions) |
 | `semi init --content-dir <path> --name <text> --byline <text> [--welcome-post] [--no-git] [--json]` | Creates a new content folder (`site.yml`, About page, `CLAUDE.md`, drafts and assets folders, and privacy and terms templates in `drafts/legal/`) and starts a local Git history. Only works on a new or empty folder |
+| `semi import --all <site address> --content-dir <path> [--limit <n>] [--draft] [--json]` | Brings every free post of a Substack publication in one go (paid posts, podcasts and posts already in the folder are skipped, each with its reason; one failing post doesn't stop the rest) |
 | `semi import <url> --content-dir <path> [--slug <slug>] [--draft] [--json]` | Brings one of your own published posts (from Substack or any public page) into the content folder as Markdown, with its images stored beside it. Never changes the words |
 | `semi doctor [--content-dir <path>] [--json]` | Checks your setup (tools, credentials, database, migrations, extensions) and says how to fix what's wrong. Read-only |
 
@@ -578,6 +579,14 @@ it is the first step of moving from another platform.
 - **It refuses** a paid-only post, a page with no article in it, a page that
   blocks automated reading, and a post whose folder already exists (use
   `--slug`). In each case nothing is written.
+- **A video uploaded straight to Substack** can't come across yet: it's reported
+  (with the post's address, where it stays) and left out. See *Importing posts*
+  in `roadmap.md`.
+- **`--all`** reads the publication's list of posts from Substack's
+  `/api/v1/archive` (25 per request, following its cursor), imports each free
+  newsletter post through the same code as a single post, waits a moment between
+  posts, and prints one summary: imported, skipped (with why) and failed (with
+  why). Other platforms: one post at a time.
 - Run `semi publish --dry-run` afterwards and read the post once.
 
 ### `semi doctor`
