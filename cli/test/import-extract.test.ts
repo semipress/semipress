@@ -80,3 +80,10 @@ test("a heading's own bold is dropped, and spaces inside bold or italics move ou
   assert.match(bodyHtml, /<h2>A bold heading<\/h2>/);
   assert.match(bodyHtml, /I believe <strong>a thing worth saying<\/strong> – <em>and so on<\/em> here\./);
 });
+
+test("a list item's lone paragraph is unwrapped, so the list stays tight", async () => {
+  const { bodyHtml } = extractArticle(page("substack-post.html"), "https://quiet.example/p/x");
+  assert.match(bodyHtml, /<li>Less noise<\/li>/);
+  const { htmlToMarkdown } = await import("../src/import/to-markdown.js");
+  assert.match(await htmlToMarkdown(bodyHtml), /^- Less noise\n- A lamp$/m);
+});

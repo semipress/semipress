@@ -17,7 +17,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const panels = await navPanels();
   return (
     <html lang="en" className={`${sourceSerif.variable} ${inter.variable}`}>
-      <body className="studio-ui">
+      <body className="studio-ui" suppressHydrationWarning>
         <PublicationFonts />
         <PanelsProvider panels={panels}>{children}</PanelsProvider>
       </body>

@@ -98,6 +98,13 @@ function cleanBody(body: any, url: URL, dropped: string[]): void {
     if (/^javascript:/i.test(href)) a.removeAttribute("href");
     else if (!href.startsWith("#")) a.setAttribute("href", absolute(href, url) ?? href);
   }
+  // Substack wraps each list item's text in a paragraph; that makes a "loose" list
+  // with blank lines between items. A lone paragraph in an item is just its text.
+  for (const li of body.querySelectorAll("li")) {
+    const only = li.children.length === 1 && li.children[0];
+    const strayText = [...li.childNodes].some((n: any) => n.nodeType === 3 && n.textContent.trim() !== "");
+    if (only && /^p$/i.test(only.tagName) && !strayText) only.replaceWith(...only.childNodes);
+  }
   // A heading is already bold: unwrap a <strong> that is all of its content.
   for (const h of body.querySelectorAll("h1, h2, h3, h4, h5, h6")) {
     const only = h.children.length === 1 && h.children[0];

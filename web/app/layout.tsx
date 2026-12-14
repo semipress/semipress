@@ -59,7 +59,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <style id="theme" dangerouslySetInnerHTML={{ __html: settings.themeCss.replace(/</g, "\\3c ") }} />
         </head>
       ) : null}
-      <body className="flex min-h-screen flex-col">
+      {/* Browser extensions such as Grammarly add attributes to <body> before the page loads; without this React reports a harmless mismatch (and Next's dev overlay shows an "Issue"). */}
+      <body className="flex min-h-screen flex-col" suppressHydrationWarning>
         <Navbar
           siteTitle={settings?.siteTitle ?? null}
           nav={settings?.nav ?? []}

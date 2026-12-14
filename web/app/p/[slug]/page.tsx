@@ -90,7 +90,9 @@ export default async function PostPage({
   return (
     <div className="grid w-full grid-cols-1 gap-y-8 px-6 py-12 xl:grid-cols-[1fr_720px_1fr] xl:gap-x-12">
       <Sidebar toc={toc} siblings={siblings} currentSlug={slug} />
-      <article className="mx-auto w-full max-w-[720px]">
+      {/* Always the middle column: with no sidebar (a post with few headings and no
+          series) the article would otherwise fall into the narrow first one. */}
+      <article className="mx-auto w-full max-w-[720px] xl:col-start-2 xl:row-start-1">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
         <PostHeader
           seriesSlug={post.series?.slug ?? null}
