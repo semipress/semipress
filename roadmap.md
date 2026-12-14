@@ -270,6 +270,19 @@ Copy for the newsletter, renaming and removing posts, pages and series (one
   warning when a diagram breaks the style guide; theme fonts that aren't on
   Google Fonts in generated diagrams; reconciling Part 1's mermaid pages so
   Refine can read them.
+- **Click in the preview to jump to the Markdown.** The reverse of what the
+  Write tab already does (clicking a paragraph there scrolls the preview). The
+  preview's blocks carry the offset of the Markdown they came from
+  (`data-src-start`), so a click finds the innermost marked block and moves the
+  cursor to its start, scrolling the text box there. A text box can't scroll
+  to an offset directly (the Markdown wraps), so measure where the character
+  sits with a hidden copy of the box in the same font and width. Details:
+  put the cursor at the block's start without selecting it (a selection would
+  also enable Make diagram for that paragraph); ignore a click that ends a text
+  selection, a click on the title or subtitle, and a click while the preview
+  is behind the typing; from the Details tab, switch to Write first. The cursor
+  lands at the start of the block, not the clicked word. Test: an end-to-end
+  check on a long post, plus a unit test for the offset lookup.
 - **Rich editor (Tiptap).** The round-trip spike collapsed `:::prompt` blocks
   onto one line, so it needs custom nodes for the directives first.
 - **Approve testimonials** (Phase 5, once readers can submit them) and
