@@ -423,8 +423,10 @@ Every page tells link previews (LinkedIn, X, Slack, iMessage; Open Graph and
 X card tags) and search engines what to show, from `web/lib/social.ts`:
 
 - **Home page:** the site title, the search description (`description`) and
-  the link preview image (`images.social`: PNG or JPG, ideally 1200 × 630,
-  uploaded with the other site images).
+  the link preview image (`images.social`: PNG or JPG, ideally 1200 × 630).
+  Like the other site images, put the file in the `assets/` folder of your
+  content folder first, then pick it in the Studio (Site → Search and
+  sharing) or set its path in `site.yml`; `semi publish` uploads it.
 - **Posts:** the post's title (in search results too: a post page's
   `<title>` is the post title alone, without the " | <site title>" other
   pages get, since Google shows the site name separately and cuts titles off

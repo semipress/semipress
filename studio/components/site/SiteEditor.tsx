@@ -85,19 +85,26 @@ function LinkRows({ id, noun, value, onChange }: { id: string; noun: string; val
 
 function ImagePicker({ id, value, files, onChange }: { id: string; value: string; files: string[]; onChange: (v: string) => void }) {
   return (
-    <div className="flex items-center gap-3">
-      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded border border-ink/10 bg-white">
-        {value ? <img src={assetUrl(value)} alt="" className="max-h-11 max-w-11" /> : <span className="text-xs text-muted">None</span>}
+    <div className="space-y-1.5">
+      <div className="flex items-center gap-3">
+        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded border border-ink/10 bg-white">
+          {value ? <img src={assetUrl(value)} alt="" className="max-h-11 max-w-11" /> : <span className="text-xs text-muted">None</span>}
+        </div>
+        <select id={id} value={value} onChange={(e) => onChange(e.target.value)} className={INPUT}>
+          <option value="">None</option>
+          {value && !files.includes(value) && <option value={value}>{value} (not in assets/)</option>}
+          {files.map((f) => (
+            <option key={f} value={f}>
+              {f}
+            </option>
+          ))}
+        </select>
       </div>
-      <select id={id} value={value} onChange={(e) => onChange(e.target.value)} className={INPUT}>
-        <option value="">None</option>
-        {value && !files.includes(value) && <option value={value}>{value} (not in assets/)</option>}
-        {files.map((f) => (
-          <option key={f} value={f}>
-            {f}
-          </option>
-        ))}
-      </select>
+      {files.length === 0 && (
+        <p className="text-xs leading-relaxed text-muted">
+          No suitable images yet. Add the file to the assets folder inside your content folder, then reload this page.
+        </p>
+      )}
     </div>
   );
 }
