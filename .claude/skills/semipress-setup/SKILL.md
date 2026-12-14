@@ -141,6 +141,14 @@ Walk through, one screen at a time, asking them to tell you when each is done:
 
 ## Stage 4: the secrets, typed by the writer
 
+First explain, in a few plain sentences, why there are two files: "Semipress is
+two programs that both talk to your Supabase project, so each needs its own
+settings file. The first, `cli/.env`, is for the publisher: it sends your posts
+to Supabase, so it gets the powerful secret key and the database address. The
+second, `web/.env.local`, is for your website: it only ever reads your published
+posts, so it gets the public key, which can't change anything. Giving each only
+the access it needs keeps your secret key away from the website."
+
 1. From `semipress/`: `cp cli/.env.example cli/.env` and
    `cp web/.env.example web/.env.local`. Never overwrite an existing one.
 2. Open both for them: `open -e cli/.env` and `open -e web/.env.local` (this opens
