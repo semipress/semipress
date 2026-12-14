@@ -30,16 +30,40 @@ a Terminal window, Ctrl+C in that window stops them; otherwise `lsof -ti tcp:300
 does (the site uses port 3000, the Studio 4000). Tell the writer they can always just ask you to
 "stop the site and the Studio" or "start them again".
 
-## 1. The Studio
+## 1. Why Semipress is built the way it is
+Before showing anything, say this in your own plain words (a few sentences, not a lecture).
+Use Substack as the reference, since that's what they know:
+
+- **Your writing is files on your computer.** On Substack, your posts live on Substack's servers
+  and you reach them through their dashboard. In Semipress your posts are ordinary text files in the
+  `content/` folder of the home folder, with their own Git history. That's what "you own your writing"
+  means here: nothing can take it away, and you can open it in any editor.
+- **The Studio is your dashboard, and it lives on your computer.** It's the equivalent of the Substack
+  dashboard: where you write, edit and publish. You use it in your web browser, but it isn't a website
+  on the internet. It runs on your computer and its address (`localhost`) can only be reached from
+  this computer, with a private link that changes each time you start it. A Studio you can open
+  from any computer isn't available yet.
+- **Three separate parts.** (1) The software, in `semipress/`: the site's code and the Studio.
+  (2) Your writing, in `content/`. (3) Your own database on Supabase, a published copy of your writing.
+  **Update site** copies your writing into the database, and the site reads from the database. So the
+  site isn't powered by your files directly, and the files stay the original.
+- **Right now the site runs on your computer too.** That's why only you can see it at
+  http://localhost:3000. To put it online, you host it yourself (that needs a hosting account such as
+  Vercel; a later step, not today). Hosting from Semipress itself is planned but not available.
+
+Check they've followed it ("does that make sense so far?") before moving on.
+
+## 2. The Studio
 Show, in this order: the **Posts** list (drafts first); the post's **Details** form
-(title, search description, status, series) and **Write**, which is the Markdown text
-with a live preview beside it; **Save** (or Cmd+S). Be honest: the Studio edits the text
-with a preview; it isn't a Word-style editor yet. Many writers write in Google Docs or
+(title, search description, status, series) and **Write**, which is where the post's text goes,
+written in **Markdown** (plain text with simple symbols: `#` for a heading, `**bold**`, `*italic*`,
+`[a link](address)`), with a live preview beside it; then **Save** (or Cmd+S). Be honest: the Studio edits
+the Markdown text with a preview; it isn't a Word-style editor yet. Many writers write in Google Docs or
 Claude and bring it in: they can ask you to bring a document in, and you only format,
 never rewrite. Mention **Pages**, **Series** and **Site** (name, menu, footer, fonts and
 colours) as tabs they'll use later.
 
-## 2. Diagrams (the showpiece)
+## 3. Diagrams (the showpiece)
 In the Studio, select a paragraph of their post that describes a process, a comparison or
 a set of parts, and choose **Make diagram**. Claude Code on their own machine, using their
 own Claude plan, draws it in the site's fonts and colours. Show the result in the preview,
@@ -49,20 +73,20 @@ the diagram is stored as a file in their folder, Git keeps its history, and publ
 turns it into a picture with their watermark. Nothing is changed until they Save. If it
 fails, check Claude Code is signed in and that Chromium was installed (setup stage 2).
 
-## 3. Search and AI metadata
+## 4. Search and AI metadata
 Click **Suggest metadata**: Claude drafts the search description, summary, "questions this
 answers", FAQ and topics from the post, filling the form only; nothing is saved until they
 Save. Explain that the last two are for AI tools, not readers: every post is also
 available as plain Markdown at `/p/<slug>.md` and the site has `/llms.txt`, so AI tools can
 read it. (Say it neutrally; it's their choice what to keep.)
 
-## 4. Update site, then look
+## 5. Update site, then look
 Click **Update site**: it shows what will change, asks, then sends it. Open the post at
 http://localhost:3000 to see the diagram, image and formatting as readers will. Explain
 that "Update site" sends changes to their Supabase and commits them to their folder's Git
 history, and that nothing is on the internet for anyone else yet.
 
-## 5. Copy for the newsletter
+## 6. Copy for the newsletter
 Open the post's **Copy for newsletter**. **Full post** copies the whole post as clean
 formatting to paste into a new post in Substack's editor (title and subtitle have their
 own Copy buttons); **Teaser** is a short blurb with the summary, a diagram and a link. Read
@@ -70,7 +94,7 @@ the dialog's warnings to them. It needs the **Site address** (Site tab) to build
 link back to the post: if they don't have one yet, show the dialog and explain that it
 will work properly once the site is online; don't set a made-up address.
 
-## 6. The newsletter signup (how it works today)
+## 7. The newsletter signup (how it works today)
 Semipress doesn't send newsletters or keep a subscriber list yet: the newsletter stays on
 Substack. The site's signup box (on the home page and under every post) takes an email
 and sends the reader to the writer's Substack signup page with it filled in, so they finish
@@ -80,7 +104,7 @@ Studio; with none set, the box is hidden. Offer the alternative in one sentence:
 they can paste Substack's own embed code into a page or post, but that form can't be
 styled to match the site. Don't push either; ask which they prefer and help set it.
 
-## 7. What it can't do yet, and what's coming
+## 8. What it can't do yet, and what's coming
 Say this plainly, as a list: no comments, no paid subscriptions or memberships, no
 sending newsletters from Semipress, one author, and the site only runs on their computer
 until they put it online (that needs a Vercel account; a later step, not today). In
@@ -92,7 +116,7 @@ a separate repository of their own (installed with `semi extension add`) and lea
 GitHub and work there, taking updates by merging from the original, because edits made straight in
 the downloaded folder will make `semi update` stop.
 
-## 8. Updates
+## 9. Updates
 Semipress keeps getting updates, and they choose when to take them. To hear about them:
 on https://github.com/semipress/semipress click **Watch**, then **Custom**, tick
 **Releases** (needs a free GitHub account), or follow

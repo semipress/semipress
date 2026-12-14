@@ -240,7 +240,7 @@ empty folder; it downloads Semipress and follows the repo's
 7. `semi publish`, then the site (http://localhost:3000) and the Studio start.
 8. A last `semi doctor`, then two paths are offered (each is its own skill, and the
    writer can do either, in any order, now or later):
-   - **A tour** (`semipress-tour`, recommended first): the Studio, making diagrams,
+   - **A tour** (`semipress-tour`, recommended first): why Semipress is built this way (the Studio is the writer's dashboard and runs only on their computer, the writing is files they own, the site reads a copy in their own database, and both run locally until they host the site), the Studio, making diagrams,
      Suggest metadata and the AI-readable copies, Copy for the newsletter, how the
      newsletter signup works today (a Substack signup address in `site.yml`; Substack's
      own embed only as pasted HTML), an honest list of what Semipress can't do yet
