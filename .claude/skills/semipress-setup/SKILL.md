@@ -162,8 +162,10 @@ the access it needs keeps your secret key away from the website."
        projects call it `service_role`). Project Settings, then **API Keys**. It's
        private: never shared or posted. (If they only see old-style keys, use the
        `service_role` one under "Legacy API Keys".)
-     - `SUPABASE_DB_URL`: click **Connect**, choose **Session pooler**, copy the
-       connection string, paste it, and replace `[YOUR-PASSWORD]` (square brackets
+     - `SUPABASE_DB_URL`: click **Connect** at the top, open the **Direct**
+       connection string option, then change its connection method to **Session
+       pooler** (don't use the direct connection itself). Copy that connection
+       string, paste it, and replace `[YOUR-PASSWORD]` (square brackets
        included) with the database password from stage 3. Always the Session
        pooler: the other one fails on many home networks.
    - **`web/.env.local`**
