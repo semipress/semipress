@@ -9,6 +9,26 @@ test.describe.configure({ mode: "serial" });
 const POST = path.join(CONTENT_DIR, "posts", "hello-world", "post.md");
 const signIn = (page: Page) => page.goto(`/?token=${TOKEN}`);
 
+// The whole diagram is on screen: scaled down inside the preview area, with
+// nothing in the area left to scroll to, and Save still in view.
+async function expectWholeDiagramVisible(page: Page) {
+  const wrap = page.locator('iframe[title="Diagram preview"]').locator("xpath=..");
+  const area = wrap.locator("xpath=..");
+  // The frame is hidden (opacity 0) until it has measured the diagram.
+  await expect(wrap).toHaveCSS("opacity", "1");
+  const [w, a] = await Promise.all([wrap.boundingBox(), area.boundingBox()]);
+  expect(w && a).toBeTruthy();
+  expect(w!.x).toBeGreaterThanOrEqual(a!.x - 1);
+  expect(w!.y).toBeGreaterThanOrEqual(a!.y - 1);
+  expect(w!.x + w!.width).toBeLessThanOrEqual(a!.x + a!.width + 1);
+  expect(w!.y + w!.height).toBeLessThanOrEqual(a!.y + a!.height + 1);
+  // The fake diagram is a 1600 x 900 canvas, so it is shown smaller, in proportion.
+  expect(w!.width).toBeLessThan(1600);
+  expect(w!.width / w!.height).toBeCloseTo(1600 / 900, 1);
+  expect(await area.evaluate((el) => el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1)).toBe(false);
+  await expect(page.getByRole("button", { name: "Save diagram" })).toBeInViewport();
+}
+
 test("refuses requests without the Studio token", async ({ request }) => {
   const response = await request.get("/", { maxRedirects: 0 });
   expect(response.status()).toBe(403);
@@ -411,6 +431,7 @@ test("makes a diagram from a selection, refines it to v2, saves it and refines t
   await dialog.getByRole("button", { name: "Generate" }).click();
   const frame = page.frameLocator('iframe[title="Diagram preview"]');
   await expect(frame.locator("body")).toContainText("First draft");
+  await expectWholeDiagramVisible(page);
   await expect(dialog.getByLabel("File name")).toHaveValue("fake_diagram");
 
   await dialog.getByLabel("What to change").fill("bigger labels");

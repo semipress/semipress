@@ -1386,7 +1386,11 @@ Each answer is a version (v1, v2, …). **Change…** sends a follow-up request
 ("make it top-down") with the shown version, and you can flip between versions
 while the dialog is open; closing it drops unsaved versions. The preview shows
 the diagram live; **Preview as published** runs it through the real renderer
-(crop and watermark).
+(crop and watermark). Once there is a diagram the dialog grows to fill the
+window and the preview is scaled down to show the whole diagram without
+scrolling (a diagram is drawn at a fixed size, 1600 px wide by default). The
+save fields and **Save diagram** are in the left column; the button stays in
+view while the rest of that column scrolls.
 
 **Save diagram** writes `diagrams/<topic>/<name>.html`. The folder defaults to
 the one this post's diagrams use most, else the first existing folder, else one named after the post (and is created if it doesn't exist; a line under the field says so), and the file name, alt text and caption
