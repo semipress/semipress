@@ -4,10 +4,10 @@
 
 Semipress is a publishing tool for writers. You write in plain files on your own
 computer; Semipress turns them into a fast website with your own design, and keeps a
-copy in a database that belongs to you. It's built first for writers who want to move
-their web home off Substack while keeping Substack for the newsletter: readers
-subscribe on your site and land on your Substack signup page, and your posts keep their
-`/p/<slug>` addresses.
+copy in a database that belongs to you. It's built for writers who want their own web
+home instead of a page on a platform such as Substack, WordPress or Beehiiv, and who may
+want to keep sending their newsletter from the provider they already use. Readers
+subscribe on your site, and posts you bring over can keep their addresses.
 
 ![The Semipress Studio: a sample post in Markdown on the left, the page as readers will see it on the right](docs/images/studio.png)
 
@@ -21,8 +21,9 @@ as readers will on the right.*
   one way, from your files to the site.
 - **You own your site.** Your own database (a free [Supabase](https://supabase.com)
   account), your own design, your own addresses. No platform decides what happens to it.
-- **Keep your newsletter where it is.** Substack (or another provider) still sends the
-  emails. Semipress gives you a better home for the writing around them.
+- **Keep your newsletter where it is.** Your newsletter provider (Substack, Beehiiv or
+  another) can keep sending the emails. Semipress gives you a better home for the writing
+  around them.
 - **Claude helps around the writing, never in it.** It sets Semipress up with you, makes
   diagrams from text you select, suggests search descriptions and prepares a post for
   pasting into your newsletter. It runs on your own Claude plan, does nothing until you
@@ -31,11 +32,15 @@ as readers will on the right.*
 ## What you can do today
 
 - Write and edit posts, pages and series in the Studio, with a live preview.
-- Bring your existing Substack posts over, one or all of them, with their pictures.
+- Bring your existing posts over with their pictures: from Substack (one post or the
+  whole archive) or from any public web page, such as a WordPress or Beehiiv post.
+  Substack has the most polished support; other pages are read in a generic way and may
+  need tidying.
 - Make diagrams from a selection of text, in your own colours and fonts.
 - Get suggested descriptions, summaries and topics for search and AI tools. Nothing is
   saved until you choose.
-- Copy a post in a form that pastes cleanly into your newsletter editor.
+- Copy a post in a form that pastes cleanly into your newsletter editor (checked with
+  Substack's; other editors may differ).
 - Change the site's look (fonts, colours, menu, footer) without touching code.
 - Rename a post or page and the old address keeps working.
 - Put the site online on Vercel, guided by Claude (new, and still being tested).
