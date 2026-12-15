@@ -1,220 +1,91 @@
 # Documentation
 
-Living reference notes for how parts of Semipress work, beyond what's
-already covered in `CLAUDE.md` (non-negotiables, stack, content folder
-shape) and `roadmap.md` (deferred ideas). See `CLAUDE.md` for the full
-plan link before making structural changes.
+How Semipress works and how to use it, for writers and for anyone running a
+publication. For the rules every publication shares (non-negotiables, stack, the
+shape of a content folder) see [`CLAUDE.md`](CLAUDE.md); for what is planned,
+[`roadmap.md`](roadmap.md). If you work on Semipress itself, how the pieces are built
+and how to run the tests is in [`docs/internal-notes.md`](docs/internal-notes.md).
 
-## What's built so far
+## What works today
 
-Status as of 2026-12-08. Phases from `CLAUDE.md`'s build order: spikes (1),
-content pipeline + schema (2) and the public site (3) are built. The Studio
-(4) edits posts, pages, series and every `site.yml` setting including the
-theme, renames and removes posts (old slugs redirect), makes diagrams from a
-selection with Claude Code, publishes, commits and pushes (see
-[The Studio](#the-studio)); the rich editor is still to come. Of email tooling (6), Copy for
-the newsletter is built, and a Full post copy pastes cleanly into Substack's
-editor (checked 2026-12-08, centred diagram captions included). Readers/comments (5) and launch (7) are not built.
+You write Markdown files in a content folder on your computer. The Studio, a local
+editor, edits them: posts, pages, series and every setting in `site.yml` including the
+theme; renaming and removing posts (old addresses redirect); making diagrams from a
+selection with Claude; suggesting search metadata; and a "Copy for the newsletter"
+version of a post that pastes cleanly into Substack's editor. `semi publish` copies the
+files one way into your Supabase database, and the Next.js site reads from there. Setup,
+tour, updates and putting the site online are guided by Claude Code skills (see
+[Guided setup](#guided-setup)). Not built yet: readers and comments, a rich-text editor
+in the Studio, and configurable redirects for your old Substack addresses beyond the
+automatic ones. See [`roadmap.md`](roadmap.md).
 
-### Content pipeline (`cli/`)
+## What gets published
 
-The `semi` CLI is the only writer to the database. Commands: `semi publish`
-(with `--dry-run`, `--json`, `--content-dir`) and `semi schema`. It syncs, in
-order: series, `site.yml`, posts, pages. Every sync is hash-gated, so
-re-running on unchanged files is a no-op.
+`semi publish` is the only thing that writes to the database. It syncs, in order: series,
+`site.yml`, posts, pages. Every sync is hash-gated, so running it again on unchanged
+files changes nothing.
 
-- **Posts** — frontmatter + Markdown (with the custom directives) rendered
-  to HTML; referenced diagrams are rendered to PNG by Playwright, cropped to
-  their content box, watermarked, and uploaded to the `diagrams` Storage
-  bucket. A post's hash covers the post and every diagram it references.
-- **Post images** — a picture stored next to its post (`posts/<folder>/images/photo.png`)
-  and written as plain Markdown, `![alt](images/photo.png)`. `semi publish`
-  checks each one (it must be inside the post's own folder, a PNG, JPG, GIF, WebP
-  or AVIF file, and at most 10 MB; a dry run reports a problem), uploads it to the
-  public `post-images` bucket under a name made from the file's contents, and
-  publishes the post (its HTML and `body_md`) with the public address. An
-  unchanged image isn't uploaded again, and replacing only an image's bytes
-  republishes the post. Web images (`https://...`) are left alone. The Studio's
-  preview shows local images from your folder, and "Copy for the newsletter" uses
-  the public addresses (and warns until you've published). Images you stop using
-  stay in the bucket. Not yet supported: SVG images and reference-style
-  `![alt][ref]` images.
-- **Pages** (`pages/*.md`), **series** (`series/*.yml`) and **`site.yml`**
-  (site title, hero headline and publication description, nav, creator bio).
-- **Validation** — slugs must be lowercase letters, digits and hyphens;
-  posts and pages may not use a reserved slug (`p`, `series`, `topics`,
-  `feed`, `api`, `go`, `ext`; `ext` is new with extensions, so rename an
-  existing page whose slug is `ext`); series need a valid slug and a title; `site.yml`
-  needs `site_title` and `hero.headline`; `hero.subheadline` (string), `nav`
-  (list of `{label, href}`), `creator_bio` (string; its old name `bio` is
-  still accepted, but not both) and `footer` (`copyright` string, `links` list
-  of `{label, href}`) are optional. Problems raise a `ValidationError` even
-  on a dry run.
-- **Shared helpers** live in `cli/src/sync/shared.ts` (`sha256`, slug checks,
-  `SyncAction`). The four sync modules intentionally stay separate: posts
-  hash diagrams and check the series, series compare fields instead of a
-  hash, and `site.yml` is a singleton row, so a shared "sync engine" would
-  save about six lines and cost clarity.
-- **jsonb gotcha** — the DB client runs with `prepare: false`, so a jsonb
-  column must be written with `sql.json(value)` / `tx.json(value)`, never
-  `JSON.stringify(...)` (that stores a JSON string scalar instead of an
-  array/object). Plain text columns take plain values.
+- **Posts** are frontmatter plus Markdown (with the custom directives) rendered to HTML.
+  Diagrams a post references are rendered to PNG by Playwright, cropped to their content,
+  watermarked if you set a watermark, and uploaded to the `diagrams` Storage bucket. A
+  post is republished when the post or any diagram it references changes.
+- **Post images** are pictures stored next to their post
+  (`posts/<folder>/images/photo.png`) and written as plain Markdown,
+  `![alt](images/photo.png)`. `semi publish` checks each one (it must be inside the post's
+  own folder, a PNG, JPG, GIF, WebP or AVIF file, and at most 10 MB; a dry run reports a
+  problem), uploads it to the public `post-images` bucket under a name made from the file's
+  contents, and publishes the post with the public address. An unchanged image isn't
+  uploaded again, and replacing only an image's bytes republishes the post. Web images
+  (`https://...`) are left alone. The Studio's preview shows local images from your folder,
+  and "Copy for the newsletter" uses the public addresses (and warns until you've
+  published). Images you stop using stay in the bucket. Not supported yet: SVG images and
+  reference-style `![alt][ref]` images.
+- **Pages** (`pages/*.md`), **series** (`series/*.yml`) and **`site.yml`** (site title,
+  hero headline and publication description, menu, creator bio, footer and more; run
+  `semi schema` for every field).
+- **Checks.** Slugs must be lowercase letters, digits and hyphens. Posts and pages may not
+  use a reserved slug (`p`, `series`, `topics`, `feed`, `api`, `go`, `ext`). A series needs
+  a valid slug and a title. `site.yml` needs `site_title` and `hero.headline`; the other
+  fields are optional. Problems stop the publish with a plain message, even on a dry run.
 
-### Database (`supabase/migrations/`)
+## The public site
 
-The schema is one file, `0001_initial_schema.sql`: the content tables (`series`,
-`post`, `diagram`, `post_diagram`, `page`), the `site_setting` singleton
-(`id = 1`, everything `site.yml` sets, including the theme CSS, the email
-settings and the creator bio), `redirect` (one table for the old addresses of
-posts, pages and series: old path → exactly one of `post_id`, `page_id`,
-`series_id`, each a real foreign key with on delete cascade; see *Renaming and
-removing*), `extension_setting` (see *Extensions*), the read-only row-level
-security policies, and the `diagrams`, `site-assets` and `post-images` public Storage buckets (the last from migration 0002). Migration 0003 grants the public (`anon`) and signed-in (`authenticated`) roles read-only access to just the tables the site reads, so Semipress works whether or not the Supabase project grants API access to new tables automatically (a project can leave that, and automatic row-level security, off).
-On 2026-12-11, before the first release, it replaced the first seventeen
-migrations. Both the old chain and the hosted project give exactly this schema
-(compared column by column, constraint by constraint and policy by policy; the
-only extra on the hosted project is Supabase's own `rls_auto_enable` helper
-function), so a database set up from the old files needs no change beyond a one-time
-`semi migrate --baseline` (the hosted project was baselined on 2026-12-11).
-
-From now on a schema change is a new numbered file, never edited once applied.
-`semi migrate` applies them (see *`semi migrate`* below), and `semi publish`
-stops with a clear message if the database is behind. A change that removes
-something the deployed site still reads is done in two steps: add the new
-thing first, then, once the site that uses it is deployed, drop the old one, so
-the site never breaks in between (a *contract* migration, held back until you
-ask for it). There is no local Supabase project for tests; run the DB-gated
-tests against a throwaway local Postgres (see *Tests*), never a live
-publication's database.
-
-### Public site (`web/`)
-
-Next.js 15 App Router, server components, ISR (`revalidate = 300`).
-
-| Route | What it renders |
+| Address | What it shows |
 | --- | --- |
-| `/` | Hero (headline, publication description, creator bio), subscribe box, divider, 20 most recent posts |
-| `/p/<slug>` | Post: header, reading time, TOC + series sidebar, body (diagram lightbox, prompt copy buttons), prev/next footer |
-| `/series/<slug>` | Series title, blurb, ordered "Part N" post list |
-| `/<slug>` | Generic page from `pages/*.md` (e.g. `/about`); 404s if unknown |
+| `/` | The headline, publication description and creator bio, the subscribe box and your 20 most recent posts |
+| `/p/<slug>` | A post: title, reading time, a contents list and series sidebar, the body (diagrams open larger; prompt blocks have a copy button), previous and next links |
+| `/series/<slug>` | A series: title, blurb and its posts in order |
+| `/<slug>` | A page from `pages/*.md`, for example `/about`; unknown addresses show a not-found page or go to your previous site (see *Links to a previous site*) |
 
-- **Data layer** — `lib/site.ts`, `lib/posts.ts`, `lib/series.ts`,
-  `lib/pages.ts` talk to Supabase with the anon key (RLS-gated reads).
-  Functions called from both `generateMetadata` and the page body are
-  wrapped in React `cache()` so each request issues one query.
-  `lib/post-list.ts` holds the shared row-to-list-item mapping used by the
-  homepage and series page.
-- **Titles** — the root layout sets a title template (`%s | <site_title>`),
-  and the post, series and page routes set their own titles/descriptions.
-- **Post page layout** — a full-width grid (same `px-6` gutter as the
-  navbar) with columns `1fr | 680px | 1fr` from `xl` up: the Contents/series
-  sidebar sits flush at the left edge, in line with the navbar, and the
-  article stays centred. Below `xl`, Contents is a button that opens a sheet.
-- **Share button** — centred under the last paragraph, above the footer
-  divider. It only copies `<origin>/p/<slug>?utm_source=share&utm_medium=copy_link&utm_campaign=<slug>`
-  to the clipboard and shows "Copied!" for two seconds (no share sheet, no
-  description text).
-- **`<main>` landmark** lives in the root layout; the post page's content
-  wrapper is an `<article>`.
-- **Tokens** — the default colours and fonts are defined once in
-  `app/globals.css` (`ink`, `paper`, `accent`, `muted`; Source Serif 4 +
-  Inter). A publication's `theme` in `site.yml` overrides them: the root
-  layout adds `site_setting.theme_css` as an unlayered `<style>` block, which
-  wins over Tailwind's layered styles. No theme, no block.
+Changes you publish show up within about five minutes (pages are cached and refreshed on
+that schedule). The share button under a post copies its link with tracking parameters
+(`utm_source=share`).
 
-### Navbar behaviour (`components/nav/`)
+**Menu and logo.** The menu has a home link first (its label comes from `home_label`,
+default "Home"), then the `nav` list from `site.yml`. The logo and square icon come from
+`images.logo` and `images.icon`; with no logo the site shows your title as text.
 
-- Below `sm` (640px): left-aligned wordmark only; the square icon and the
-  reserved right-hand slot are hidden.
-- `sm` and up: three columns — icon, centred wordmark, an empty slot
-  reserved for the future auth/user-settings area.
-- The wordmark never scales proportionally (`max-w-none shrink-0`) —
-  Tailwind's preflight sets `img { max-width: 100% }`, which is what squished
-  it before. It is 32px tall below `sm` (with a `px-4` gutter, so it fits
-  down to 320px wide) and 40px from `sm` up; an e2e test checks there is no
-  sideways scroll at 320px and 375px.
-- The logo and icon images come from `site.yml` (`images.logo`,
-  `images.icon`); with no logo the navbar shows the site title as text, and
-  with no icon the slot stays empty. A permanent home link comes first (label
-  from `home_label`, default "Home"), then the `site.yml` nav (deduped by
-  href). Full-width rules sit above and below the row; the active link gets
-  `aria-current="page"` and a marker positioned on the bottom rule
-  (`-bottom-2.5` in `NavLinks.tsx` must match `py-2.5` in `Navbar.tsx`).
-
-### Footer (`components/Footer.tsx`)
-
-Configured in `site.yml`:
+**Footer.** Optional, set in `site.yml`; with neither key, no footer shows:
 
 ```yaml
 footer:
-  copyright: "My Publication"   # renders as "© <current year> My Publication"
+  copyright: "My Publication"   # shows as "© <current year> My Publication"
   links:
     - label: "About"
       href: "/about"
 ```
 
-Both keys are optional; with neither, no footer renders. The live footer
-links to About, Privacy Policy (`/privacy`) and Terms of Service (`/terms`);
-those two are ordinary pages (`pages/privacy.md`, `pages/terms.md` in the
-content repo) and are currently drafts. "Series" is intentionally left out of
-both the nav and the footer for now (the `/series/<slug>` route still works)
-— re-add it by listing it in `site.yml`. Stored in
-`site_setting.footer` (jsonb) and read by the root layout. The layout is a
-full-height flex column (`min-h-screen`, `<main class="flex-1">`), so the
-footer sits at the bottom of short pages like the 404. The post page's own
-`<footer>` (Share/prev-next/subscribe) lives inside the `<article>`, so
-e2e tests target the site footer as `body > footer`.
+Privacy and terms pages are ordinary pages (`pages/privacy.md`, `pages/terms.md`); link
+them from the footer. `semi init` puts templates in `drafts/legal/` for you to review.
 
-### Subscribe box (`components/Subscribe.tsx`)
+**Subscribe box.** Shown on the home page and under every post when `subscribe_url` is set
+in `site.yml` (for example `https://yourname.substack.com/subscribe`), hidden otherwise. It
+is a plain form that sends the reader to that page with their email filled in, in a new
+tab, and they finish the signup there. Any newsletter provider whose subscribe page
+accepts an `email` query parameter works the same way. Nothing is sent from your site.
 
-Used on the homepage and in every post's footer, bare — no container box or
-heading (it replaced Substack's iframe embed). A plain HTML form: `GET
-<subscribe_url>` (from `site.yml`, for example
-`https://yourname.substack.com/subscribe`; the box is hidden when it is
-absent) with the reader's `email`, opened in a new tab. Substack's own
-subscribe page pre-fills the email (verified in its raw HTML), and the reader
-finishes the signup there. Other providers work the same way if their
-subscribe page accepts an `email` query parameter. This replaced two rejected
-options: Substack's iframe widget (can't be restyled) and posting to
-Substack's undocumented `/api/v1/free` endpoint (unsupported, a reported 403,
-and browser CORS would hide failures behind a fake "Subscribed!"). No
-JavaScript is involved.
-
-### Tests
-
-`cli`: 282 tests, some of them DB-gated (they run only with
-`SUPABASE_DB_URL`; parsing, rendering, email rendering, theme, diagrams, sync
-modules, renaming and removing posts, extensions). The suite runs with `--test-concurrency=1` because the DB tests share one database. Point `SUPABASE_DB_URL` at a throwaway
-database, never a live publication's: the DB-gated tests write rows. A local
-Postgres set up with `semi migrate` works (all of the CLI's tests pass against
-one), with a stub `storage.buckets` table, which the schema's bucket insert
-needs and Supabase normally provides. The migrate tests each create and drop
-their own database on that server. `studio`: 153
-unit tests and 19 Playwright e2e tests (a global setup visits every page
-once first, so a cold dev-server compile can't time out the first test) (see
-[The Studio](#the-studio)). `web`: 55 unit tests (helpers, data layer and extension routes;
-DB-gated ones need `NEXT_PUBLIC_SUPABASE_URL`). `packages/extension-api`: 6 and `packages/example-extension`: 3 unit tests (`npm test -w @semipress/extension-api`). `web` e2e: 25 Playwright
-specs (post, homepage, series, generic page, navbar, footer, subscribe forms,
-active nav, titles, asset loading, Contents position, Share
-behaviour/placement, no sideways scroll on phones). Playwright reuses whatever is already listening on port 3000,
-so make sure that is this worktree's server or nothing.
-
-### Decisions worth remembering
-
-- Content and branding (title, hero, nav, creator bio, footer, description, byline
-  author, home label, subscribe URL, empty-state text, logo/icon/favicon and
-  the diagram watermark) live in `site.yml`, never in component code. Every
-  one of the newer fields is optional and falls back to something neutral or
-  hides the element, so a fork never inherits another publication's branding.
-  Publication-specific plans and house rules live in the content folder's own
-  `CLAUDE.md`, not in this repo's.
-- `hero.subheadline` is the publication description, shown under the homepage
-  headline; `creator_bio` (Markdown) follows it. Post-list subtitles are not
-  fetched or rendered by the web app; they are still authored and synced, and
-  re-enabled by adding the column back to `lib/post-list.ts`. The post page's
-  own header subtitle is still shown.
-- Raw HTML in Markdown is rendered unsanitized (see "Before a publication goes live" in
-  `roadmap.md` before accepting guest posts).
+**Look.** Fonts and colours come from `theme` in `site.yml` (see *Theme* below); with no
+theme the defaults apply.
 
 ## Guided setup
 
@@ -259,6 +130,133 @@ empty folder; it downloads Semipress and follows the repo's
 Each stage is skipped when it's already done, so a writer can stop and say
 "continue setting up Semipress". macOS only for now. Design:
 `docs/specs/2026-12-11-guided-setup-design.md`.
+
+## Setting up by hand
+
+The [guided setup](#guided-setup) does all of this for you. If you'd rather do it yourself,
+or hand this to your agent and work through it together, these are the steps. They are
+meant for someone comfortable in a terminal.
+
+You need Node.js 22.9 or newer, Git, and a free [Supabase](https://supabase.com)
+project. (If a command stops with `bad option: --env-file-if-exists`, your
+Node.js is older than 22.9: install a current one from https://nodejs.org.)
+
+**1. Clone and install.**
+
+```bash
+git clone https://github.com/semipress/semipress.git
+cd semipress
+npm ci
+npx playwright install chromium   # renders diagrams to PNG
+```
+
+**2. Set up the database.** After step 3 below (your credentials), run
+`npm run semi -- migrate`. It creates the tables in your Supabase project and
+remembers what it applied, so updating later is the same command. If something
+doesn't work at any point, run `npm run semi -- doctor`: it checks your setup and
+tells you what to fix.
+
+**3. Add your credentials.** Copy `cli/.env.example` to `cli/.env` and
+`web/.env.example` to `web/.env.local`, then fill in the values. Each example
+file says where to find them. Both real files are gitignored.
+
+**4. Create a content folder.** Keep it outside this repo, for example
+`~/my-publication`. The smallest one that publishes is a `site.yml` and one post:
+
+```yaml
+# ~/my-publication/site.yml
+site_title: My Publication
+hero:
+  headline: Notes on things I'm learning
+  subheadline: A new post every week      # the publication description, under the headline
+nav:
+  - label: About
+    href: /about
+creator_bio: I write about what I build.  # optional, Markdown
+subscribe_url: https://yourname.substack.com/subscribe   # optional: shows a subscribe box
+```
+
+```markdown
+---
+title: Hello, world
+slug: hello-world
+status: published
+---
+
+My first post.
+```
+
+Save the post as `~/my-publication/posts/hello-world/post.md`. Run
+`npm run semi -- schema` to see every field you can add.
+
+**5. Check, then publish.** From the repo root:
+
+```bash
+npm run semi -- publish --content-dir ~/my-publication --dry-run
+npm run semi -- publish --content-dir ~/my-publication
+```
+
+The dry run validates everything and lists what would change without writing
+anything. Expect:
+
+```
+site: site (would sync)
+post: hello-world (would sync)
+
+Dry run: 2 item(s) would sync, 0 unchanged. Nothing was written.
+```
+
+The second command publishes them.
+
+**6. Run the site.**
+
+```bash
+cd web
+npm run dev
+```
+
+Open http://localhost:3000 to see your homepage and post.
+
+**7. Write in the Studio.**
+
+```bash
+npm run semi -- studio --content-dir ~/my-publication
+```
+
+A local editor for posts: a form for the details, a Markdown body with a live
+preview, and a Publish button. See
+[The Studio](#the-studio).
+
+`npm run semi -- <command>` is how you run the `semi` CLI from this repo, so
+wherever the docs or `--help` say `semi publish`, type
+`npm run semi -- publish`. It loads `cli/.env` for you. See
+[The `semi` CLI](#the-semi-cli) for what the output means.
+
+### Using Claude Code
+
+Semipress is built to be run with [Claude Code](https://claude.com/claude-code).
+Open this repo in Claude Code and ask in plain language, for example "do a dry
+run of my content folder at ~/my-publication, then publish it if it looks
+right". The repo's
+[`semipress-cli` skill](.claude/skills/semipress-cli/SKILL.md) tells Claude
+the commands, the safe dry-run-first workflow and how to read the results, and
+[`CLAUDE.md`](CLAUDE.md) gives it the project's rules. The same goes for setup:
+Claude can walk you through steps 1 to 7 above and explain anything that fails.
+
+### Using `semi` with agents
+
+The `semi` CLI (in `cli/`) is agent-friendly: every command supports
+`--json` for machine-readable output and `--help` for usage, `semi publish`
+supports `--dry-run` to preview changes before writing anything, and
+failures exit with a distinct code per failure type (bad input, invalid
+content, missing config, network error, conflict) instead of a bare `1`.
+Run `semi schema --json` to get the content model (required fields,
+directives, reserved slugs) without reading any docs.
+
+If you're Claude Code working in this repo, see
+[`.claude/skills/semipress-cli/SKILL.md`](.claude/skills/semipress-cli/SKILL.md)
+for the full command reference, JSON shapes, exit codes, and the
+recommended dry-run-then-publish workflow.
 
 ## The `semi` CLI
 
@@ -756,8 +754,7 @@ link without opening the browser. Stop it with Ctrl+C.
   you confirm, then commits those files in your content folder. Drafts are
   sent but stay hidden; a post's Status decides whether it's on the site.
   Nothing is deployed: the site's code isn't rebuilt, it just reads the
-  database. It was called Publish until 2026-12-09; it was renamed because,
-  in a post's editor, Publish read as "publish this post". Other files
+  database. Other files
   you've changed or staged stay out of the commit (its message still starts
   `Publish:`). **Push** sends those commits to your remote; the Studio never
   pulls or force-pushes. Pushing doesn't change the site: Update site does,
@@ -790,34 +787,7 @@ link without opening the browser. Stop it with Ctrl+C.
   file that publishing would reject. Saving never changes the live site;
   Publish does (see *Making a theme change live* below for the steps).
 
-Designs: `docs/specs/2026-12-05-studio-slice-1-design.md` (with its plan,
-`docs/specs/2026-12-05-studio-slice-1-plan.md`),
-`docs/specs/2026-12-06-theme-design.md` and
-`docs/specs/2026-12-07-studio-slice-2-design.md` and
-`docs/specs/2026-12-07-copy-for-newsletter-design.md`.
-
-Tests: `npm test --workspace studio` (unit) and
-`npm run test:e2e --workspace studio` (Playwright, with a fake publisher and a
-fake `claude`, never a real database; run it through the workspace script,
-since paths in its config are relative to `studio/`). It uses port 4100 and a
-fixed scratch content folder, which each run wipes. Two runs at once (two
-checkouts or Claude sessions) break each other: give the second run its own
-port and folder, and its own checkout so Next.js's `.next` cache isn't
-shared, for example `STUDIO_E2E_PORT=4217 STUDIO_E2E_DIR=/tmp/e2e-2 npm run
-test:e2e --workspace studio` in a `git worktree`.
-
-Two things about running on Next's dev server, which `semi studio` uses:
-
-- Next keeps only the 5 most recently used routes compiled by default and
-  disposes of the rest, and a request that arrives while a route recompiles
-  gets a bare 404. `studio/next.config.ts` keeps every route compiled for the
-  session (`onDemandEntries`).
-- Each page compiles on its first visit, which can take several seconds, so
-  the e2e checks wait up to 15 s (`expect.timeout` in
-  `studio/playwright.config.ts`).
-
-Editors ignore a repeat load of the same unchanged file (React runs mount
-effects twice in development), so a second load can't wipe what you've typed.
+Designs and tests for the Studio are in [`docs/internal-notes.md`](docs/internal-notes.md).
 
 ## Extensions
 
@@ -1164,16 +1134,6 @@ previous site*), `empty_state`, `images` (`logo`, `icon`, `favicon`, `social`,
 `watermark`) and `theme` (fonts and colours) — run `semi schema` for every field, or see
 `CLAUDE.md`'s Content folder section for the shape. Edit it in the
 Studio's Site tab, or directly with any editor.
-
-**Run `semi publish` from the branch/worktree that actually has the
-`site.yml` sync wired up.** `walkContent`/`syncSite` in
-`cli/src/index.ts` and `cli/src/walk-content.ts` handle it. If a
-`semi publish` run shows no `site: ...` line at all even though
-`site.yml` exists at `--content-dir`, you're likely running an older
-checkout that predates this feature — check that
-`grep -n "syncSite" cli/src/index.ts` comes back non-empty in whichever
-`cli/` you're invoking.
-
 ### Site images
 
 `images.*` paths in `site.yml` are relative to the content folder and must

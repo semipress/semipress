@@ -60,11 +60,11 @@ migration, a hosting account, environment variables and a terminal.
 
 ## Docs
 
-- [ ] README rewritten for writers with no technical background: what
-      Semipress is, who it's for, a screenshot, and a quick start
-- [ ] `documentation.md` split into user docs and internal notes (migrations
-      applied to a hosted project, test counts and implementation history
-      move to the internal notes)
+- [x] README rewritten for writers with no technical background: what
+      Semipress is, who it's for, a screenshot of the Studio, a quick start
+      (the paste-in prompt), what works and what doesn't yet
+- [x] `documentation.md` split into user docs and internal notes
+      (`docs/internal-notes.md`: how it's built, migration history, tests)
 - [ ] Getting started from zero: a Supabase project, migrations, Vercel, a
       content folder, the first post (the setup and deploy skills hold the
       steps; this is the same for a reader of the docs site, with no agent)
