@@ -1,0 +1,23 @@
+# A made-up publication used only by the tests. Nothing here is real.
+site_title: The Quiet Desk
+hero:
+  headline: Notes from a quiet desk
+  subheadline: A made-up publication that the tests publish to a throwaway database.
+nav:
+  - label: About
+    href: /about
+creator_bio: Written by **Alex Morgan**, who doesn't exist.
+subscribe_url: https://example.substack.com/subscribe
+footer:
+  copyright: "The Quiet Desk"
+  links:
+    - label: About
+      href: /about
+    - label: Privacy Policy
+      href: /privacy
+    - label: Terms of Service
+      href: /terms
+images:
+  logo: assets/logo.png
+  icon: assets/icon.png
+  favicon: assets/favicon.png
