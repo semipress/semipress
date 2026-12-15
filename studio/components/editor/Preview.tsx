@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { api } from "@/lib/client";
 import { pickBlock, stripSourceAttrs } from "@/lib/preview-sync";
+import { addPromptActions, htmlWithoutPromptActions } from "@/lib/prompt-actions";
 
 const escapeHtml = (text: string) =>
   text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -15,12 +16,13 @@ const escapeHtml = (text: string) =>
 // rendered, and typing doesn't reload the frame or lose its scroll position.
 const SANDBOX = "allow-same-origin";
 
-// Two nodes show the same thing. Source offsets (data-src-*) are left out of
+// Two nodes show the same thing. The Copy and Run in Claude buttons added under
+// a prompt block aren't part of the post, so they're left out too. Source offsets (data-src-*) are left out of
 // the comparison: typing in one paragraph moves every later block's offsets,
 // and that mustn't make them look changed, or each diagram <img> after it
 // would be replaced and reload.
 function sameBlock(a: Node, b: Node): boolean {
-  if (a.nodeType === 1 && b.nodeType === 1) return stripSourceAttrs((a as Element).outerHTML) === stripSourceAttrs((b as Element).outerHTML);
+  if (a.nodeType === 1 && b.nodeType === 1) return stripSourceAttrs(htmlWithoutPromptActions(a as Element)) === stripSourceAttrs(htmlWithoutPromptActions(b as Element));
   return a.isEqualNode(b);
 }
 
@@ -175,6 +177,15 @@ export function Preview({
     sub.textContent = subtitle;
     sub.hidden = !subtitle;
     patchChildren(content, html);
+    // The frame runs no script, so the buttons are added (and handled) from here.
+    // Copying goes through the frame's own clipboard: it is the one the reader just clicked in.
+    const win = doc.defaultView;
+    addPromptActions(content, {
+      copy: (text) => (win?.navigator.clipboard ?? navigator.clipboard).writeText(text),
+      open: (url) => {
+        window.open(url, "_blank", "noopener,noreferrer");
+      },
+    });
   }, [title, subtitle, html]);
 
   useEffect(() => {

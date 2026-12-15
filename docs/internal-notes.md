@@ -234,3 +234,4 @@ checkout that predates this feature — check that
 ### History
 
 - The Studio's **Update site** button was called Publish until 2026-12-09; it was renamed because, in a post's editor, Publish read as "publish this post".
+- **Prompt buttons in the Studio preview** (`studio/lib/prompt-actions.ts`): the preview frame is sandboxed without scripts, so the Copy and Run in Claude buttons under a prompt block are added from the Studio page (event handlers are the Studio's own functions, which keeps the no-script guarantee). Copy writes through the frame's clipboard, because that is the document the click happened in. The patching code ignores the buttons when it decides whether a block changed, so typing doesn't rebuild every prompt block.

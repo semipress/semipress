@@ -700,7 +700,9 @@ link without opening the browser. Stop it with Ctrl+C.
   which creates `series/<slug>.yml` and selects it.
 - **Editor:** **Details** is a form for the frontmatter, built from
   `semi schema`; **Write** is the Markdown body; the preview uses the site's
-  styles and shows diagrams as they'll be published. Drag the divider between
+  styles and shows diagrams as they'll be published. Prompt blocks show the same
+  **Copy** and **Run in Claude** buttons as the site (the preview runs no script of
+  its own, so the Studio adds them). Drag the divider between
   the editor and the preview to resize them (double-click it to reset); the
   Studio remembers the width. Click a paragraph in **Write** (or move between
   lines with the up and down keys) and the preview scrolls to that block, a
