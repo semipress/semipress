@@ -5,3 +5,11 @@ test-results/
 playwright-report/
 next-env.d.ts
 *.tsbuildinfo
+
+# Cloudflare deploy files, copied in at deploy time (deploy/cloudflare/README.md)
+/wrangler.jsonc
+/open-next.config.ts
+/worker-cache.mjs
+/.open-next/
+/.wrangler/
+/.dev.vars

@@ -8,3 +8,6 @@ dist/
 studio/test-results/
 studio/playwright-report/
 *.tsbuildinfo
+
+# Netlify command line state
+.netlify/

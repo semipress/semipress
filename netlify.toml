@@ -1,0 +1,5 @@
+# Used only when the site is built on Netlify (deploy/netlify/README.md). Other hosts ignore it.
+# The site lives in the web folder of this repository.
+[build]
+  base = "web"
+  command = "npm run build"

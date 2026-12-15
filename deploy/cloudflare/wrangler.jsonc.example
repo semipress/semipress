@@ -1,0 +1,15 @@
+{
+  // Copy to web/wrangler.jsonc and fill in the three values marked CHANGE. Don't commit it.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "main": "worker-cache.mjs",
+  "name": "CHANGE-to-a-name-for-your-site",
+  "compatibility_date": "2025-09-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  // Public values from your Supabase project (Project Settings, then API). Never put the
+  // database password or the service-role key here.
+  "vars": {
+    "NEXT_PUBLIC_SUPABASE_URL": "CHANGE-to-your-project-address",
+    "NEXT_PUBLIC_SUPABASE_ANON_KEY": "CHANGE-to-your-publishable-key"
+  }
+}
