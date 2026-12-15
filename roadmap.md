@@ -440,6 +440,12 @@ Everything proven was fixed (see `docs/internal-notes.md`, Security notes). Left
   database. They use disposable slugs (or snapshot/restore for the
   `site_setting` singleton), but a crash or Ctrl-C mid-run can leave test
   data behind. Move to a separate Supabase project or schema for tests.
+  **In progress:** `test-stack/` (see its README) builds a throwaway database, the
+  real migrations, a storage stub and a fixture publication, and works up to the
+  REST step. Still to do: run the web database tests and the 25 browser specs
+  through PostgREST against it (needs the PostgREST program on the machine; not
+  yet run), fix any test that assumed a real publication's content, wire it into
+  CI, then retire the "point the tests at a real project" instructions.
 - **E2E needs port 3000 free** (or a server from *this* worktree on it):
   Playwright's `reuseExistingServer` silently reuses whatever is listening,
   including a stale server from another checkout.
