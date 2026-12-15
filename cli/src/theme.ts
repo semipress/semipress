@@ -4,6 +4,7 @@
 // stores the CSS for the public site) and the Studio (which uses it for its
 // sample and preview), so both always produce the same styles.
 import fs from "node:fs/promises";
+import { realInside } from "./content/real-path.js";
 import path from "node:path";
 import * as fontkit from "fontkit";
 import { ValidationError } from "./errors.js";
@@ -141,9 +142,12 @@ export async function resolveThemeFonts(theme: Theme, siteFile: string): Promise
       if (inside.startsWith("..") || path.isAbsolute(inside)) throw fail("must be inside the content folder");
       const ext = path.extname(absPath).toLowerCase();
       if (!FONT_TYPES[ext]) throw fail(`must be one of ${Object.keys(FONT_TYPES).join(", ")}`);
+      const found = await realInside(contentDir, absPath);
+      if (found.kind === "outside") throw fail("must be inside the content folder (it is a link to a file elsewhere)");
+      if (found.kind === "missing") throw fail("was not found");
       let bytes: Buffer;
       try {
-        bytes = await fs.readFile(absPath);
+        bytes = await fs.readFile(found.real);
       } catch {
         throw fail("was not found");
       }

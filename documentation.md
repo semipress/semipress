@@ -1380,6 +1380,10 @@ text, a caption, and the HTML or mermaid source. A Diagram must be an HTML
 document whose body starts with a fixed-width root `<div>`; an ERD must start
 with `erDiagram`. Anything else is reported as "not a usable diagram".
 
+### What a diagram may load
+
+A diagram is HTML, and it is treated as untrusted: it might have come from Claude or from a content folder you didn't write. While it is turned into a picture it can use files stored in its own folder (`diagrams/<topic>/`), inline data, and fonts and libraries from Google Fonts, esm.sh, jsDelivr, cdnjs and unpkg. Pictures from other web addresses aren't loaded, and no diagram can read another file on your computer. If a diagram needs a picture, save it next to the diagram. A diagram whose script never finishes is stopped after a minute.
+
 ### Style guide
 
 The style brief comes from two places in the content folder, plus a few fixed house rules:

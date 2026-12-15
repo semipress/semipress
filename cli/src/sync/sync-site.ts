@@ -8,6 +8,7 @@ import { renderHtml } from "../content/render-html.js";
 import { getSql, getStorageClient } from "../db.js";
 import { NetworkError, ValidationError } from "../errors.js";
 import { sha256, type SyncAction } from "./shared.js";
+import { realInside } from "../content/real-path.js";
 import { FONT_TYPES, resolveThemeFonts, themeCss, themeValues, validateTheme, type Theme } from "../theme.js";
 
 type NavItem = { label: string; href: string };
@@ -185,9 +186,18 @@ export async function resolveSiteImages(
         `Invalid "images.${key}" in ${siteFile}: "${rel}" must be one of ${[...allowed].join(", ")}`,
       );
     }
+    // The path may be a symlink to a file elsewhere on the computer; what gets
+    // read, and uploaded to a public bucket, is where it really leads.
+    const found = await realInside(contentDir, absPath);
+    if (found.kind === "outside") {
+      throw new ValidationError(`Invalid "images.${key}" in ${siteFile}: "${rel}" must be inside the content folder (it is a link to a file elsewhere)`);
+    }
+    if (found.kind === "missing") {
+      throw new ValidationError(`Invalid "images.${key}" in ${siteFile}: file not found at "${rel}"`);
+    }
     let bytes: Buffer;
     try {
-      bytes = await fs.readFile(absPath);
+      bytes = await fs.readFile(found.real);
     } catch {
       throw new ValidationError(`Invalid "images.${key}" in ${siteFile}: file not found at "${rel}"`);
     }

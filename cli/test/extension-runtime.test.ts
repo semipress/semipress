@@ -48,6 +48,8 @@ test("folders must stay inside the content folder, out of core folders and apart
   assert.throws(folder("../x"), /must be a folder inside the content folder/);
   assert.throws(folder("/abs"), /must be a folder inside the content folder/);
   assert.throws(folder("."), /must be a folder inside the content folder/);
+  // Folders Git or the system use: a panel that can write .git/config can make Git run a program.
+  for (const hidden of [".git", ".git/", "a/.git", ".hidden/x", "a/.github/b"]) assert.throws(folder(hidden), /can't start with a dot/, hidden);
   assert.throws(folder("posts/hello"), /can't be inside posts\//);
   // Case-insensitive file systems (macOS, Windows) treat Posts/ as posts/.
   assert.throws(folder("Posts/hello"), /can't be inside Posts\//);

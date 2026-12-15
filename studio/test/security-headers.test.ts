@@ -12,3 +12,7 @@ test("every Studio response says it can't be framed by another site, isn't sniff
   assert.match(h["content-security-policy"], /frame-ancestors 'self'/);
   assert.equal(h["referrer-policy"], "same-origin");
 });
+
+test("Next's dev endpoints refuse requests from other sites (they run before the Studio's login)", () => {
+  assert.deepEqual(nextConfig.allowedDevOrigins, []);
+});

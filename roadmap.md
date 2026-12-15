@@ -423,6 +423,16 @@ Later:
   site knows which diagrams qualify. The homepage/navbar/series page work
   it was waiting on has landed, so this is ready to pick up next.
 
+## Security follow-ups (from the 2026-12-15 Studio review)
+
+Everything proven was fixed (see `docs/internal-notes.md`, Security notes). Left open on purpose:
+
+- **DNS rebinding against Next's dev endpoints.** `allowedDevOrigins: []` stops other sites, but a page that rebinds its own name to 127.0.0.1 is the same origin, and Next handles `/__nextjs_launch-editor` and `/_next/*` before the Studio's middleware, so no Host check applies. It can open a file in the writer's editor and learn whether a path exists; it can't read files. Fully closing it needs a small front server that checks the Host header (and the token) and proxies to Next, started by `semi studio`.
+- **The prompt goes to Claude as one command-line argument**, so a post over about 1 MB fails with a system error. Send it on stdin instead.
+- **Raw HTML in a post is published unchanged** (by design today). Before guest posts, contributors or reader sign-in, sanitize it or confine it, or a contributor's post can run script on the site.
+- **`semi import` size and address limits.** It reads a whole response before checking its size and downloads image addresses that point at the local network (`http://127.0.0.1/...`). Cap the size and refuse private addresses.
+- **Mermaid is still loaded from esm.sh at render time** with no integrity check, so ER diagrams depend on that CDN. Vendor it or check a hash.
+
 ## Testing & tooling
 
 - **DB-gated tests run against the live production Supabase.** There is no

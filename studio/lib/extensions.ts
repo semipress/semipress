@@ -3,7 +3,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import type { RegisteredExtension } from "@semipress/extension-api";
-import { parseSiteYml, resolveEnabled } from "@semipress/cli/lib";
+import { parseSiteYml, realInsideOrNew, resolveEnabled } from "@semipress/cli/lib";
 import { extensions } from "@/extensions.generated";
 import { StudioError } from "./errors";
 
@@ -50,6 +50,12 @@ export async function panelFor(contentDir: string, id: string, registry: Registe
   const e = list.find((x) => x.id === id);
   const panel = e?.ext.studio?.panel;
   if (!e || !panel) throw new StudioError(`No panel for the extension "${id}".`, 404);
+  // The folder is a path in site.yml; if it (or something in it) is a symlink, a
+  // panel would be reading and writing wherever that leads.
+  const folderAbs = path.join(contentDir, e.folder);
+  if (!(await realInsideOrNew(contentDir, folderAbs))) {
+    throw new StudioError(`The folder for "${id}" is a link to somewhere outside the content folder, so its panel can't use it.`, 400);
+  }
   const packageDir = path.join(REPO_ROOT, "node_modules", ...e.ext.package.split("/"));
   return {
     id,
@@ -57,7 +63,7 @@ export async function panelFor(contentDir: string, id: string, registry: Registe
     entryFile: path.posix.basename(panel.entry),
     assetsDir: path.join(packageDir, path.posix.dirname(panel.entry)),
     allow: panel.allow ?? [],
-    folderAbs: path.join(contentDir, e.folder),
+    folderAbs,
     settings: e.settings,
     theme: site.theme ?? null,
   };

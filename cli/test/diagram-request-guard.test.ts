@@ -10,7 +10,9 @@ import os from "node:os";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import sharp from "sharp";
-import { requestAllowed } from "../src/diagrams/request-guard.ts";
+import { chromium } from "playwright";
+import http from "node:http";
+import { guardContext, requestAllowed } from "../src/diagrams/request-guard.ts";
 import { renderDiagramToPng, measureHtmlCanvas } from "../src/diagrams/render-diagram.ts";
 
 async function scratch() {
@@ -50,13 +52,25 @@ test("data, blob and about URLs are allowed", async () => {
   for (const u of ["data:image/png;base64,AAAA", "blob:null/abc", "about:blank"]) assert.equal(await requestAllowed(u, dir), true, u);
 });
 
-test("public https is allowed; http, the local network and odd schemes are not", async () => {
+test("only the font and library hosts diagrams use are allowed over https; every other address, http and odd scheme is not", async () => {
   const { dir } = await scratch();
-  for (const u of ["https://fonts.googleapis.com/css2?family=Inter", "https://fonts.gstatic.com/s/a.woff2", "https://esm.sh/mermaid@11"]) {
+  for (const u of [
+    "https://fonts.googleapis.com/css2?family=Inter",
+    "https://fonts.gstatic.com/s/a.woff2",
+    "https://esm.sh/mermaid@11.17.2/dist/mermaid.esm.min.mjs",
+    "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js",
+    "https://cdnjs.cloudflare.com/ajax/libs/x/1/x.js",
+    "https://unpkg.com/x@1/x.js",
+  ]) {
     assert.equal(await requestAllowed(u, dir), true, u);
   }
   for (const u of [
     "http://example.com/a.png",
+    "https://example.com/a.png",
+    "https://evil.example/redirect-me",
+    "https://fonts.googleapis.com.evil.example/",
+    "https://evil.example/fonts.googleapis.com",
+    "https://user@evil.example/",
     "https://localhost:4000/api/posts",
     "https://127.0.0.1/",
     "https://127.1.2.3:8080/",
@@ -118,4 +132,51 @@ test("measuring a canvas still works through the guard", async () => {
   const { dir } = await scratch();
   await fs.writeFile(path.join(dir, "m.html"), `<!doctype html><html><body style="margin:0"><div style="width:400px;height:200px;background:#fff"></div></body></html>`);
   assert.deepEqual(await measureHtmlCanvas(path.join(dir, "m.html")), { width: 400, height: 200 });
+});
+
+// WebSockets don't go through the request rule, so they are closed outright.
+test("a page can't open a WebSocket to a service on this computer", async () => {
+  const { dir } = await scratch();
+  const server = http.createServer();
+  let upgrades = 0;
+  server.on("upgrade", (_req, socket) => {
+    upgrades++;
+    socket.destroy();
+  });
+  await new Promise<void>((r) => server.listen(0, "127.0.0.1", r));
+  const port = (server.address() as { port: number }).port;
+  await fs.writeFile(path.join(dir, "ws.html"), "<!doctype html><html><body></body></html>");
+  const browser = await chromium.launch();
+  try {
+    const context = await browser.newContext();
+    await guardContext(context, path.join(dir, "ws.html"));
+    const page = await context.newPage();
+    await page.goto(pathToFileURL(path.join(dir, "ws.html")).href);
+    await page.evaluate(
+      (url) =>
+        new Promise<void>((resolve) => {
+          const ws = new WebSocket(url);
+          ws.onclose = () => resolve();
+          ws.onerror = () => resolve();
+          setTimeout(resolve, 2000);
+        }),
+      `ws://127.0.0.1:${port}`,
+    );
+    assert.equal(upgrades, 0, "the page reached the local service");
+  } finally {
+    await browser.close();
+    server.close();
+  }
+});
+
+test("rendering stops with a clear message when a diagram never finishes", async () => {
+  const { dir } = await scratch();
+  await fs.writeFile(
+    path.join(dir, "hang.html"),
+    `<!doctype html><html><body><div style="width:400px;height:200px"></div><script>for(;;){}</script></body></html>`,
+  );
+  const started = Date.now();
+  await assert.rejects(renderDiagramToPng(path.join(dir, "hang.html"), { watermarkPath: null, timeoutMs: 2000 }), /took too long/);
+  assert.ok(Date.now() - started < 15000, "gave up in good time");
+  await assert.rejects(measureHtmlCanvas(path.join(dir, "hang.html"), { timeoutMs: 2000 }), /took too long/);
 });

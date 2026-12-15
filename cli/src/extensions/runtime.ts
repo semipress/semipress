@@ -17,6 +17,9 @@ function normalizeFolder(raw: string, id: string, siteYmlPath: string): string {
   if (posix.startsWith("/") || posix.startsWith("../") || posix === "./" || posix === "../") {
     throw new ValidationError(`"extensions.${id}.folder" in ${siteYmlPath} must be a folder inside the content folder, such as "${id}/"`);
   }
+  if (posix.split("/").some((segment) => segment.startsWith("."))) {
+    throw new ValidationError(`"extensions.${id}.folder" in ${siteYmlPath} can't start with a dot in any part of its path (folders like .git are used by Git and your system)`);
+  }
   const top = posix.split("/")[0];
   if ((CORE_FOLDERS as readonly string[]).includes(top.toLowerCase())) {
     throw new ValidationError(`"extensions.${id}.folder" in ${siteYmlPath} can't be inside ${top}/, which Semipress itself uses`);

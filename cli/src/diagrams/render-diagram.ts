@@ -1,5 +1,6 @@
 import { chromium, type Browser, type Page } from "playwright";
 import { guardContext } from "./request-guard.js";
+import { ValidationError } from "../errors.js";
 import sharp from "sharp";
 import path from "node:path";
 import fs from "node:fs/promises";
@@ -213,6 +214,28 @@ async function renderSvgFile(filePath: string) {
   return { png, width: metadata.width ?? 0, height: metadata.height ?? 0 };
 }
 
+// A diagram is arbitrary HTML and may never finish (a loop in a script), and
+// the page itself can't be asked to stop, so past the limit the browser is
+// closed from outside. Publishing holds a lock while it renders; without a limit
+// one bad diagram would block every later publish until the Studio restarted.
+export const RENDER_TIMEOUT_MS = 60_000;
+
+function armTimeout(browser: Browser, ms: number, what: string) {
+  let timedOut = false;
+  const timer = setTimeout(() => {
+    timedOut = true;
+    void browser.close().catch(() => {});
+  }, ms);
+  return {
+    clear: () => clearTimeout(timer),
+    /** The error to throw: the page's own, unless it was only stopped because time ran out. */
+    translate: (err: unknown): unknown =>
+      timedOut
+        ? new ValidationError(`${what} took too long (over ${Math.round(ms / 1000)} seconds) and was stopped. Check the diagram for a script that never ends.`)
+        : err,
+  };
+}
+
 // Opens a diagram file in its own browser context that may only load the
 // diagram's folder and public https addresses (see request-guard.ts).
 async function openGuardedPage(browser: Browser, filePath: string): Promise<Page> {
@@ -223,8 +246,9 @@ async function openGuardedPage(browser: Browser, filePath: string): Promise<Page
   return page;
 }
 
-async function renderHtmlFile(filePath: string) {
+async function renderHtmlFile(filePath: string, timeoutMs: number) {
   const browser = await chromium.launch();
+  const limit = armTimeout(browser, timeoutMs, "Rendering the diagram");
   try {
     const page = await openGuardedPage(browser, filePath);
     // A screenshot can't capture beyond the viewport, so grow it to fit
@@ -305,7 +329,10 @@ async function renderHtmlFile(filePath: string) {
 
     const png = await page.screenshot({ clip });
     return { png, width: Math.round(clip.width), height: Math.round(clip.height), contentRect };
+  } catch (err) {
+    throw limit.translate(err);
   } finally {
+    limit.clear();
     await browser.close();
   }
 }
@@ -314,11 +341,11 @@ async function renderHtmlFile(filePath: string) {
 // diagram is returned as rendered, with no watermark.
 export async function renderDiagramToPng(
   filePath: string,
-  opts: { watermarkPath?: string | null } = {},
+  opts: { watermarkPath?: string | null; timeoutMs?: number } = {},
 ): Promise<{ png: Buffer; width: number; height: number }> {
   const { png, width, height, contentRect } = filePath.endsWith(".svg")
     ? { ...(await renderSvgFile(filePath)), contentRect: undefined }
-    : await renderHtmlFile(filePath);
+    : await renderHtmlFile(filePath, opts.timeoutMs ?? RENDER_TIMEOUT_MS);
   return opts.watermarkPath
     ? applyWatermark(png, width, height, opts.watermarkPath, contentRect)
     : { png, width, height };
@@ -327,13 +354,20 @@ export async function renderDiagramToPng(
 // The size of the box renderDiagramToPng would crop an HTML diagram to (the
 // first <div> directly in <body>), or null when there is none or it has no
 // size. Used by the Studio to check a generated diagram before showing it.
-export async function measureHtmlCanvas(filePath: string): Promise<{ width: number; height: number } | null> {
+export async function measureHtmlCanvas(
+  filePath: string,
+  opts: { timeoutMs?: number } = {},
+): Promise<{ width: number; height: number } | null> {
   const browser = await chromium.launch();
+  const limit = armTimeout(browser, opts.timeoutMs ?? RENDER_TIMEOUT_MS, "Checking the diagram");
   try {
     const page = await openGuardedPage(browser, filePath);
     const box = await page.locator("body > div").first().boundingBox({ timeout: 5000 }).catch(() => null);
     return box && box.width >= 100 && box.height >= 50 ? { width: Math.round(box.width), height: Math.round(box.height) } : null;
+  } catch (err) {
+    throw limit.translate(err);
   } finally {
+    limit.clear();
     await browser.close();
   }
 }

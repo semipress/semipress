@@ -1,11 +1,15 @@
 #!/usr/bin/env node
 // Stands in for `claude` in tests: checks the flags the Studio must pass and prints a fixed answer.
 const args = process.argv.slice(2);
+if (args[0] === "--help") {
+  console.log("Usage: claude [options]\n  --safe-mode   Start with all customizations disabled");
+  process.exit(0);
+}
 if (args[0] === "--version") {
   console.log("0.0.0 (fake)");
   process.exit(0);
 }
-for (const flag of ["-p", "--output-format", "--json-schema", "--no-session-persistence", "--tools", "--strict-mcp-config", "--mcp-config"]) {
+for (const flag of ["-p", "--output-format", "--json-schema", "--no-session-persistence", "--tools", "--strict-mcp-config", "--mcp-config", "--safe-mode"]) {
   if (!args.includes(flag)) {
     console.error(`fake-claude: missing ${flag}`);
     process.exit(2);

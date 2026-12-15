@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { createHash } from "node:crypto";
-import { getWatermark, renderDiagramToPng } from "@semipress/cli/lib";
+import { getWatermark, realInsideOrNew, renderDiagramToPng } from "@semipress/cli/lib";
 import { StudioError } from "./errors";
 
 // Same rule as the sync: exactly diagrams/<topic>/<file>.
@@ -15,12 +15,24 @@ export function resolveDiagramPath(contentDir: string, src: string): string {
   return path.join(contentDir, src);
 }
 
+// resolveDiagramPath only reads the text of the path. diagrams/<topic> can be a
+// symlink to a folder elsewhere on the computer (Git keeps symlinks), so check
+// where the file really is before reading, rendering or writing it.
+export async function assertInsideDiagrams(contentDir: string, file: string): Promise<void> {
+  const root = path.join(contentDir, "diagrams");
+  if (!(await fs.stat(root).then(() => true, () => false))) return; // nothing to follow yet
+  if (!(await realInsideOrNew(root, file))) {
+    throw new StudioError("That diagram is a link to somewhere outside this folder's diagrams/ folder, so the Studio won't use it.", 400);
+  }
+}
+
 export async function renderDiagramPreview(
   contentDir: string,
   src: string,
   render: typeof renderDiagramToPng = renderDiagramToPng,
 ): Promise<Buffer> {
   const file = resolveDiagramPath(contentDir, src);
+  await assertInsideDiagrams(contentDir, file);
   const bytes = await fs.readFile(file).catch(() => {
     throw new StudioError(`Diagram not found: ${src}`, 404);
   });

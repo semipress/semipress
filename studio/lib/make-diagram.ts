@@ -9,7 +9,7 @@ import { DEFAULT_COLORS, DEFAULT_FONT_NAMES, getWatermark, measureHtmlCanvas, pa
 import { StudioError } from "./errors";
 import { parseStructuredOutput, runClaude, type RunOptions } from "./claude";
 import { erdPage, erdSource, isErdPage, type DiagramFormat, type ErdTheme } from "./diagram-text";
-import { resolveDiagramPath } from "./diagrams";
+import { assertInsideDiagrams, resolveDiagramPath } from "./diagrams";
 
 export const NAME_RE = /^[a-z0-9][a-z0-9_-]*$/;
 
@@ -237,6 +237,7 @@ export async function listTopics(contentDir: string): Promise<string[]> {
 // An existing diagram, for Refine: its format and the content Claude revises.
 export async function readDiagramSource(contentDir: string, src: string): Promise<{ format: DiagramFormat; content: string }> {
   const file = resolveDiagramPath(contentDir, src);
+  await assertInsideDiagrams(contentDir, file);
   if (!file.endsWith(".html")) throw new StudioError("Only HTML diagrams can be refined in the Studio", 422);
   const html = await fs.readFile(file, "utf8").catch(() => {
     throw new StudioError(`Diagram not found: ${src}`, 404);
@@ -257,6 +258,7 @@ export async function saveDiagram(
   if (!NAME_RE.test(name)) throw new StudioError("File names use lowercase letters, digits, hyphens and underscores", 400);
   const src = input.replace ?? `diagrams/${input.topic}/${name}.html`;
   const file = resolveDiagramPath(contentDir, src);
+  await assertInsideDiagrams(contentDir, file);
   const exists = await fs.stat(file).then(
     () => true,
     () => false,

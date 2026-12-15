@@ -87,7 +87,7 @@ migration, a hosting account, environment variables and a terminal.
       content (see `roadmap.md`, Testing & tooling)
 - [x] `npm audit` warnings resolved or explained (two moderate build-time
       findings are explained in `roadmap.md`)
-- [ ] Security pass on the Studio
+- [x] Security pass on the Studio (2026-12-15: reviewed by the author's session and a fresh reviewer; proven issues fixed with tests; the rest is in `roadmap.md`, Security follow-ups)
 
 ## Releases
 

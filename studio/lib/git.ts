@@ -2,6 +2,7 @@
 // when asked. It never pulls, merges or force-pushes.
 import { execFile } from "node:child_process";
 import { StudioError } from "./errors";
+import { childEnv } from "./child-env";
 
 export class GitError extends StudioError {
   constructor(message: string) {
@@ -20,7 +21,9 @@ export function git(
   return new Promise((resolve, reject) => {
     execFile(
       "git",
-      args,
+      // A content folder can arrive with its own .git/config; a file-system monitor
+      // setting there would run a program on every status call.
+      ["-c", "core.fsmonitor=false", ...args],
       {
         cwd,
         maxBuffer: 10 * 1024 * 1024,
@@ -28,7 +31,7 @@ export function git(
         // No HTTPS credential prompts. SSH settings (core.sshCommand) are left
         // alone; a passphrase prompt is bounded by the push timeout instead.
         // GIT_LITERAL_PATHSPECS: file arguments are paths, never patterns.
-        env: { ...process.env, GIT_TERMINAL_PROMPT: "0", GIT_LITERAL_PATHSPECS: "1" },
+        env: { ...childEnv(), GIT_TERMINAL_PROMPT: "0", GIT_LITERAL_PATHSPECS: "1" },
       },
       (err, stdout, stderr) => {
         if (!err) return resolve({ stdout, stderr });

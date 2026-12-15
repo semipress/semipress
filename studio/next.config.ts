@@ -16,6 +16,10 @@ function extensionPackages(): string[] {
 const nextConfig: NextConfig = {
   // No floating Next.js badge in the corner of the Studio.
   devIndicators: false,
+  // Next's own dev endpoints (/_next/webpack-hmr, /__nextjs_launch-editor, ...) run
+  // before the Studio's middleware, so its login never applies to them. With no
+  // extra origins allowed, Next refuses requests to them that come from another site.
+  allowedDevOrigins: [],
   // Keep middleware redirects on the host the browser used (Next would rewrite 127.0.0.1 to localhost).
   skipMiddlewareUrlNormalize: true,
   // The Studio runs on Next's dev server, which by default keeps only the 5

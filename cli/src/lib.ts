@@ -36,3 +36,4 @@ export { resolveEnabled, listFolderFiles, CORE_FOLDERS, type EnabledExtension } 
 export { buildDirectiveRuntime, EMPTY_RUNTIME, type DirectiveRuntime } from "./extensions/directives.js";
 export { loadDirectiveRuntime } from "./extensions/load-runtime.js";
 export { collectLocalImages, loadPostImages, postImageUrl, rewriteImageMarkdown, rewriteImageUrls, type PostImage } from "./content/post-images.js";
+export { realInside, realInsideOrNew } from "./content/real-path.js";

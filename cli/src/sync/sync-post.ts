@@ -15,6 +15,7 @@ import {
   type PostImage,
 } from "../content/post-images.js";
 import { ValidationError, NetworkError } from "../errors.js";
+import { realInside } from "../content/real-path.js";
 import { assertNotReserved, assertValidSlug, sha256, type SyncAction } from "./shared.js";
 import { findRow, readPreviousSlugs, writeRedirects } from "./identity.js";
 import type { Root } from "mdast";
@@ -114,6 +115,12 @@ export async function syncPost(
   for (const src of diagramSrcs) {
     validateDiagramSrc(src, filePath);
     const diagramPath = path.join(contentDir, src);
+    // diagrams/<topic> may be a symlink; the file read, rendered and published
+    // must really be inside this content folder's diagrams/.
+    const found = await realInside(path.join(contentDir, "diagrams"), diagramPath);
+    if (found.kind === "outside") {
+      throw new ValidationError(`${filePath}: the diagram "${src}" is a link to a file outside this folder's diagrams/, so it can't be published`);
+    }
     const sourceBytes = await fs.readFile(diagramPath);
     diagramFileHashes.set(src, sha256(Buffer.concat([sourceBytes, Buffer.from("\u0000" + RENDERER_VERSION + "\u0000" + watermarkHash)])));
   }
