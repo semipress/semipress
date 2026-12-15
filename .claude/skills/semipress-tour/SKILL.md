@@ -49,7 +49,7 @@ Use Substack as the reference, since that's what they know:
   site isn't powered by your files directly, and the files stay the original.
 - **Right now the site runs on your computer too.** That's why only you can see it at
   http://localhost:3000. To put it online, you host it yourself (that needs a hosting account such as
-  Vercel; a later step, not today). Hosting from Semipress itself is planned but not available.
+  Netlify, Railway or Vercel; a later step, not today). Hosting from Semipress itself is planned but not available.
 
 If they notice the two addresses look different (the site at `localhost:3000`, the Studio at
 `127.0.0.1:4000` followed by a long link), explain: `localhost` and `127.0.0.1` are two names for
@@ -157,7 +157,7 @@ styled to match the site. Don't push either; ask which they prefer and help set 
 ## 8. What it can't do yet, and what's coming
 Say this plainly, as a list: no comments, no paid subscriptions or memberships, no
 sending newsletters from Semipress, one author, and the site only runs on their computer
-until they put it online (that needs a Vercel account; a later step, not today). In
+until they put it online (that needs a hosting account such as Netlify; a later step, not today). In
 development as add-ons ("extensions"): comments, testimonials, sponsorships, paid video,
 payments with Stripe, and newsletters sent from Semipress. Nothing is promised for a date.
 They can also ask you to build features of their own. Tell them: build it as an extension in

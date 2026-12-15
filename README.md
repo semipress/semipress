@@ -92,8 +92,10 @@ Open Claude Code in the same folder and ask for any of these:
   what it can't do yet.
 - **"Get my site ready"**: bring over all your posts, put in your own privacy policy and
   terms, write your About page, set the look, and back up your writing.
-- **"Put my site online"**: put it on Vercel (you'll need free GitHub and Vercel accounts;
-  read Vercel's current terms for businesses and paid publications first).
+- **"Put my site online"**: Claude helps you pick between Netlify, Railway and Vercel and walks
+  you through it (you'll need an account with the one you choose; read its current terms for
+  businesses and paid publications first). Other hosts (Cloudflare, any server that runs Node) are
+  described in [deploy/](deploy/README.md).
 - **"Update Semipress"**: check for a new version and update safely. Your writing,
   settings and keys are never touched.
 

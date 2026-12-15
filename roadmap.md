@@ -95,6 +95,33 @@ get lost.
   refuse clashes), riskier renames, and checking series before the
   previous-site fallback.
 
+## Hosting
+
+The site runs on Vercel through a guided skill. `deploy/` also covers Cloudflare Workers
+and any host that runs Node (tested by hand on Railway), with one build setting,
+`SEMIPRESS_OUTPUT=standalone`. Left to do:
+
+- **Guided skills** for Netlify and Railway are written, and `semipress-deploy` asks two
+  questions (does the site earn money; is a card acceptable) to pick a host. They were
+  written from hand tests and have not been run by a writer; that run comes next. Decided:
+  Netlify, not Cloudflare, is the guided free host; Cloudflare stays documented for
+  technical writers. Each guided host is something to keep working, so keep the list
+  to three or four (Vercel, Netlify, Railway).
+- **Netlify** works with no change to the code (`netlify.toml` in the repository; see
+  `deploy/netlify/`), tested through its command line. Not tested: builds on Netlify's own
+  servers from GitHub, the "Deploy to Netlify" button, a custom domain. Its free plan pauses
+  every project when the monthly credits run out, and its server region can't be changed
+  on the free plan.
+- **Cloudflare on the free plan** is loose, not guaranteed: long posts (about 400 KB) failed
+  some of the time in a burst test even with the cache. The table of contents and reading
+  time cost about 10 to 15 percent of a page build (measured: 2.4 ms for a normal post), so
+  storing them at publish would need a schema change for a small gain; not planned.
+  Cloudflare now recommends a newer Next.js adapter (vinext) than the one used here; watch it.
+- **Node hosts keep the published-page cache in the server itself**, so it is lost on
+  redeploy and not shared between copies; run one copy, or add a shared cache if a site needs
+  more.
+- **A custom domain and cutover** are not guided on any host yet.
+
 ## Extension points
 
 Small seams that let a downstream project (a hosted service, team features)

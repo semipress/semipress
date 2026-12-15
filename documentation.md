@@ -122,10 +122,13 @@ empty folder; it downloads Semipress and follows the repo's
      the About page (the writer's own words), the site's look, and a backup of the
      content folder (Time Machine and a private GitHub repository).
    Updating is a third skill (`semipress-update`) on top of `semi update`. Putting
-   the site online on Vercel is a fourth (`semipress-deploy`): a private copy of the code on
-   the writer's GitHub (linked to the original so updates still work), a Vercel project
-   with Root Directory `web` and two public variables, and a check of the live site. A
-   custom domain is not offered yet.
+   the site online is a fourth (`semipress-deploy`): two questions pick between Netlify, Railway and
+   Vercel, then a file per host walks through it. Netlify and Railway upload the site from the
+   writer's computer with that host's command line (no GitHub needed); Vercel builds from a private
+   copy of the code on the writer's GitHub (linked to the original so updates still work). Each
+   takes two public variables, then a check of the live site. A custom domain is not offered yet.
+   Cloudflare Workers and other hosts that run Node are described in `deploy/README.md`; they work by
+   hand and have no guided skill.
 
 Each stage is skipped when it's already done, so a writer can stop and say
 "continue setting up Semipress". macOS only for now. Design:

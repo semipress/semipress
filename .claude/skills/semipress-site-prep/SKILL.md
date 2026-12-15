@@ -73,9 +73,9 @@ and give you its address; then from `content/`: `git remote add origin <address>
 anything on its own, and that "Push" in the Studio does it when they choose.
 
 ## Finish
-Summarise what's ready and what isn't. Next is putting the site online on Vercel
-(`semipress/.claude/skills/semipress-deploy/SKILL.md`): offer it, and say it needs a free
-GitHub account and a Vercel account (read Vercel's current terms for businesses and paid
-publications before relying on a free plan). A custom domain comes after that and isn't
+Summarise what's ready and what isn't. Next is putting the site online
+(`semipress/.claude/skills/semipress-deploy/SKILL.md`): offer it, and say it needs an account
+with a hosting company (it helps them choose between Netlify, Railway and Vercel; they should read
+the host's current terms for businesses and paid publications before relying on a free plan). A custom domain comes after that and isn't
 covered yet. Don't start deploying unless they say yes. Offer the tour
 (`semipress/.claude/skills/semipress-tour/SKILL.md`) if they haven't seen it.

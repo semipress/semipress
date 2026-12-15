@@ -33,11 +33,13 @@ or their keys.
    add what's new rather than replacing the file, and never remove a safety rule. If the safety settings
    changed, tell them to restart Claude Code in this folder so the new rules apply.
 
-7. **If the site is online** (they followed the deploy skill, so `git remote -v` shows an `upstream`
-   remote for the original and an `origin` that is their own GitHub copy), the update only reaches
-   the live site once pushed: `git push origin main`, from `semipress/`. Vercel then rebuilds
-   by itself (a minute or two). Ask before pushing. If the release notes mention a "contract"
-   migration, run `semi migrate --contract` only after the new site is live.
+7. **If the site is online** (they followed the deploy skill), the update only reaches the live site
+   once it's redeployed, and how depends on the host: on **Vercel** (`git remote -v` shows an `upstream`
+   remote for the original and an `origin` that is their own GitHub copy) push with `git push origin main`
+   from `semipress/` and Vercel rebuilds by itself (a minute or two); on **Netlify** or **Railway** run the
+   deploy command again from `semipress/`. The exact steps are under "Updating later" in
+   `semipress/.claude/skills/semipress-deploy/hosts/<host>.md`. Ask before pushing or deploying. If the
+   release notes mention a "contract" migration, run `semi migrate --contract` only after the new site is live.
 
 ## If something is in the way
 - **"You've changed Semipress's own files" or "your own changes":** nothing was changed. Ask

@@ -24,6 +24,12 @@ migration, a hosting account, environment variables and a terminal.
       (the tour was walked through up to diagrams; site-prep, update and
       deploy not yet; deploy was written from Vercel's and GitHub's docs and
       needs a real run)
+- [ ] Hosting beyond Vercel. Done: the `SEMIPRESS_OUTPUT=standalone` build setting and
+      the guides in `deploy/` (Vercel, Cloudflare Workers, Railway, Netlify and other
+      Node hosts), tested by hand on Cloudflare, Railway and Netlify. **Still to do:**
+      a run of each guided host (Netlify, Railway, Vercel) as a writer would, on a clean
+      account. Written: `semipress-deploy` asks which host fits and has a file per host;
+      Cloudflare stays by hand
 - [x] Agents offer to write a bug report when Semipress itself seems broken
       (the writer posts it; no secrets or private writing in it)
 - [ ] Windows and Linux setup (macOS only today)
