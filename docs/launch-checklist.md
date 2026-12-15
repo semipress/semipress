@@ -14,10 +14,24 @@ migration, a hosting account, environment variables and a terminal.
       in plain language and macOS first, from nothing to their own site and
       Studio running locally with one of their own posts imported. Secrets are
       typed into the `.env` files by the writer, never into the chat. Written
-      and checked piece by piece; a tour, a get-the-site-ready path and an
-      update skill follow it. **Still to do: a full run on a clean Mac account**
-- [ ] Fewer accounts and steps: look at one provider instead of several, or a
-      one-click deploy, and cut every step an agent can't do for the writer
+      and checked piece by piece. **Still to do: a full run on a clean Mac
+      account from the paste-in prompt to a published post** (in progress)
+- [x] Follow-on skills, all written and reviewed: a tour
+      (`semipress-tour`), getting the site ready (`semipress-site-prep`:
+      import everything, privacy and terms, About page, look, backup),
+      updating (`semipress-update`), and putting the site online
+      (`semipress-deploy`, Vercel). **Still to do: run each as a writer would**
+      (the tour was walked through up to diagrams; site-prep, update and
+      deploy not yet; deploy was written from Vercel's and GitHub's docs and
+      needs a real run)
+- [x] Agents offer to write a bug report when Semipress itself seems broken
+      (the writer posts it; no secrets or private writing in it)
+- [ ] Windows and Linux setup (macOS only today)
+- [ ] Fewer accounts and steps. A writer today needs a database account
+      (Supabase), a hosting account (Vercel) and a code-hosting account
+      (GitHub), plus their Claude plan. Look for ways to cut one: a single
+      provider for database and hosting, or a one-click deploy; and cut any
+      step an agent can't do for the writer
 
 ## Moving from Substack
 
@@ -33,6 +47,7 @@ migration, a hosting account, environment variables and a terminal.
       or dropped; and a report of anything it couldn't convert. The result is
       checked with `semi publish --dry-run`
 - [ ] Domain and redirects: a step-by-step cutover, tested on a real publication
+      (a skill, after the Vercel deploy skill)
 
 ## Ownership and project files
 
@@ -51,7 +66,8 @@ migration, a hosting account, environment variables and a terminal.
       applied to a hosted project, test counts and implementation history
       move to the internal notes)
 - [ ] Getting started from zero: a Supabase project, migrations, Vercel, a
-      content folder, the first post
+      content folder, the first post (the setup and deploy skills hold the
+      steps; this is the same for a reader of the docs site, with no agent)
 - [ ] Moving from Substack: domain, slugs, redirects, keeping the newsletter
 - [ ] Docs site on the Semipress domain
 

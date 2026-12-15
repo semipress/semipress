@@ -19,6 +19,7 @@ and follow it from where I left off.
 - "Start the site and the Studio", or "stop them": they run in the background of this session, so you stop them
 - "Show me what Semipress can do": `semipress/.claude/skills/semipress-tour/SKILL.md`
 - "Get my site ready": `semipress/.claude/skills/semipress-site-prep/SKILL.md`
+- "Put my site online": `semipress/.claude/skills/semipress-deploy/SKILL.md`
 - "Update Semipress": `semipress/.claude/skills/semipress-update/SKILL.md`
 
 ## Rules for you
@@ -32,3 +33,7 @@ and follow it from where I left off.
   `npm run semi -- doctor` in `semipress/`: it reports without showing a value.
 - To publish, follow `semipress/.claude/skills/semipress-cli/SKILL.md`: dry run
   first, tell me what would change, then publish.
+- If Semipress itself seems broken (not something I did), say so plainly and offer to write
+  a short report for me to post at https://github.com/semipress/semipress/issues/new. Take out
+  any key, password, database address or private writing first, show me the report, and never
+  post it for me. Security problems go to the repository's Security tab, not a public issue.

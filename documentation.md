@@ -251,7 +251,10 @@ empty folder; it downloads Semipress and follows the repo's
      the About page (the writer's own words), the site's look, and a backup of the
      content folder (Time Machine and a private GitHub repository).
    Updating is a third skill (`semipress-update`) on top of `semi update`. Putting
-   the site online (Vercel) and a custom domain are deliberately not offered yet.
+   the site online on Vercel is a fourth (`semipress-deploy`): a private copy of the code on
+   the writer's GitHub (linked to the original so updates still work), a Vercel project
+   with Root Directory `web` and two public variables, and a check of the live site. A
+   custom domain is not offered yet.
 
 Each stage is skipped when it's already done, so a writer can stop and say
 "continue setting up Semipress". macOS only for now. Design:

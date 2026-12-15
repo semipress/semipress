@@ -35,6 +35,14 @@ They need only a Mac, a Supabase account and Claude. Setup is for macOS; if
 - When something fails, read the message, say in plain words what it means, and
   fix it or tell them exactly what to do. `npm run semi -- doctor --json` gives
   every problem with a `fix`.
+- **If Semipress itself seems broken** (a crash or error that isn't about their setup, a
+  button that does nothing, a result that is plainly wrong): say plainly that it looks like a
+  problem in Semipress, not something they did. Offer to write a short report: what they were
+  doing, what they expected, what happened, and the error text with any key, password, database
+  address or private writing taken out. Show it to them first. They post it themselves at
+  https://github.com/semipress/semipress/issues/new (a free GitHub account is needed); you never
+  post anything on their behalf. A security problem goes to the repository's **Security** tab
+  (**Report a vulnerability**), never to a public issue.
 
 ## The folders
 
@@ -251,7 +259,9 @@ stage 8. (If they come back later and you're resuming, ask before trying stage 7
    2. **Get the site ready**: bring over all their posts, put in their own privacy policy and
       terms, write the About page, set the look, and back up their writing. Follow
       `semipress/.claude/skills/semipress-site-prep/SKILL.md`.
-   They can do either now, or come back to it in any order. Don't offer to put the site online or
-   connect a domain yet: if asked, say it needs a Vercel account and comes later.
+   They can do either now, or come back to it in any order. Putting the site online is a third
+   step that comes after these: **Put the site online** (on Vercel), in
+   `semipress/.claude/skills/semipress-deploy/SKILL.md`. Mention it, but don't start it unless they ask.
+   A custom domain comes after that and isn't covered yet: say so if asked.
 4. Remind them: next time, open Claude Code in this same folder, and ask to
    "start the site and the Studio" or "publish my changes".

@@ -6,7 +6,7 @@ description: Use when the writer wants to get their Semipress site ready to go l
 # Getting the site ready
 
 The writer has Semipress running with a first post. This gets the site into the shape
-they'd want before putting it online. **It doesn't put it online or connect a domain.**
+they'd want before putting it online. **It doesn't put it online** (that's the deploy skill) **or connect a domain.**
 Do the parts in this order, one at a time, and let them skip or come back to any.
 
 ## How to behave
@@ -73,7 +73,9 @@ and give you its address; then from `content/`: `git remote add origin <address>
 anything on its own, and that "Push" in the Studio does it when they choose.
 
 ## Finish
-Summarise what's ready and what isn't. To put the site online they'll need a Vercel account
-(free plans have limits; read Vercel's terms for businesses and paid publications before
-choosing) and later a domain: say that's a separate step you can help with another day, and don't
-start it. Offer the tour (`semipress/.claude/skills/semipress-tour/SKILL.md`) if they haven't seen it.
+Summarise what's ready and what isn't. Next is putting the site online on Vercel
+(`semipress/.claude/skills/semipress-deploy/SKILL.md`): offer it, and say it needs a free
+GitHub account and a Vercel account (read Vercel's current terms for businesses and paid
+publications before relying on a free plan). A custom domain comes after that and isn't
+covered yet. Don't start deploying unless they say yes. Offer the tour
+(`semipress/.claude/skills/semipress-tour/SKILL.md`) if they haven't seen it.
