@@ -166,8 +166,7 @@ needs and Supabase normally provides. The migrate tests each create and drop
 their own database on that server. `studio`: 153
 unit tests and 19 Playwright e2e tests (a global setup visits every page
 once first, so a cold dev-server compile can't time out the first test) (see
-[The Studio](../documentation.md#the-studio)). `web`: 55 unit tests (helpers, data layer and extension routes;
-DB-gated ones need `NEXT_PUBLIC_SUPABASE_URL`). `packages/extension-api`: 6 and `packages/example-extension`: 3 unit tests (`npm test -w @semipress/extension-api`). `web` e2e: 25 Playwright
+[The Studio](../documentation.md#the-studio)). `web`: 64 tests (helpers, data layer and extension routes). The ones that read the database, and the 25 browser specs below, run against `test-stack/`: a throwaway database with a made-up publication published into it, read through PostgREST (`npm run test:stack`, `test:stack:e2e`; see `test-stack/README.md`). Without it those tests skip, so never point them at a real project. `packages/extension-api`: 6 and `packages/example-extension`: 3 unit tests (`npm test -w @semipress/extension-api`). `web` e2e: 25 Playwright
 specs (post, homepage, series, generic page, navbar, footer, subscribe forms,
 active nav, titles, asset loading, Contents position, Share
 behaviour/placement, no sideways scroll on phones). Playwright reuses whatever is already listening on port 3000,

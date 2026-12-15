@@ -83,8 +83,9 @@ migration, a hosting account, environment variables and a terminal.
 ## Reliability
 
 - [x] Tests run in CI (GitHub Actions) on every push
-- [ ] Tests that depend on one publication's live data move onto fixture
-      content (see `roadmap.md`, Testing & tooling)
+- [x] Tests no longer depend on one publication's live data: `test-stack/` publishes a
+      made-up publication into a throwaway database and the site's database tests and
+      browser specs run against it, in CI too
 - [x] `npm audit` warnings resolved or explained (two moderate build-time
       findings are explained in `roadmap.md`)
 - [x] Security pass on the Studio (2026-12-15: reviewed by the author's session and a fresh reviewer; proven issues fixed with tests; the rest is in `roadmap.md`, Security follow-ups)

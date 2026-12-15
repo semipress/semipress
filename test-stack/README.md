@@ -41,6 +41,5 @@ database that already holds a publication. It also creates the roles `anon`, `au
 
 ## Status
 
-The database, migrations, storage stub, fixture publish and clean-up are tested. Running the site's
-tests through PostgREST needs the PostgREST program on the machine; see the roadmap's
-"Testing & tooling" for what's left.
+Used by CI (`.github/workflows/ci.yml` installs a pinned, checksum-checked PostgREST) and tested locally:
+the site's 64 tests (none skipped) and its 25 browser specs pass against the fixture.

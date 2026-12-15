@@ -58,6 +58,22 @@ jobs:
           SUPABASE_URL: http://127.0.0.1:9
           SUPABASE_SERVICE_ROLE_KEY: ci-placeholder
         run: npm test -w @semipress/cli
+      # The site's database tests and browser tests read through PostgREST (the REST
+      # layer Supabase runs). test-stack/ makes its own throwaway database, publishes
+      # a made-up publication into it and runs the command against that.
+      - name: Install PostgREST (pinned, checksum-checked)
+        run: |
+          curl -fsSL -o postgrest.tar.xz https://github.com/PostgREST/postgrest/releases/download/v16.8/postgrest-v16.8-linux-static-x86-64.tar.xz
+          echo "b71a3d14938c9539d04080d14ecfb21bf2ee010feb8f20261abd38eabcaf2fac  postgrest.tar.xz" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/postgrest" && tar -xf postgrest.tar.xz -C "$RUNNER_TEMP/postgrest"
+          echo "POSTGREST_BIN=$RUNNER_TEMP/postgrest/postgrest" >> "$GITHUB_ENV"
+      - name: Test the site's database and browser tests (against the fixture publication)
+        env:
+          SEMIPRESS_TEST_PG_URL: postgres://postgres:pw@127.0.0.1:5432/postgres
+        run: |
+          npm run test:stack:unit
+          npm run test:stack
+          npm run test:stack:e2e
 
   dco:
     if: github.event_name == 'pull_request'
