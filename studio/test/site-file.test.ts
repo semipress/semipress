@@ -102,6 +102,14 @@ test("serves only fonts and images from inside assets", async () => {
   await assert.rejects(readAsset(dir, "assets/fonts/missing.woff2"), (e: StudioError) => e.status === 404);
 });
 
+test("a symlink in assets that points outside the content folder is refused", async () => {
+  const dir = await contentDir();
+  const outside = path.join(await fs.mkdtemp(path.join(os.tmpdir(), "outside-")), "private.png");
+  await fs.writeFile(outside, "not for the Studio to serve");
+  await fs.symlink(outside, path.join(dir, "assets", "leak.png"));
+  await assert.rejects(readAsset(dir, "assets/leak.png"), (e: StudioError) => e.status === 400);
+});
+
 test("the form keeps only what is set", () => {
   const form = toForm({});
   assert.deepEqual(fromForm(form), {});

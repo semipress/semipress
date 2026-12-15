@@ -5,7 +5,7 @@ if (args[0] === "--version") {
   console.log("0.0.0 (fake)");
   process.exit(0);
 }
-for (const flag of ["-p", "--output-format", "--json-schema", "--no-session-persistence", "--tools"]) {
+for (const flag of ["-p", "--output-format", "--json-schema", "--no-session-persistence", "--tools", "--strict-mcp-config", "--mcp-config"]) {
   if (!args.includes(flag)) {
     console.error(`fake-claude: missing ${flag}`);
     process.exit(2);
@@ -13,6 +13,12 @@ for (const flag of ["-p", "--output-format", "--json-schema", "--no-session-pers
 }
 if (args[args.indexOf("--tools") + 1] !== "") {
   console.error("fake-claude: tools must be disabled");
+  process.exit(2);
+}
+// `--tools ""` alone leaves the writer's own MCP servers (Drive, Gmail, ...) available to the model.
+const mcp = JSON.parse(args[args.indexOf("--mcp-config") + 1]);
+if (!mcp || Object.keys(mcp.mcpServers ?? {}).length !== 0) {
+  console.error("fake-claude: no MCP servers may be loaded");
   process.exit(2);
 }
 const prompt = args[args.indexOf("-p") + 1];

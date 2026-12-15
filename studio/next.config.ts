@@ -27,6 +27,22 @@ const nextConfig: NextConfig = {
   transpilePackages: ["@semipress/cli", "@semipress/extension-api", ...extensionPackages()],
   // Native or heavy server-only packages the CLI uses: load them with Node, don't bundle.
   serverExternalPackages: ["playwright", "playwright-core", "sharp", "postgres", "fontkit"],
+  // The Studio can write files and publish, so no other website may frame it
+  // (the cookie is SameSite=Strict already; this is a second lock), and its
+  // responses aren't sniffed into another type or leaked through Referer.
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "Content-Security-Policy", value: "frame-ancestors 'self'" },
+          { key: "Referrer-Policy", value: "same-origin" },
+        ],
+      },
+    ];
+  },
   webpack(config) {
     // The CLI's source uses NodeNext-style "./x.js" imports that point at .ts files.
     config.resolve.extensionAlias = { ".js": [".ts", ".tsx", ".js"] };

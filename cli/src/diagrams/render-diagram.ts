@@ -1,4 +1,5 @@
-import { chromium } from "playwright";
+import { chromium, type Browser, type Page } from "playwright";
+import { guardContext } from "./request-guard.js";
 import sharp from "sharp";
 import path from "node:path";
 import fs from "node:fs/promises";
@@ -212,11 +213,20 @@ async function renderSvgFile(filePath: string) {
   return { png, width: metadata.width ?? 0, height: metadata.height ?? 0 };
 }
 
+// Opens a diagram file in its own browser context that may only load the
+// diagram's folder and public https addresses (see request-guard.ts).
+async function openGuardedPage(browser: Browser, filePath: string): Promise<Page> {
+  const context = await browser.newContext({ viewport: { width: 1400, height: 3000 }, serviceWorkers: "block", acceptDownloads: false });
+  await guardContext(context, filePath);
+  const page = await context.newPage();
+  await page.goto("file://" + path.resolve(filePath));
+  return page;
+}
+
 async function renderHtmlFile(filePath: string) {
   const browser = await chromium.launch();
   try {
-    const page = await browser.newPage({ viewport: { width: 1400, height: 3000 } });
-    await page.goto("file://" + path.resolve(filePath));
+    const page = await openGuardedPage(browser, filePath);
     // A screenshot can't capture beyond the viewport, so grow it to fit
     // canvases wider or taller than the default (diagram-style.yml's canvas
     // is 1600 px wide). Only ever grown, so mermaid pages that size
@@ -320,8 +330,7 @@ export async function renderDiagramToPng(
 export async function measureHtmlCanvas(filePath: string): Promise<{ width: number; height: number } | null> {
   const browser = await chromium.launch();
   try {
-    const page = await browser.newPage({ viewport: { width: 1400, height: 3000 } });
-    await page.goto("file://" + path.resolve(filePath));
+    const page = await openGuardedPage(browser, filePath);
     const box = await page.locator("body > div").first().boundingBox({ timeout: 5000 }).catch(() => null);
     return box && box.width >= 100 && box.height >= 50 ? { width: Math.round(box.width), height: Math.round(box.height) } : null;
   } finally {

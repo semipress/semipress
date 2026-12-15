@@ -235,3 +235,10 @@ checkout that predates this feature — check that
 
 - The Studio's **Update site** button was called Publish until 2026-12-09; it was renamed because, in a post's editor, Publish read as "publish this post".
 - **Prompt buttons in the Studio preview** (`studio/lib/prompt-actions.ts`): the preview frame is sandboxed without scripts, so the Copy and Run in Claude buttons under a prompt block are added from the Studio page (event handlers are the Studio's own functions, which keeps the no-script guarantee). Copy writes through the frame's clipboard, because that is the document the click happened in. The patching code ignores the buttons when it decides whether a block changed, so typing doesn't rebuild every prompt block.
+
+### Security notes
+
+- **Diagrams are untrusted HTML.** They come from Claude (which reads post text that may carry instructions) or from a content folder someone else wrote. While one renders, `cli/src/diagrams/request-guard.ts` lets the page load only its own folder (by real path, so a symlink can't lead out), `data:`/`blob:`/`about:` and public `https:` addresses. Anything else, including other local files and the local network, is blocked. Without it a diagram could frame `cli/.env` into the PNG that publishing uploads to a public bucket. Mermaid for ERD pages is pinned to an exact version on esm.sh.
+- **"No tools" for Claude takes two flags.** `--tools ""` removes the built-in tools; `--strict-mcp-config` with an empty config stops the writer's own MCP servers and connected services (Drive, Gmail...) being offered to the model. `studio/test/fixtures/fake-claude.mjs` checks both.
+- **Studio access** is the token cookie (SameSite=Strict), a Host check against 127.0.0.1/localhost, and an Origin check on writes. Every response also carries `frame-ancestors 'self'`, `X-Frame-Options`, `nosniff` and a same-origin referrer policy (`studio/next.config.ts`).
+

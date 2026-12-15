@@ -1,6 +1,12 @@
 // Headless Claude Code on the author's machine, with the author's own Claude
 // plan (no API key) and no tools, so it can only answer: the Studio writes
 // any files itself. Shared by Suggest metadata and Make diagram.
+//
+// "No tools" takes two flags. `--tools ""` removes Claude Code's built-in
+// tools, but the writer's own MCP servers and connected services (Drive,
+// Gmail, a design app...) would still be offered to the model, and the text
+// it reads (a post, a page imported from the web) can carry instructions.
+// `--strict-mcp-config` with an empty config loads none of them.
 import { execFile } from "node:child_process";
 import { StudioError } from "./errors";
 
@@ -34,7 +40,7 @@ export type RunOptions = { bin?: string; timeoutMs?: number; signal?: AbortSigna
 
 export function runClaude(prompt: string, schema: object, opts: RunOptions = {}): Promise<string> {
   const bin = opts.bin ?? process.env.STUDIO_CLAUDE_BIN ?? "claude";
-  const args = ["-p", prompt, "--output-format", "json", "--json-schema", JSON.stringify(schema), "--no-session-persistence", "--tools", ""];
+  const args = ["-p", prompt, "--output-format", "json", "--json-schema", JSON.stringify(schema), "--no-session-persistence", "--tools", "", "--strict-mcp-config", "--mcp-config", JSON.stringify({ mcpServers: {} })];
   return new Promise((resolve, reject) => {
     execFile(
       bin,

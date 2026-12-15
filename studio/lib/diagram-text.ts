@@ -93,7 +93,7 @@ ${ERD_MARKER}
 ${esc(source.trim())}
 </script>
 <script type="module">
-import mermaid from "https://esm.sh/mermaid@11/dist/mermaid.esm.min.mjs";
+import mermaid from "https://esm.sh/mermaid@11.17.2/dist/mermaid.esm.min.mjs";
 mermaid.initialize({ startOnLoad: false, theme: "base", themeVariables: ${JSON.stringify(vars)} });
 // Measure text only once the font has loaded, or labels get clipped.
 await document.fonts.load(${JSON.stringify(`18px "${theme.font}"`)});

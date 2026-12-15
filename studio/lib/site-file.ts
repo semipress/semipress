@@ -191,7 +191,14 @@ export async function readAsset(contentDir: string, rel: string): Promise<{ byte
   if (!rel || inside.startsWith("..") || path.isAbsolute(inside) || !type) {
     throw new StudioError(`Invalid asset path "${rel}"`, 400);
   }
-  const bytes = await fs.readFile(abs).catch(() => {
+  const real = await fs.realpath(abs).catch(() => {
+    throw new StudioError(`File not found: ${rel}`, 404);
+  });
+  // A symlink inside assets/ mustn't lead to a file elsewhere on the computer.
+  const realRoot = await fs.realpath(root).catch(() => root);
+  const relReal = path.relative(realRoot, real);
+  if (relReal.startsWith("..") || path.isAbsolute(relReal)) throw new StudioError(`Invalid asset path "${rel}"`, 400);
+  const bytes = await fs.readFile(real).catch(() => {
     throw new StudioError(`File not found: ${rel}`, 404);
   });
   return { bytes, type };
