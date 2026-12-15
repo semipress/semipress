@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import type { NextConfig } from "next";
+import { outputMode } from "./lib/build-output";
 
 // Installed extensions (extensions.json at the repo root) may ship TypeScript
 // source, so Next compiles them like local code.
@@ -14,6 +15,8 @@ function extensionPackages(): string[] {
 }
 
 const nextConfig: NextConfig = {
+  // Unset on Vercel; "standalone" for hosts that run Node (SEMIPRESS_OUTPUT, deploy/README.md).
+  output: outputMode(),
   transpilePackages: ["@semipress/extension-api", "@semipress/mail", ...extensionPackages()],
   async rewrites() {
     // /p/<slug>.md is the post as plain Markdown. /p/[slug] owns that path, so
