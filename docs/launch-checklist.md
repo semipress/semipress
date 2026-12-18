@@ -35,8 +35,9 @@ migration, a hosting account, environment variables and a terminal.
 - [ ] Windows setup (decided 2026-12-18; Linux after Windows works), in this order:
       (1) DONE: a Windows job in CI (required to pass; the database tests still run only on Linux); (2) DONE: move the Unix shell steps in the
       skills (`cp`, `mv`, `lsof | xargs kill`, `open`) into `semi` commands that behave
-      the same everywhere; (3) a Windows branch in the setup skill (Git for Windows,
-      the Node installer, PowerShell, hidden files), checked on a real Windows machine
+      the same everywhere; (3) WRITTEN, NOT YET RUN: a Windows branch in the setup skill (Git for Windows and
+      Node through winget, PowerShell, hidden files). **Still to do: a full run on a real
+      Windows PC**; the site-prep, tour, update and deploy skills' Windows steps are unchecked too
 - [ ] Fewer accounts and steps (decided 2026-12-18). Keep GitHub. First priority: an
       option where someone else runs the web tier, so the writer needs fewer accounts
       (the plan is kept privately). Also cut steps without cutting accounts: create the

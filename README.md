@@ -49,12 +49,12 @@ as readers will on the right.*
 
 Semipress is early. Not built yet: comments and reader accounts, a rich-text editor
 (posts are Markdown today), sending newsletters from your own site, a guided custom
-domain cutover, and Windows or Linux setup (macOS only so far). The plan is in
+domain cutover, and Linux setup. Windows setup is written and its automated tests pass, but it hasn't been run end to end on a real Windows PC yet, so expect rough edges. The plan is in
 [`roadmap.md`](roadmap.md).
 
 ## Start here: set it up with Claude
 
-You don't need a technical background. You need a Mac, a free
+You don't need a technical background. You need a Mac or a Windows PC, a free
 [Supabase](https://supabase.com) account (it holds your site's published copy,
 and it's yours) and [Claude Code](https://claude.com/claude-code).
 
@@ -69,7 +69,7 @@ and it's yours) and [Claude Code](https://claude.com/claude-code).
 3. Paste this and press Enter:
 
 > I'm a writer, not a developer, and I want to set up Semipress, an open-source
-> publishing tool, on my Mac. This folder is empty and is where everything will
+> publishing tool, on my computer. This folder is empty and is where everything will
 > live. Download Semipress from https://github.com/semipress/semipress.git into a
 > folder called `semipress` here (if Git isn't installed, tell me how to install
 > it). Then read `semipress/.claude/skills/semipress-setup/SKILL.md` and follow it

@@ -10,8 +10,17 @@ this session they have their own site and the Studio (a local editor) running on
 their computer, showing one of their own posts. Nothing is put on the internet yet:
 deploying, a custom domain and importing everything from Substack come later.
 
-They need only a Mac, a Supabase account and Claude. Setup is for macOS; if
-`uname` isn't `Darwin`, say so kindly and stop.
+They need only a Mac or a Windows PC, a Supabase account and Claude. Setup is
+written for macOS and Windows 10 or 11. Find out which they have (macOS: `uname` says
+`Darwin`; Windows: you're in PowerShell, or `$OS`/`echo %OS%` says Windows_NT) and
+follow the **On Windows** notes below wherever a stage has them. On Linux, say
+kindly that Linux setup isn't written yet and stop.
+
+**On Windows, in general.** Run one command at a time (no `&&` chains: Windows
+PowerShell 5 doesn't understand them). If Git for Windows is installed, your shell is
+Git Bash and the Mac-style commands in this skill work as written; if not, install it
+in stage 1 first. Folder separators in what you tell the writer are backslashes
+(`C:\Users\<name>\...`), but commands work with forward slashes too.
 
 ## How to behave
 
@@ -79,8 +88,13 @@ Check in this order; the first thing that's missing is where to start.
 
 Check `git --version` and `node --version`.
 
-- **Git missing:** run `xcode-select --install`. A window appears; the writer
+- **Git missing:** on a Mac, run `xcode-select --install`. A window appears; the writer
   clicks Install and waits a few minutes. Then check again.
+  **On Windows:** `winget install --id Git.Git -e --source winget`. A Windows prompt
+  asks "Do you want to allow this app to make changes?": tell them to click **Yes**
+  (it's installing software). It can take a few minutes. If `winget` isn't found, send
+  them to https://git-scm.com/download/win and tell them to accept every default.
+  Then they must restart Claude Code (see below) so it finds Git.
 - **Node.js** must be 22.9 or newer. If it's missing or older, **download the
   installer for them**; don't send them to the nodejs.org download page, which asks
   them to choose a chip type (x64 or ARM64) that most people don't know. The
@@ -98,6 +112,13 @@ Check `git --version` and `node --version`.
   as VS Code: close the Claude session and start a new one in the same folder) so it
   can find the new Node, and say "continue setting up
   Semipress". (Say this clearly: it's the one thing that confuses people.)
+- **On Windows, Node.js:** `winget install --id OpenJS.NodeJS.LTS -e --source winget`
+  (it picks the right version for their PC, so they never choose a chip type).
+  Same Yes prompt as above. If `winget` isn't found, download the `.msi` for them from
+  https://nodejs.org/en/download (Windows, the **LTS** version, their PC's type is
+  almost always x64; if you can tell it's ARM, say so) and tell them to click Next
+  through it, accepting the defaults. Then restart Claude Code in the same folder, as
+  above, and in PowerShell it's `exit` then `claude` again.
 
 ## Stage 2: get Semipress, and set up the safety files
 
@@ -112,10 +133,12 @@ Check `git --version` and `node --version`.
 4. Back in the home folder: `cp -Rn semipress/setup/home/. .` This adds a `.claude/`
    safety setting and a `CLAUDE.md` of notes. (`-n` never overwrites; if it says some files already exist, that's fine.)
    Tell the writer plainly what was added: a notes file `CLAUDE.md` (visible in
-   Finder) and a safety setting in a folder called `.claude`. macOS **hides**
+   Finder, or File Explorer on Windows) and a safety setting in a folder called `.claude`. macOS **hides**
    anything whose name starts with a dot, so they won't see `.claude` in Finder
    unless they press **Cmd+Shift+.** (period) in that folder, which shows hidden
-   files (press it again to hide them). The same goes for the key files in
+   files (press it again to hide them). On Windows, `.claude` is visible by default;
+   in File Explorer, **View**, then **Show**, then **File name extensions** helps them
+   see `.env` files properly. The same goes for the key files in
    stage 4 (`.env`). Nothing is wrong if they can't see them.
 5. **Ask the writer to restart Claude Code in this same folder** (in Terminal: type `/exit`,
    then `claude` again; in an editor such as VS Code: start a new Claude session in
