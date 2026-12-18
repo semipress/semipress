@@ -90,6 +90,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Install Chromium (the diagram tests render with it)
+        run: npx playwright install chromium
       - name: Type-check
         run: npm run typecheck -w @semipress/cli -w @semipress/web -w @semipress/studio
       - name: Extension registry matches extensions.json
