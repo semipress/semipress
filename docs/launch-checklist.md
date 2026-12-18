@@ -57,7 +57,7 @@ migration, a hosting account, environment variables and a terminal.
 
 ## Ownership and project files
 
-- [ ] `LICENSE` copyright names the owning company (after the IP assignment)
+- [x] `LICENSE` copyright names the owning company (Astorik Pte Ltd; IP assignment signed 2026-12-18)
 - [x] `SECURITY.md`: how to report a vulnerability, and what to expect
 - [x] Code of conduct (reports go through GitHub's private reporting until the
       project has its own address)
@@ -109,5 +109,5 @@ migration, a hosting account, environment variables and a terminal.
 
 ## Domain
 
-- [ ] Domain registered
+- [x] Domain registered (semipress.ink; semipress.org redirects to it)
 - [ ] Landing page
