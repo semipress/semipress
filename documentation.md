@@ -303,6 +303,8 @@ items are written (every sync is hash-gated), so re-running is safe.
 | `semi import --all <site address> --content-dir <path> [--limit <n>] [--draft] [--json]` | Brings every free post of a Substack publication in one go (paid posts, podcasts and posts already in the folder are skipped, each with its reason; one failing post doesn't stop the rest) |
 | `semi import <url> --content-dir <path> [--slug <slug>] [--draft] [--json]` | Brings one of your own published posts (from Substack or any public page) into the content folder as Markdown, with its images stored beside it. Never changes the words |
 | `semi env [--open]` | Creates `cli/.env` and `web/.env.local` from their examples (never overwrites one that exists); `--open` opens both in a plain text editor |
+| `semi supabase create --name <name> --region <americas\|emea\|apac>` | Makes your Supabase project through Supabase's own API and fills in `cli/.env` and `web/.env.local`, printing no keys. You give it a Supabase access token (pasted into `cli/.env`), and it removes the token when done |
+| `semi host-vars <netlify\|railway>` | Gives your hosting service the site's two public settings, read from `web/.env.local` (nothing else is sent, no value is printed) |
 | `semi stop [--port <n>]` | Stops the site (port 3000) and the Studio (port 4000) running on this computer, on any system |
 | `semi open <address or file>` | Opens an address in your browser, or a file in a plain text editor |
 | `semi doctor [--content-dir <path>] [--json]` | Checks your setup (tools, credentials, database, migrations, extensions) and says how to fix what's wrong. Read-only |

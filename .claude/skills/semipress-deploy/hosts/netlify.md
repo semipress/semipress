@@ -30,11 +30,13 @@ Work from `semipress/`. Ask before each step that creates something in their Net
    becomes the public address `<name>.netlify.app`. Names are shared by everyone, so if it's
    taken, pick another. Run
    `npx netlify-cli sites:create --name <name> --filter @semipress/web`.
-4. **Give it the two public values.** The writer does this in the Netlify page for their site
-   (Project configuration, then **Environment variables**, then **Add a variable**), copying from
-   Supabase themselves as in setup stage 4. You never see them:
+4. **Give it the two public values.** Run `npm run semi -- host-vars netlify --site <name>`. It
+   reads `web/.env.local` itself and sends only these two to Netlify, so nothing is copied by hand
+   and you never see a value:
    - `NEXT_PUBLIC_SUPABASE_URL`: the project web address (`https://....supabase.co`).
    - `NEXT_PUBLIC_SUPABASE_ANON_KEY`: the **publishable** key (starts `sb_publishable_`).
+   It refuses to send if the second one is a secret key. (If it fails, the writer can add the two in
+   the Netlify page instead: Project configuration, **Environment variables**, **Add a variable**.)
    **Warn plainly: never add the database address, database password or secret key to Netlify.**
    Don't set `SEMIPRESS_OUTPUT`; Netlify builds the site its own way.
 5. **Build and upload.** Run `npx netlify-cli deploy --build --prod --filter @semipress/web`. It

@@ -150,7 +150,28 @@ Check `git --version` and `node --version`.
 
 Explain: Supabase is a free service that stores the published copy of the site.
 The writer's account and project are theirs; Semipress doesn't host anything for them.
-Walk through, one screen at a time, asking them to tell you when each is done:
+**Fast path (try this first).** The writer only signs up and makes one access token; Semipress
+then creates the project and fills in both settings files, so stage 4 is skipped.
+
+1. Go to https://supabase.com, choose **Start your project**, and sign up.
+2. Run `npm run semi -- env --open` (creates and opens `cli/.env` and `web/.env.local`).
+3. They open https://supabase.com/dashboard/account/tokens, choose **Generate new token**, name it
+   "Semipress setup", copy it, and paste it after `SUPABASE_ACCESS_TOKEN=` in `cli/.env`, then save.
+   Say why: "This is a password for your whole Supabase account, so you type it into the file
+   yourself and I never see it. The next step uses it once and then removes it from the file."
+4. Ask the publication's name (for the project name) and where most of their readers live:
+   the Americas, Europe/Middle East/Africa, or Asia-Pacific (`americas`, `emea`, `apac`).
+5. Run `npm run semi -- supabase create --name "<name>" --region <group>`. It takes one to three
+   minutes and prints no keys. If it says there's more than one organization, ask which, and add
+   `--organization <slug>`. If it says the account is at its project limit, explain that the free plan
+   allows two active projects and let them pause or delete one in Supabase.
+6. Tell them to delete the token on the tokens page (the command removes it from the file, but it still
+   works on Supabase's side until deleted).
+7. Run `npm run semi -- doctor --json` as in stage 4, step 5, and carry on to stage 5. If the command
+   can't be made to work, use the manual steps below.
+
+**Manual steps** (if the fast path fails or they prefer it). Walk through one screen at a time,
+asking them to tell you when each is done:
 
 1. Go to https://supabase.com, choose **Start your project**, and sign up.
 2. Create a **New project**. Name it after the publication. For the **database

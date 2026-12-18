@@ -118,6 +118,18 @@ editor. `stop` stops whatever listens on the site's port (3000) and the Studio's
 or on the ports you name. `open` opens an address in the browser or a file in a plain
 text editor.
 
+### `semi supabase create --name <name> --region <americas|emea|apac> [--organization <slug>]`
+
+Makes the writer's Supabase project through the Management API and fills in `cli/.env` and
+`web/.env.local`. Needs `SUPABASE_ACCESS_TOKEN=` in `cli/.env`, typed by the writer from
+https://supabase.com/dashboard/account/tokens. Prints no key or password; removes the token
+from the file at the end; refuses if `cli/.env` already names a project.
+
+### `semi host-vars <netlify|railway> [--site <name>] [--service <name>]`
+
+Sets the site's two public values (`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`)
+on the host from `web/.env.local`. Sends nothing else, prints no value, refuses a secret key.
+
 ### `semi doctor [--content-dir <path>] [--json]`
 
 Checks the setup (Node.js, Git, Chromium, Claude Code, credentials, database,

@@ -40,10 +40,11 @@ migration, a hosting account, environment variables and a terminal.
       Windows PC**; the site-prep, tour, update and deploy skills' Windows steps are unchecked too
 - [ ] Fewer accounts and steps (decided 2026-12-18). Keep GitHub. First priority: an
       option where someone else runs the web tier, so the writer needs fewer accounts
-      (the plan is kept privately). Also cut steps without cutting accounts: create the
-      Supabase project through its Management API (the writer gives an access token),
-      set the host's two public values from the CLI, and a one-click "Deploy to
-      Netlify" button. Not doing: moving the database onto the host, or reading from
+      (the plan is kept privately). Step cuts, WRITTEN (2026-12-18), **not yet run against
+      real accounts**: `semi supabase create` makes the Supabase project through its API
+      (the writer gives an access token) and fills both settings files; `semi host-vars`
+      sets the host's two public values from the CLI (Netlify, Railway). Still to do: a
+      one-click "Deploy to Netlify" button. Not doing: moving the database onto the host, or reading from
       files instead of a database
 
 ## Moving from Substack

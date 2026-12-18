@@ -24,6 +24,8 @@ Commands:
   migrate   Bring the database to the schema this version expects (core and extensions)
   doctor    Check your setup and say how to fix what's wrong
   env       Create your settings files (cli/.env and web/.env.local), ready to fill in
+  supabase  Make your Supabase project and fill in your settings files (semi supabase create)
+  host-vars Give your hosting service the site's two public settings (Netlify, Railway)
   stop      Stop the site and the Studio running on this computer
   open      Open an address in your browser, or a file in a plain text editor
   extension Install, remove and list extensions
@@ -228,6 +230,16 @@ async function main(): Promise<void> {
   if (command === "env") {
     const { runEnvCommand } = await import("./local/env-files.js");
     await runEnvCommand(rest);
+    return;
+  }
+  if (command === "supabase") {
+    const { runSupabaseCommand } = await import("./supabase/create.js");
+    await runSupabaseCommand(rest);
+    return;
+  }
+  if (command === "host-vars") {
+    const { runHostVars } = await import("./local/host-vars.js");
+    await runHostVars(rest);
     return;
   }
   if (command === "stop") {

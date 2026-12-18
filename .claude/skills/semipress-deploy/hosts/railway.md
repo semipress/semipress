@@ -27,9 +27,10 @@ Work from `semipress/`. Ask before each step that creates something in their Rai
    `npx @railway/cli init --name <name>`, then
    `npx @railway/cli add --service web --variables "SEMIPRESS_OUTPUT=standalone" --variables "HOSTNAME=0.0.0.0" --variables "NEXT_TELEMETRY_DISABLED=1"`.
    If it asks what you need, choose an empty service.
-4. **Give it the two public values.** The writer does this in the Railway page for the project
-   (the **web** service, then **Variables**, then **New Variable**), copying from Supabase
-   themselves as in setup stage 4. You never see them:
+4. **Give it the two public values.** Run `npm run semi -- host-vars railway`. It reads
+   `web/.env.local` itself and sends only these two to the **web** service, so nothing is copied by
+   hand and you never see a value. (If it fails, the writer can add them in the Railway page: the
+   **web** service, **Variables**, **New Variable**.)
    - `NEXT_PUBLIC_SUPABASE_URL`: the project web address (`https://....supabase.co`).
    - `NEXT_PUBLIC_SUPABASE_ANON_KEY`: the **publishable** key (starts `sb_publishable_`).
    They must be saved **before** the first build. **Warn plainly: never add the database address,
