@@ -9,6 +9,7 @@ import net from "node:net";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { ConfigError, UsageError, ValidationError } from "./errors.js";
+import { openTarget } from "./local/open.js";
 
 export const STUDIO_HELP = `semi studio — open the local Studio to edit and publish posts
 
@@ -89,14 +90,6 @@ async function waitForServer(url: string, timeoutMs = 120_000): Promise<void> {
   throw new Error(`The Studio didn't start within ${timeoutMs / 1000} seconds`);
 }
 
-function openBrowser(url: string): void {
-  const [cmd, args] =
-    process.platform === "darwin" ? ["open", [url]]
-    : process.platform === "win32" ? ["cmd", ["/c", "start", "", url]]
-    : ["xdg-open", [url]];
-  spawn(cmd, args as string[], { stdio: "ignore", detached: true }).unref();
-}
-
 export async function runStudio(args: string[]): Promise<void> {
   const flags = parseStudioFlags(args);
   if (flags.help) {
@@ -129,7 +122,7 @@ export async function runStudio(args: string[]): Promise<void> {
   await waitForServer(`http://127.0.0.1:${flags.port}/`);
   const url = `http://127.0.0.1:${flags.port}/?token=${token}`;
   console.log(`\nSemipress Studio is running for ${contentDir}\nOpen: ${url}\nPress Ctrl+C to stop.\n`);
-  if (flags.open) openBrowser(url);
+  if (flags.open) openTarget(url);
   const exit = await new Promise<{ code: number | null; signal: NodeJS.Signals | null }>((resolve) =>
     child.on("exit", (code, signal) => resolve({ code, signal })),
   );

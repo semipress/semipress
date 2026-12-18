@@ -23,6 +23,9 @@ Commands:
   update    Bring Semipress itself up to date (check first with --check)
   migrate   Bring the database to the schema this version expects (core and extensions)
   doctor    Check your setup and say how to fix what's wrong
+  env       Create your settings files (cli/.env and web/.env.local), ready to fill in
+  stop      Stop the site and the Studio running on this computer
+  open      Open an address in your browser, or a file in a plain text editor
   extension Install, remove and list extensions
 
 Run \`semi <command> --help\` for command-specific options and an example.`;
@@ -220,6 +223,21 @@ async function main(): Promise<void> {
   if (command === "doctor") {
     const { runDoctorCommand } = await import("./doctor/command.js");
     await runDoctorCommand(rest);
+    return;
+  }
+  if (command === "env") {
+    const { runEnvCommand } = await import("./local/env-files.js");
+    await runEnvCommand(rest);
+    return;
+  }
+  if (command === "stop") {
+    const { runStopCommand } = await import("./local/stop.js");
+    await runStopCommand(rest);
+    return;
+  }
+  if (command === "open") {
+    const { runOpenCommand } = await import("./local/open.js");
+    runOpenCommand(rest);
     return;
   }
   if (command === "update") {

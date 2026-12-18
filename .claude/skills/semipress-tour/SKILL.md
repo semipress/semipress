@@ -26,8 +26,8 @@ Say plainly what each AI feature does and that it uses their own Claude plan.
 
 **Stopping and starting them.** You started them, so you stop them: they're running in the
 background of this session. Say what you're stopping. If the writer started them themselves in
-a Terminal window, Ctrl+C in that window stops them; otherwise `lsof -ti tcp:3000 -ti tcp:4000 | xargs kill`
-does (the site uses port 3000, the Studio 4000). Tell the writer they can always just ask you to
+a Terminal window, Ctrl+C in that window stops them; otherwise `npm run semi -- stop`
+does, on any computer (the site uses port 3000, the Studio 4000). Tell the writer they can always just ask you to
 "stop the site and the Studio" or "start them again".
 
 ## 1. Why Semipress is built the way it is

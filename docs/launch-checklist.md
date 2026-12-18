@@ -33,7 +33,7 @@ migration, a hosting account, environment variables and a terminal.
 - [x] Agents offer to write a bug report when Semipress itself seems broken
       (the writer posts it; no secrets or private writing in it)
 - [ ] Windows setup (decided 2026-12-18; Linux after Windows works), in this order:
-      (1) a Windows job in CI to find what breaks; (2) move the Unix shell steps in the
+      (1) DONE: a Windows job in CI (required to pass; the database tests still run only on Linux); (2) DONE: move the Unix shell steps in the
       skills (`cp`, `mv`, `lsof | xargs kill`, `open`) into `semi` commands that behave
       the same everywhere; (3) a Windows branch in the setup skill (Git for Windows,
       the Node installer, PowerShell, hidden files), checked on a real Windows machine

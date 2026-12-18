@@ -109,6 +109,15 @@ a folder that already exists (exit 3), and reports an unreachable page with exit
 5. Afterwards run `semi publish --dry-run`. Don't edit the imported text unless
 the writer asks.
 
+### `semi env [--open]`, `semi stop [--port <n>]...`, `semi open <address or file>`
+
+Small helpers that behave the same on macOS, Windows and Linux, so a skill never needs
+a system-specific command. `env` creates `cli/.env` and `web/.env.local` from their
+examples (never overwriting one that exists) and with `--open` opens both in a plain text
+editor. `stop` stops whatever listens on the site's port (3000) and the Studio's (4000),
+or on the ports you name. `open` opens an address in the browser or a file in a plain
+text editor.
+
 ### `semi doctor [--content-dir <path>] [--json]`
 
 Checks the setup (Node.js, Git, Chromium, Claude Code, credentials, database,

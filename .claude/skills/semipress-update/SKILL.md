@@ -21,7 +21,7 @@ or their keys.
 3. On yes, **stop the site and the Studio first** (the update reinstalls packages, which they
    can break while running). Then `npm run semi -- update`. It updates the files, installs new
    packages if needed, and brings the database up to date. Read the result to them.
-   How to stop them: you started them, so you stop them: they're running in the background of this session. Say what you're stopping. If the writer started them themselves in a Terminal window, Ctrl+C in that window stops them; otherwise `lsof -ti tcp:3000 -ti tcp:4000 | xargs kill` does (the site uses port 3000, the Studio 4000). Tell the writer they can always just ask you to "stop the site and the Studio" or "start them again".
+   How to stop them: you started them, so you stop them: they're running in the background of this session. Say what you're stopping. If the writer started them themselves in a Terminal window, Ctrl+C in that window stops them; otherwise `npm run semi -- stop` does, on any computer (the site uses port 3000, the Studio 4000). Tell the writer they can always just ask you to "stop the site and the Studio" or "start them again".
 4. Start the site and the Studio again (as in setup stage 8).
 5. `npm run semi -- doctor --content-dir ../content` and report. Everything green is done.
 6. **Refresh the home folder's notes.** Setup copied two files from `semipress/setup/home/` into the home

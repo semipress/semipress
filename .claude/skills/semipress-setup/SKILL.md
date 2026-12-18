@@ -157,10 +157,9 @@ second, `web/.env.local`, is for your website: it only ever reads your published
 posts, so it gets the public key, which can't change anything. Giving each only
 the access it needs keeps your secret key away from the website."
 
-1. From `semipress/`: `cp cli/.env.example cli/.env` and
-   `cp web/.env.example web/.env.local`. Never overwrite an existing one.
-2. Open both for them: `open -e cli/.env` and `open -e web/.env.local` (this opens
-   TextEdit; if a formatting bar appears, choose Format, then Make Plain Text).
+1. From `semipress/`: `npm run semi -- env --open`. It creates `cli/.env` and
+   `web/.env.local` from their examples (never overwriting an existing one) and opens
+   both for them (TextEdit on a Mac; if a formatting bar appears, choose Format, then Make Plain Text).
 3. Tell them exactly what to paste where, naming the line and where to find it in
    Supabase (the screen may differ; ask what they see):
    - **`cli/.env`**
@@ -236,7 +235,7 @@ stage 8. (If they come back later and you're resuming, ask before trying stage 7
 2. `npm run semi -- publish --content-dir ../content`
 3. Start the site in the background: `cd web && npm run dev` (leave it running; it
    shows the site at http://localhost:3000). Open http://localhost:3000 for them
-   with `open http://localhost:3000`.
+   with `npm run semi -- open http://localhost:3000`.
 4. Start the Studio in the background from `semipress/`:
    `npm run semi -- studio --content-dir ../content`. It opens in their browser.
    Explain: the site is what readers will see; the Studio is where they edit, and
