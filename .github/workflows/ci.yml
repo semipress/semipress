@@ -76,13 +76,11 @@ jobs:
           npm run test:stack
           npm run test:stack:e2e
 
-  # Windows: a first pass to find what breaks (macOS and Linux are the tested
-  # systems today). It skips the tests that need a database, since GitHub's
-  # Windows machines can't run a Postgres service container.
+  # Windows. It skips the tests that need a database, since GitHub's Windows
+  # machines can't run a Postgres service container (the Linux job runs those).
   windows:
     runs-on: windows-latest
     timeout-minutes: 30
-    continue-on-error: true
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
