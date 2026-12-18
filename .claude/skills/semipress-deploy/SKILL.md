@@ -102,6 +102,35 @@ Say this plainly:
   changes once it's redeployed, which is a different step on each host (see "Updating later" in its
   file). If an update says it has a "contract" migration, only run it after the new version is live.
 
+## 5b. If someone else will help run the site (only when the writer says so)
+Skip this unless the writer mentions a person or service who will look after the site for them
+(a helper, a developer, a managed-hosting service they've hired). Never offer it otherwise.
+
+**What never to share: their host password, a login code, or a token pasted into a chat.** The safe
+way is to **invite the helper by email** from the host's own team page, which gives them their own
+login and can be taken away at any time. Ask the writer for the helper's email address and type
+nothing of it into a command; they enter it on the host's page.
+
+Tell them first, in plain words: **adding a person needs a paid plan on both Netlify and Vercel**,
+so this may cost them a monthly fee or a seat. Netlify's free plan has no extra member seats, and
+Vercel's free Hobby plan has no team members. Say "about", send them to the host's pricing page, and
+don't quote a price. Then, as Netlify and Vercel's docs describe it (screens change; if theirs
+differs, ask what they see):
+
+- **Netlify:** the team page, **Team settings, Members, Add members**. Pick the **Developer** role: it
+  can build and deploy and change the site's settings, but can't delete the team or manage members.
+  To limit the helper to this one site, the owner can use **Options, Edit member** afterwards and
+  choose the site.
+- **Vercel:** the team, **Settings, Members**, enter the email, pick the **Member** role, **Invite**.
+  (Developer can't change production settings; Member can deploy and manage settings and domains,
+  but can't invite people or change billing.) Vercel can't limit a helper to one site on its Pro
+  plan. Invites expire after 7 days.
+
+To end the access later: Netlify **Team settings, Members, Options, Remove from team**; Vercel
+**Settings, Members, the three dots, Remove from Team**. Say that the helper never sees their
+Supabase secret key or database password: those live only in `cli/.env` on the writer's computer,
+and the host only ever holds the two public values.
+
 ## 6. What's not done yet
 Be honest about the edges:
 - The address is the host's. **Don't submit it to Google Search Console or share it widely yet:**

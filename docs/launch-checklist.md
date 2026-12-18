@@ -40,7 +40,7 @@ migration, a hosting account, environment variables and a terminal.
       Windows PC**; the site-prep, tour, update and deploy skills' Windows steps are unchecked too
 - [ ] Fewer accounts and steps (decided 2026-12-18). Keep GitHub. A paid option where
       someone else runs the site for the writer, inside the writer's own host account
-      (decided 2026-12-19; the plan is kept privately); it doesn't reduce the accounts. Step cuts, WRITTEN (2026-12-18), **not yet run against
+      (decided 2026-12-19; the plan is kept privately); it doesn't reduce the accounts. The deploy skill has a step for inviting a helper (written from Netlify's and Vercel's docs, unrun). Step cuts, WRITTEN (2026-12-18), **not yet run against
       real accounts**: `semi supabase create` makes the Supabase project through its API
       (the writer gives an access token) and fills both settings files; `semi host-vars`
       sets the host's two public values from the CLI (Netlify, Railway). The "Deploy to Netlify" button is
