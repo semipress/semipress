@@ -32,12 +32,18 @@ migration, a hosting account, environment variables and a terminal.
       Cloudflare stays by hand
 - [x] Agents offer to write a bug report when Semipress itself seems broken
       (the writer posts it; no secrets or private writing in it)
-- [ ] Windows and Linux setup (macOS only today)
-- [ ] Fewer accounts and steps. A writer today needs a database account
-      (Supabase), a hosting account (Vercel) and a code-hosting account
-      (GitHub), plus their Claude plan. Look for ways to cut one: a single
-      provider for database and hosting, or a one-click deploy; and cut any
-      step an agent can't do for the writer
+- [ ] Windows setup (decided 2026-12-18; Linux after Windows works), in this order:
+      (1) a Windows job in CI to find what breaks; (2) move the Unix shell steps in the
+      skills (`cp`, `mv`, `lsof | xargs kill`, `open`) into `semi` commands that behave
+      the same everywhere; (3) a Windows branch in the setup skill (Git for Windows,
+      the Node installer, PowerShell, hidden files), checked on a real Windows machine
+- [ ] Fewer accounts and steps (decided 2026-12-18). Keep GitHub. First priority: an
+      option where someone else runs the web tier, so the writer needs fewer accounts
+      (the plan is kept privately). Also cut steps without cutting accounts: create the
+      Supabase project through its Management API (the writer gives an access token),
+      set the host's two public values from the CLI, and a one-click "Deploy to
+      Netlify" button. Not doing: moving the database onto the host, or reading from
+      files instead of a database
 
 ## Moving from Substack
 

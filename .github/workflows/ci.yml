@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -74,6 +75,29 @@ jobs:
           npm run test:stack:unit
           npm run test:stack
           npm run test:stack:e2e
+
+  # Windows: a first pass to find what breaks (macOS and Linux are the tested
+  # systems today). It skips the tests that need a database, since GitHub's
+  # Windows machines can't run a Postgres service container.
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Type-check
+        run: npm run typecheck -w @semipress/cli -w @semipress/web -w @semipress/studio
+      - name: Extension registry matches extensions.json
+        run: node --import tsx cli/src/index.ts extension list --check
+      - name: Test the Studio and the site
+        run: npm test -w @semipress/studio -w @semipress/web
+      - name: Test the CLI (without the database)
+        run: npm test -w @semipress/cli
 
   dco:
     if: github.event_name == 'pull_request'
