@@ -106,7 +106,7 @@ export async function loadPostImages(tree: Root, contentDirArg: string, postFile
     const storagePath = imageStoragePath(bytes, ext);
     out.set(url, {
       url,
-      rel: path.relative(contentDir, abs),
+      rel: path.relative(contentDir, abs).split(path.sep).join("/"), // forward slashes on every system
       abs,
       bytes,
       hash: storagePath.slice(0, 16),

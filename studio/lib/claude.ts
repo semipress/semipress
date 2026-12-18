@@ -59,13 +59,19 @@ export function claudeArgs(prompt: string, schema: object, safeMode: boolean): s
   ];
 }
 
+// A command that is a Node script (the tests' stand-in for `claude`) is run with
+// Node, because Windows can't run a bare .mjs file the way macOS and Linux can.
+function launch(bin: string, args: string[]): [string, string[]] {
+  return /\.[cm]?js$/.test(bin) ? [process.execPath, [bin, ...args]] : [bin, args];
+}
+
 const safeModeSupport = new Map<string, Promise<boolean>>();
 
 function supportsSafeMode(bin: string): Promise<boolean> {
   let known = safeModeSupport.get(bin);
   if (!known) {
     known = new Promise<boolean>((resolve) =>
-      execFile(bin, ["--help"], { timeout: 10_000, maxBuffer: 1024 * 1024, env: childEnv() }, (err, stdout) => resolve(!err && stdout.includes("--safe-mode"))),
+      execFile(...launch(bin, ["--help"]), { timeout: 10_000, maxBuffer: 1024 * 1024, env: childEnv() }, (err, stdout) => resolve(!err && stdout.includes("--safe-mode"))),
     );
     safeModeSupport.set(bin, known);
   }
@@ -76,9 +82,10 @@ export async function runClaude(prompt: string, schema: object, opts: RunOptions
   const bin = opts.bin ?? process.env.STUDIO_CLAUDE_BIN ?? "claude";
   const args = claudeArgs(prompt, schema, await supportsSafeMode(bin));
   return new Promise((resolve, reject) => {
+    const [file, fileArgs] = launch(bin, args);
     execFile(
-      bin,
-      args,
+      file,
+      fileArgs,
       { timeout: opts.timeoutMs ?? 180_000, maxBuffer: 20 * 1024 * 1024, signal: opts.signal, env: childEnv() },
       (err, stdout, stderr) => {
         if (!err) return resolve(stdout);
@@ -102,5 +109,5 @@ export async function runClaude(prompt: string, schema: object, opts: RunOptions
 }
 
 export function isClaudeAvailable(bin = process.env.STUDIO_CLAUDE_BIN ?? "claude"): Promise<boolean> {
-  return new Promise((resolve) => execFile(bin, ["--version"], { timeout: 10_000, env: childEnv() }, (err) => resolve(!err)));
+  return new Promise((resolve) => execFile(...launch(bin, ["--version"]), { timeout: 10_000, env: childEnv() }, (err) => resolve(!err)));
 }
