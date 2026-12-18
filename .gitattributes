@@ -1,0 +1,12 @@
+# Keep line endings the same on every system: the generated registries and the
+# tests compare file contents exactly, and Windows would otherwise check files
+# out with CRLF.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.avif binary
+*.ico binary
+*.woff2 binary
