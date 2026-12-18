@@ -43,8 +43,10 @@ migration, a hosting account, environment variables and a terminal.
       (the plan is kept privately). Step cuts, WRITTEN (2026-12-18), **not yet run against
       real accounts**: `semi supabase create` makes the Supabase project through its API
       (the writer gives an access token) and fills both settings files; `semi host-vars`
-      sets the host's two public values from the CLI (Netlify, Railway). Still to do: a
-      one-click "Deploy to Netlify" button. Not doing: moving the database onto the host, or reading from
+      sets the host's two public values from the CLI (Netlify, Railway). The "Deploy to Netlify" button is
+      written up in `deploy/netlify/README.md` with `[template.environment]` in `netlify.toml`, **never clicked**:
+      it needs a real Netlify and GitHub sign-in to check the two boxes appear, that
+      Netlify's own build works, and how updates reach the copy. Not doing: moving the database onto the host, or reading from
       files instead of a database
 
 ## Moving from Substack

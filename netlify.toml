@@ -3,3 +3,10 @@
 [build]
   base = "web"
   command = "npm run build"
+
+# What the "Deploy to Netlify" button asks for (deploy/netlify/README.md). The text on the
+# right is the label Netlify shows next to each box. Both are public values: never the
+# secret key, the database address or the database password.
+[template.environment]
+  NEXT_PUBLIC_SUPABASE_URL = "Your Supabase project address, like https://abcd.supabase.co (in web/.env.local)"
+  NEXT_PUBLIC_SUPABASE_ANON_KEY = "Your Supabase PUBLISHABLE key, starting sb_publishable_ (in web/.env.local). Never the secret key"
