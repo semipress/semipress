@@ -114,5 +114,5 @@ test("works when the content folder is given as a relative path (--content-dir .
   const relPost = path.relative(process.cwd(), postFile);
   const imgs = await loadPostImages(parseBody("![x](images/a.png)"), relDir, relPost);
   assert.equal(imgs.length, 1);
-  assert.equal(imgs[0].rel, path.join("posts", "hello", "images", "a.png"));
+  assert.equal(imgs[0].rel, "posts/hello/images/a.png");
 });
