@@ -19,6 +19,7 @@
     "@mozilla/readability": "^0.6.0",
     "@semipress/extension-api": "*",
     "@supabase/supabase-js": "^2.45.4",
+    "fflate": "^0.8.4",
     "fontkit": "^3.0.0",
     "js-yaml": "^4.1.0",
     "linkedom": "^0.18.15",

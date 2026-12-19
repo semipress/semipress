@@ -7,7 +7,7 @@ import path from "node:path";
 import { assertNotReserved, assertValidSlug } from "../sync/shared.js";
 import { NetworkError, ValidationError } from "../errors.js";
 import { importPost, type ImportDeps, type ImportReport } from "./import-post.js";
-import { rewriteInternalLinks } from "./rewrite-links.js";
+import { rewriteLinksInPosts } from "./rewrite-links.js";
 
 export type ArchiveEntry = { slug: string; title: string; type: string; audience: string; url: string };
 
@@ -155,14 +155,5 @@ async function rewriteLinks(report: ImportAllReport, contentDir: string, opts: I
   } catch {
     return;
   }
-  const known = new Set(report.imported.map((i) => i.slug));
-  for (const name of await fs.readdir(path.join(contentDir, "posts")).catch(() => [] as string[])) known.add(name);
-  for (const i of report.imported) {
-    const file = path.join(contentDir, "posts", i.slug, "post.md");
-    const before = await fs.readFile(file, "utf8");
-    const r = rewriteInternalLinks(before, hosts, known);
-    if (r.markdown !== before) await fs.writeFile(file, r.markdown);
-    report.links.rewritten += r.rewritten;
-    for (const url of r.leftOnSubstack) report.links.leftOnSubstack.push({ slug: i.slug, url });
-  }
+  report.links = await rewriteLinksInPosts(contentDir, report.imported.map((i) => i.slug), hosts);
 }

@@ -63,3 +63,26 @@ export function rewriteInternalLinks(markdown: string, publicationHosts: string[
     .join("");
   return { markdown: markdownOut, rewritten, leftOnSubstack: left };
 }
+
+import fs from "node:fs/promises";
+import path from "node:path";
+
+/** Rewrites links inside the given posts (by slug) of a content folder, and returns the totals. */
+export async function rewriteLinksInPosts(
+  contentDir: string,
+  slugs: string[],
+  publicationHosts: string[],
+): Promise<{ rewritten: number; leftOnSubstack: { slug: string; url: string }[] }> {
+  const known = new Set(slugs);
+  for (const name of await fs.readdir(path.join(contentDir, "posts")).catch(() => [] as string[])) known.add(name);
+  const out = { rewritten: 0, leftOnSubstack: [] as { slug: string; url: string }[] };
+  for (const slug of slugs) {
+    const file = path.join(contentDir, "posts", slug, "post.md");
+    const before = await fs.readFile(file, "utf8");
+    const r = rewriteInternalLinks(before, publicationHosts, known);
+    if (r.markdown !== before) await fs.writeFile(file, r.markdown);
+    out.rewritten += r.rewritten;
+    for (const url of r.leftOnSubstack) out.leftOnSubstack.push({ slug, url });
+  }
+  return out;
+}

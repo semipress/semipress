@@ -5,6 +5,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import type { ImportAllReport } from "./import-all.js";
+import type { ExportReport } from "./export-pass.js";
 
 const day = (d: Date) => d.toISOString().slice(0, 10);
 const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
@@ -34,6 +35,37 @@ export function archiveSection(r: ImportAllReport, when: Date): string {
     out.push("", "These links go to a post of yours that wasn't imported, so they still point at the old address:", "");
     for (const l of r.links.leftOnSubstack) out.push(`- in "${r.imported.find((i) => i.slug === l.slug)?.title ?? l.slug}": ${l.url}`);
   }
+  out.push("");
+  return out.join("\n");
+}
+
+export function exportSection(r: ExportReport, when: Date): string {
+  const paid = r.created.filter((c) => c.audience === "paid");
+  const free = r.created.filter((c) => c.audience !== "paid");
+  const out: string[] = [`## Substack export (${day(when)})`, "", `Read ${plural(r.total, "row")} from posts.csv: ${plural(r.created.length, "post")} added, ${plural(r.updated.length, "post")} filled in, ${r.skipped.length} skipped, ${r.failed.length} failed.`, ""];
+  if (paid.length) {
+    out.push(
+      "### Paid posts held as drafts",
+      "",
+      "Semipress can't restrict a post to paying readers yet, so these came over as drafts marked `audience: paid`. Publishing refuses them until you remove that line on purpose.",
+      "",
+      ...paid.map((c) => `- "${c.title}" (Substack audience: ${c.originalAudience}) → posts/${c.slug}/post.md`),
+      "",
+    );
+  }
+  if (free.length) out.push("### Added", "", ...free.map((c) => `- "${c.title}" as ${c.status === "draft" ? "a draft" : "a published post"} → posts/${c.slug}/post.md`), "");
+  if (r.updated.length) {
+    out.push("### Filled in on posts you already had", "", "Only what was missing; your text and anything you set stays as it is.", "", ...r.updated.map((u) => `- ${u.slug}: ${u.filled.join(", ")}`), "");
+  }
+  const draftSkips = r.skipped.filter((x) => x.reason.startsWith("a Substack draft") && x.title.trim() !== x.slug);
+  const otherSkips = r.skipped.filter((x) => !x.reason.startsWith("a Substack draft"));
+  if (otherSkips.length) out.push("### Skipped", "", ...otherSkips.map((s) => `- "${s.title}": ${s.reason}`), "");
+  if (r.failed.length) out.push("### Couldn't be imported", "", ...r.failed.map((f) => `- "${f.title}": ${f.error}`), "");
+  const left = r.created.filter((c) => c.report.dropped.length);
+  if (left.length) out.push("### Left out of a post (these don't come across)", "", ...left.map((c) => `- "${c.title}": ${c.report.dropped.join("; ")}`), "");
+  if (r.draftsAvailable) out.push("### Substack drafts left out", "", `${plural(r.draftsAvailable, "titled Substack draft")} ${r.draftsAvailable === 1 ? "was" : "were"} not brought over. Run the import again with \`--include-drafts\` to bring ${r.draftsAvailable === 1 ? "it" : "them"} over as drafts.`, "", ...draftSkips.map((d) => `- "${d.title}"`), "");
+  out.push("### Links between your posts", "", `${plural(r.links.rewritten, "link")} between your posts ${r.links.rewritten === 1 ? "was" : "were"} pointed at the new addresses.`);
+  for (const l of r.links.leftOnSubstack) out.push(`- still points at the old address, in ${l.slug}: ${l.url}`);
   out.push("");
   return out.join("\n");
 }

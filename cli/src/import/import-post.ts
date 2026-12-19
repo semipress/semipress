@@ -88,6 +88,16 @@ export async function importPost(opts: ImportOptions, deps: ImportDeps): Promise
     throw new ValidationError(`A post called "${slug}" already exists in ${path.join(contentDir, "posts")}. Nothing was changed. Use --slug to give this one another name.`);
   }
 
+  return writeArticle(article, { contentDir, slug, status: opts.draft ? "draft" : "published" }, deps);
+}
+
+export type WriteOptions = { contentDir: string; slug: string; status: "published" | "draft"; /** Marks a post written for paying readers; it is only allowed as a draft. */ audience?: "paid" };
+
+/** Writes an article as posts/<slug>/post.md with its pictures beside it. The words are never changed. */
+export async function writeArticle(article: Article, opts: WriteOptions, deps: Pick<ImportDeps, "downloadImage">): Promise<ImportReport> {
+  const { contentDir, slug } = opts;
+  const postDir = path.join(contentDir, "posts", slug);
+
   const images: ImportReport["images"] = { saved: [], kept: [] };
   const imageDir = path.join(postDir, "images");
   const bySource = new Map<string, string>();
@@ -128,7 +138,8 @@ export async function importPost(opts: ImportOptions, deps: ImportDeps): Promise
   if (article.subtitle) front.subtitle = article.subtitle;
   front.slug = slug;
   if (article.description) front.description = article.description;
-  front.status = opts.draft ? "draft" : "published";
+  front.status = opts.status;
+  if (opts.audience) front.audience = opts.audience;
   if (article.date) front.publish_at = article.date;
   const file = path.join(postDir, "post.md");
   const text = `---\n${stringify(front, { lineWidth: 0 })}---\n\n${body}`;
