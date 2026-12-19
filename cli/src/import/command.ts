@@ -1,5 +1,7 @@
 // cli/src/import/command.ts
 // `semi import`: flags and output. See docs/specs/2026-12-11-guided-setup-design.md.
+import path from "node:path";
+import { archiveSection, writeReportSection } from "./migration-report.js";
 import { UsageError } from "../errors.js";
 import { downloadImage, fetchPage, renderPage } from "./fetch-page.js";
 import { importPost, type ImportReport } from "./import-post.js";
@@ -27,6 +29,8 @@ Options:
   --slug <slug>          Name the post's folder and address yourself (default: the post's own).
   --all                  Treat the link as a publication's address and import all its free posts (Substack).
   --limit <n>            With --all, stop after n posts (handy for a trial run).
+  --also-host <address>  With --all, another address the publication has had (for example an old yourname.substack.com),
+                         so links to its posts there are pointed at the new site too. Can be given more than once.
   --draft                Import as a draft instead of a published post.
   --json                 Print a single machine-readable JSON result.
   --help, -h             Show this help.
@@ -40,7 +44,7 @@ Then run \`semi publish --content-dir <path> --dry-run\` to see it on your site.
 Exit codes:
   0 success   2 usage error   3 the post can't be imported (paid-only, no article found, already exists)   5 the page couldn't be reached`;
 
-export type ImportFlags = { help: boolean; json: boolean; url?: string; contentDir?: string; slug?: string; draft: boolean; all: boolean; limit?: number };
+export type ImportFlags = { help: boolean; json: boolean; url?: string; contentDir?: string; slug?: string; draft: boolean; all: boolean; limit?: number; alsoHosts?: string[] };
 
 export function parseImportArgs(args: string[]): ImportFlags {
   const flags: ImportFlags = { help: false, json: false, draft: false, all: false };
@@ -54,6 +58,11 @@ export function parseImportArgs(args: string[]): ImportFlags {
       const v = Number(args[++i]);
       if (!Number.isInteger(v) || v < 1) throw new UsageError("--limit needs a whole number of posts, such as --limit 3");
       flags.limit = v;
+    }
+    else if (a === "--also-host") {
+      const v = args[++i];
+      if (!v || v.startsWith("--")) throw new UsageError("--also-host needs an address, such as --also-host yourname.substack.com");
+      (flags.alsoHosts ??= []).push(v.replace(/^https?:\/\//i, "").replace(/\/.*$/, ""));
     }
     else if (a === "--content-dir" || a === "--slug") {
       const v = args[++i];
@@ -80,7 +89,7 @@ export function formatReport(r: ImportReport): string[] {
   return lines;
 }
 
-export function formatAllReport(r: ImportAllReport): string[] {
+export function formatAllReport(r: ImportAllReport, reportFile?: string): string[] {
   const lines = [`Imported ${r.imported.length} of ${r.total} posts.`];
   for (const i of r.imported) lines.push(`  ✓ ${i.title}${i.report.images.saved.length ? ` (${i.report.images.saved.length} image${i.report.images.saved.length === 1 ? "" : "s"})` : ""}`);
   for (const s of r.skipped) lines.push(`  - Skipped "${s.title}": ${s.reason}`);
@@ -93,6 +102,9 @@ export function formatAllReport(r: ImportAllReport): string[] {
   if (dropped.size) lines.push("  Left out of the posts (they don't come across): " + [...dropped].map(([k, n]) => `${k} (${n})`).join(", "));
   const kept = r.imported.reduce((n, i) => n + i.report.images.kept.length, 0);
   if (kept) lines.push(`  ! ${kept} image${kept === 1 ? "" : "s"} couldn't be saved and still point${kept === 1 ? "s" : ""} at the original site.`);
+  if (r.links.rewritten) lines.push(`  ${r.links.rewritten} link${r.links.rewritten === 1 ? "" : "s"} between your posts ${r.links.rewritten === 1 ? "was" : "were"} pointed at the new addresses.`);
+  if (r.links.leftOnSubstack.length) lines.push(`  ! ${r.links.leftOnSubstack.length} link${r.links.leftOnSubstack.length === 1 ? "" : "s"} still point${r.links.leftOnSubstack.length === 1 ? "s" : ""} at the old address (a post that wasn't imported). The report lists them.`);
+  if (reportFile) lines.push(`  The full account of what came across is in ${reportFile}.`);
   lines.push("", "Next: run `semi publish --content-dir <your folder> --dry-run` to see what would go on your site, and read a few posts to check them.");
   return lines;
 }
@@ -107,7 +119,7 @@ export async function runImportCommand(args: string[]): Promise<void> {
     if (!flags.url) throw new UsageError("semi import --all needs your publication's address, such as: semi import --all https://yourname.substack.com --content-dir ~/my-publication");
     if (!flags.contentDir) throw new UsageError("semi import needs --content-dir, such as --content-dir ~/my-publication");
     const report = await importAll(
-      { site: flags.url, contentDir: flags.contentDir, limit: flags.limit, draft: flags.draft },
+      { site: flags.url, contentDir: flags.contentDir, limit: flags.limit, draft: flags.draft, alsoHosts: flags.alsoHosts },
       {
         listArchive: (s) => listSubstackArchive(s),
         fetchPage: (u) => fetchPage(u),
@@ -116,8 +128,9 @@ export async function runImportCommand(args: string[]): Promise<void> {
         sleep: (ms) => new Promise((r) => setTimeout(r, ms)),
       },
     );
-    if (flags.json) console.log(JSON.stringify({ ok: true, command: "import", all: true, ...report }));
-    else for (const line of formatAllReport(report)) console.log(line);
+    const reportFile = await writeReportSection(path.resolve(flags.contentDir), "archive", archiveSection(report, new Date()));
+    if (flags.json) console.log(JSON.stringify({ ok: true, command: "import", all: true, reportFile, ...report }));
+    else for (const line of formatAllReport(report, reportFile)) console.log(line);
     return;
   }
   if (!flags.url) throw new UsageError("semi import needs the link to a post, such as: semi import https://yourname.substack.com/p/my-post --content-dir ~/my-publication");

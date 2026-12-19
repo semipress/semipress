@@ -138,3 +138,24 @@ test("a full first page with no way to ask for more is an error, not a quiet hal
   const short = (async () => new Response(JSON.stringify(rows.slice(0, 3)), { headers: { "content-type": "application/json" } })) as unknown as typeof fetch;
   assert.equal((await listSubstackArchive("https://quiet.example", short)).length, 3);
 });
+
+test("links between the imported posts are rewritten, with the count in the report; other links stay", async () => {
+  const dir = await tmp();
+  const withLinks = (url: string) =>
+    page("substack-post.html").replace(
+      'class="body markup">',
+      `class="body markup"><p>See <a href="https://quiet.example/p/two">two</a>, <a href="https://old.substack.com/p/one?r=1">one</a>, <a href="https://quiet.example/p/gone">gone</a> and <a href="https://elsewhere.example/p/two">elsewhere</a>.</p>`,
+    ).replace("</html>", `<!-- ${url} --></html>`);
+  const report = await importAll(
+    { site: "https://quiet.example", contentDir: dir, alsoHosts: ["old.substack.com"] },
+    deps([entry("one"), entry("two")], { fetchPage: async (url) => ({ html: withLinks(url), url }) }),
+  );
+  const md = await fsp.readFile(path.join(dir, "posts", "one", "post.md"), "utf8");
+  assert.match(md, /\[two\]\(\/p\/two\)/);
+  assert.match(md, /\[one\]\(\/p\/one\)/);
+  assert.match(md, /\(https:\/\/quiet\.example\/p\/gone\)/);
+  assert.match(md, /\(https:\/\/elsewhere\.example\/p\/two\)/);
+  assert.equal(report.links.rewritten, 4); // two links in each of the two posts
+  // The fixture page already links to another-post, which isn't imported, so it is listed too.
+  assert.deepEqual(report.links.leftOnSubstack.map((l) => [l.slug, l.url.split("/p/")[1]]), [["one", "gone"], ["one", "another-post"], ["two", "gone"], ["two", "another-post"]]);
+});

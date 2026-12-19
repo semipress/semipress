@@ -7,6 +7,7 @@ import path from "node:path";
 import { assertNotReserved, assertValidSlug } from "../sync/shared.js";
 import { NetworkError, ValidationError } from "../errors.js";
 import { importPost, type ImportDeps, type ImportReport } from "./import-post.js";
+import { rewriteInternalLinks } from "./rewrite-links.js";
 
 export type ArchiveEntry = { slug: string; title: string; type: string; audience: string; url: string };
 
@@ -15,7 +16,7 @@ export type ImportAllDeps = ImportDeps & {
   sleep(ms: number): Promise<void>;
 };
 
-export type ImportAllOptions = { site: string; contentDir: string; limit?: number; draft?: boolean };
+export type ImportAllOptions = { site: string; contentDir: string; limit?: number; draft?: boolean; /** Other addresses the publication has had (an old yourname.substack.com), whose links to its own posts are also rewritten. */ alsoHosts?: string[] };
 
 export type ImportAllReport = {
   imported: { slug: string; title: string; report: ImportReport }[];
@@ -23,6 +24,8 @@ export type ImportAllReport = {
   failed: { slug: string; title: string; error: string }[];
   /** Posts the list had, so the writer can tell what "all" covered. */
   total: number;
+  /** Links between the imported posts, pointed at the new addresses. */
+  links: { rewritten: number; leftOnSubstack: { slug: string; url: string }[] };
 };
 
 // Substack returns at most 25 posts a request and pages with a cursor.
@@ -105,7 +108,7 @@ const exists = (p: string) => fs.access(p).then(() => true, () => false);
 export async function importAll(opts: ImportAllOptions, deps: ImportAllDeps): Promise<ImportAllReport> {
   const contentDir = path.resolve(opts.contentDir);
   const entries = await deps.listArchive(opts.site);
-  const report: ImportAllReport = { imported: [], skipped: [], failed: [], total: entries.length };
+  const report: ImportAllReport = { imported: [], skipped: [], failed: [], total: entries.length, links: { rewritten: 0, leftOnSubstack: [] } };
   let first = true;
   for (const e of entries) {
     if (opts.limit !== undefined && report.imported.length >= opts.limit) break;
@@ -138,5 +141,28 @@ export async function importAll(opts: ImportAllOptions, deps: ImportAllDeps): Pr
       report.failed.push({ slug: e.slug, title: e.title, error: (err as Error).message });
     }
   }
+  await rewriteLinks(report, contentDir, opts);
   return report;
+}
+
+// Once every post is in, a link to another of the publication's own posts becomes /p/<slug>.
+// Only the address inside the link changes. Runs over the posts imported now; a post that
+// was already in the folder is never rewritten.
+async function rewriteLinks(report: ImportAllReport, contentDir: string, opts: ImportAllOptions): Promise<void> {
+  let hosts: string[];
+  try {
+    hosts = [new URL(opts.site).hostname, ...(opts.alsoHosts ?? [])];
+  } catch {
+    return;
+  }
+  const known = new Set(report.imported.map((i) => i.slug));
+  for (const name of await fs.readdir(path.join(contentDir, "posts")).catch(() => [] as string[])) known.add(name);
+  for (const i of report.imported) {
+    const file = path.join(contentDir, "posts", i.slug, "post.md");
+    const before = await fs.readFile(file, "utf8");
+    const r = rewriteInternalLinks(before, hosts, known);
+    if (r.markdown !== before) await fs.writeFile(file, r.markdown);
+    report.links.rewritten += r.rewritten;
+    for (const url of r.leftOnSubstack) report.links.leftOnSubstack.push({ slug: i.slug, url });
+  }
 }
