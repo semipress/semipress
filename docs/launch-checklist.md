@@ -61,8 +61,12 @@ migration, a hosting account, environment variables and a terminal.
       `audience: paid`, never published) and opt-in drafts, with a report in
       `drafts/migration-report.md`. The export pass was run on a real export. **Still to do: run the
       skill as a writer would** (it was written, not run end to end), and the domain step below
-- [ ] Domain and redirects: a step-by-step cutover, tested on a real publication
-      (a skill, after the Vercel deploy skill)
+- [x] Domain and redirects (`semipress-domain`, 2026-12-19): add the domain on the host, release it from
+      Substack, change the DNS records, set Site address and Previous site address, then `semi check-site`
+      (new, read-only; tried against the real semitechnicals.com, which still serves Substack, and it said so).
+      **Still to do: a real cutover on a real domain** (Substack's and the hosts' screens were not all
+      readable, so some steps are written from third-party accounts and docs the agent must confirm on screen),
+      and a general `redirects` list for posts whose address changed (roadmap)
 
 ## Ownership and project files
 

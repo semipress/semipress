@@ -189,6 +189,15 @@ so make sure that is this worktree's server or nothing.
 - Raw HTML in Markdown is rendered unsanitized (see "Before a publication goes live" in
   `roadmap.md` before accepting guest posts).
 
+### Domain cutover and `semi check-site` (2026-12-19)
+
+`cli/src/check-site/check.ts`: `checkSite` fetches the live address with `redirect: "manual"` (so a 307 to the
+old site is seen, not followed) and returns a list of ok/warn/fail checks, each with a plain fix. The Markdown
+check (`/p/<slug>.md` must return a markdown content type) is what tells a Semipress site from the old platform
+serving the same slugs. It uses the first sampled post that loaded, and samples at most 10 evenly. Tests use a fake
+fetch. The skill `semipress-domain` sets `previous_site_url` only after Substack has released the domain: while it
+holds the domain, `yourname.substack.com` redirects to it, which would loop with the site's fallback redirect.
+
 ### Substack migration (2026-12-19)
 
 Spec: `docs/specs/2026-12-19-substack-migration-design.md`. `cli/src/import/`: `rewrite-links.ts`

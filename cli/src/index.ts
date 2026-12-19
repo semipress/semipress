@@ -25,6 +25,7 @@ Commands:
   doctor    Check your setup and say how to fix what's wrong
   env       Create your settings files (cli/.env and web/.env.local), ready to fill in
   supabase  Make your Supabase project and fill in your settings files (semi supabase create)
+  check-site Check that your own address is serving your site (after a move to your domain)
   host-vars Give your hosting service the site's two public settings (Netlify, Railway)
   stop      Stop the site and the Studio running on this computer
   open      Open an address in your browser, or a file in a plain text editor
@@ -235,6 +236,11 @@ async function main(): Promise<void> {
   if (command === "supabase") {
     const { runSupabaseCommand } = await import("./supabase/create.js");
     await runSupabaseCommand(rest);
+    return;
+  }
+  if (command === "check-site") {
+    const { runCheckCommand } = await import("./check-site/check.js");
+    await runCheckCommand(rest);
     return;
   }
   if (command === "host-vars") {

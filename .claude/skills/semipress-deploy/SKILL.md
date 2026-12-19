@@ -134,8 +134,9 @@ and the host only ever holds the two public values.
 ## 6. What's not done yet
 Be honest about the edges:
 - The address is the host's. **Don't submit it to Google Search Console or share it widely yet:**
-  their posts also exist on Substack, and the real address will be their own domain. A custom
-  domain, and keeping readers' old Substack links working, is a later step that isn't covered yet.
+  their posts also exist on Substack, and the real address will be their own domain. Their own
+  domain, and keeping readers' old Substack links working, is the `semipress-domain` skill
+  (`semipress/.claude/skills/semipress-domain/SKILL.md`): offer it once the site works.
 - Leave **Site address** in the Studio's Site tab empty until they have the real domain.
 - Nothing is sent to subscribers from the site. The newsletter stays on their provider.
 

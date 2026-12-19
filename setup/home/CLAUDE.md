@@ -20,6 +20,7 @@ and follow it from where I left off.
 - "Show me what Semipress can do": `semipress/.claude/skills/semipress-tour/SKILL.md`
 - "Move my Substack posts over": `semipress/.claude/skills/semipress-migrate/SKILL.md`
 - "Get my site ready": `semipress/.claude/skills/semipress-site-prep/SKILL.md`
+- "Use my own domain": `semipress/.claude/skills/semipress-domain/SKILL.md`
 - "Put my site online": `semipress/.claude/skills/semipress-deploy/SKILL.md`
 - "Update Semipress": `semipress/.claude/skills/semipress-update/SKILL.md`
 

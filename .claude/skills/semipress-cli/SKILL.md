@@ -109,6 +109,13 @@ a folder that already exists (exit 3), and reports an unreachable page with exit
 5. Afterwards run `semi publish --dry-run`. Don't edit the imported text unless
 the writer asks.
 
+### `semi check-site <address> --content-dir <path> [--json]`
+
+Read-only check of a live address after moving a domain (the `semipress-domain` skill runs it). It
+samples published public posts, checks the Markdown version, the feed, that an unknown address goes to
+`previous_site_url` (or 404s without one), the Site address in `site.yml`, and the www or bare twin.
+Exit 4 if anything fails; each failure says how to fix it.
+
 ### `semi import --all ... [--also-host <addr>]` and `semi import --export <zip> <address> [--include-drafts]`
 
 `--all` also rewrites links between the imported posts to `/p/<slug>` (the address given plus each

@@ -119,6 +119,8 @@ empty folder; it downloads Semipress and follows the repo's
    - **Move the Substack posts over** (`semipress-migrate`): the free posts from the public archive, links between
      them kept, then (optionally) Substack's export for paid posts and drafts, and a plain report of what didn't
      come across.
+   - **Use their own address** (`semipress-domain`): add the domain on the host, release it from Substack,
+     change the DNS records, set the Site address and Previous site address, then `semi check-site`.
    - **Get the site ready** (`semipress-site-prep`): `semi import --all` for the
      whole Substack archive, the privacy and terms templates (put in
      `drafts/legal/` by `semi init`, filled in and moved to `pages/` after review),
@@ -304,6 +306,7 @@ items are written (every sync is hash-gated), so re-running is safe.
 | `semi init --content-dir <path> --name <text> --byline <text> [--welcome-post] [--no-git] [--json]` | Creates a new content folder (`site.yml`, About page, `CLAUDE.md`, drafts and assets folders, a `diagrams/` folder, a commented `diagram-style.yml`, and privacy and terms templates in `drafts/legal/`) and starts a local Git history. Only works on a new or empty folder |
 | `semi update [--check] [--json]` | Brings Semipress itself up to date from GitHub: `--check` only lists what's new. Updating only fast-forwards (it stops and changes nothing if you've changed Semipress's own code), installs new packages if needed, then runs `semi migrate`. Your writing, settings and keys aren't touched |
 | `semi import --all <site address> --content-dir <path> [--limit <n>] [--draft] [--json]` | Brings every free post of a Substack publication in one go (paid posts, podcasts and posts already in the folder are skipped, each with its reason; one failing post doesn't stop the rest) |
+| `semi check-site <address> --content-dir <path> [--json]` | Asks the live address what a visitor's browser would: posts load from this site, the Markdown version works, an unknown address goes to the previous site, the Site address matches, www and the bare domain both answer. Read-only; exit 4 if something fails |
 | `semi import --export <zip or folder> <site address> --content-dir <path> [--include-drafts] [--also-host <address>] [--json]` | Second pass from Substack's export: exact dates, paid posts as drafts marked `audience: paid` (never published), drafts only with `--include-drafts`; writes `drafts/migration-report.md` |
 | `semi import <url> --content-dir <path> [--slug <slug>] [--draft] [--json]` | Brings one of your own published posts (from Substack or any public page) into the content folder as Markdown, with its images stored beside it. Never changes the words |
 | `semi env [--open]` | Creates `cli/.env` and `web/.env.local` from their examples (never overwrites one that exists); `--open` opens both in a plain text editor |
