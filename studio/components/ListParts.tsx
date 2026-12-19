@@ -33,6 +33,7 @@ export function ListGroupHeading({ id, label, count }: { id: string; label: stri
 export function ListRow({
   href,
   title,
+  badge,
   details,
   hover,
   aside,
@@ -40,6 +41,7 @@ export function ListRow({
 }: {
   href: string;
   title: string;
+  badge?: string;
   details?: ReactNode;
   hover?: string;
   aside?: ReactNode;
@@ -52,7 +54,12 @@ export function ListRow({
         className="group -mx-3 flex items-baseline justify-between gap-6 rounded-lg px-3 py-3.5 transition-colors hover:bg-ink/[0.035]"
       >
         <div className="min-w-0">
-          <div className="font-serif text-[19px] font-semibold leading-snug text-ink">{title}</div>
+          <div className="font-serif text-[19px] font-semibold leading-snug text-ink">
+            {title}
+            {badge && (
+              <span className="ml-2 rounded border border-ink/25 px-1.5 py-px align-middle font-sans text-[11px] font-medium uppercase tracking-wide text-muted">{badge}</span>
+            )}
+          </div>
           {(details || hover) && (
             // One line: the details and the hover address shorten (…) rather
             // than wrap, so every row is the same height.

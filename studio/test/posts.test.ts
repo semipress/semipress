@@ -68,3 +68,14 @@ test("lists a post's series and its part number", async () => {
   assert.equal(item.series, "basics");
   assert.equal(item.seriesOrder, 2);
 });
+
+test("the list says which posts are paid-only, so they stand out from other drafts", async () => {
+  const dir = await tempContent();
+  await fs.mkdir(path.join(dir, "posts", "paid-one"), { recursive: true });
+  await fs.writeFile(path.join(dir, "posts", "paid-one", "post.md"), "---\ntitle: Paid\nslug: paid-one\nstatus: draft\naudience: paid\n---\n\nBody\n");
+  await fs.mkdir(path.join(dir, "posts", "free-one"), { recursive: true });
+  await fs.writeFile(path.join(dir, "posts", "free-one", "post.md"), "---\ntitle: Free\nslug: free-one\nstatus: draft\n---\n\nBody\n");
+  const items = await listPosts(dir);
+  assert.equal(items.find((p) => p.folder === "paid-one")!.audience, "paid");
+  assert.equal(items.find((p) => p.folder === "free-one")!.audience, "everyone");
+});

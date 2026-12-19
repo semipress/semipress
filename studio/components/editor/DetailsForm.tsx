@@ -13,7 +13,7 @@ import { AI_FIELDS } from "@/lib/publish-fill";
 const GROUPS: Array<{ title: string; fields: string[] }> = [
   { title: "Basics", fields: ["title", "subtitle", "slug"] },
   { title: "Search and sharing", fields: ["description", "summary", "topics"] },
-  { title: "Publishing", fields: ["status", "publish_at", "series", "series_order", "level", "comments", "email", "author"] },
+  { title: "Publishing", fields: ["status", "publish_at", "series", "series_order", "level", "audience", "comments", "email", "author"] },
 ];
 
 const SECTION = "space-y-5 border-t border-ink/10 pt-6 first:border-t-0 first:pt-0";

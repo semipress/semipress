@@ -1,4 +1,5 @@
 // cli/src/sync/sync-post.ts
+import { checkAudience } from "./audience.js";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { parseFrontmatter } from "../content/frontmatter.js";
@@ -136,6 +137,7 @@ export async function syncPost(
   const previousSlugs = readPreviousSlugs(data.previous_slugs, slug, filePath);
   // Checked before any database work, so a dry run reports a bad date too.
   const publishAt = parsePublishAt(data.publish_at, filePath);
+  checkAudience(data, filePath); // refuses a published paid-only post, before any database work
 
   // Found by file, then slug, then previous_slugs (see identity.ts).
   const existing = await findRow(sql, "post", { sourcePath, slug, previousSlugs, filePath, columns: ["content_hash", "first_published_at"] });

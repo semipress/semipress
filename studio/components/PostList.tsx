@@ -11,6 +11,7 @@ type PostSummary = {
   title: string;
   slug: string;
   status: string;
+  audience?: "everyone" | "paid";
   series: string | null;
   seriesTitle: string | null;
   seriesOrder: number | null;
@@ -39,6 +40,7 @@ function PostRow({ post, partsInSeries }: { post: PostSummary; partsInSeries: nu
     <ListRow
       href={`/posts/${post.folder}`}
       title={post.title}
+      badge={post.audience === "paid" ? "Paid" : undefined}
       details={seriesLine && <span>{seriesLine}</span>}
       hover={post.slug ? `/p/${post.slug}` : undefined}
       error={post.error}
