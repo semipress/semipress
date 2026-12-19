@@ -16,6 +16,7 @@ Decided in conversation (2026-12-19):
 - **Input:** the public archive first; the Substack export is an optional second pass.
 - **Paid posts:** imported from the export as **drafts, never published**, marked `audience: paid`
   (option 1 of three: a frontmatter field, over a topic tag or a separate folder).
+- **Drafts are opt-in** (`--include-drafts`; the skill asks), decided 2026-12-19 after seeing 117 titled drafts in a real export.
 - **Code first, skill on top:** the CLI does the link rewriting, the report and the export
   import, so nothing that changes the writer's text depends on an agent's judgment. The skill
   asks, runs and reads results aloud.
