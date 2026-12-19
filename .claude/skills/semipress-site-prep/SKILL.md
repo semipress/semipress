@@ -46,7 +46,7 @@ someone qualified, especially before taking payments or if readers are in the EU
    provider's name). Don't guess. Publishing warns about any blank left.
 3. When they're satisfied (or have had it reviewed), remove the "Template: read it..." line
    (publishing warns if it's still there) and move the file for them (they can't do this in the
-   Studio): `mv ../content/drafts/legal/privacy.md ../content/pages/privacy.md`, likewise terms.
+   Studio): `git -C ../content mv drafts/legal/privacy.md pages/privacy.md`, likewise terms (`git mv` works the same on a Mac and on Windows, and keeps the file's history; the content folder is a Git repository from `semi init`).
    Say what you're moving and why. Check the "Last updated" date.
 4. Link them in the footer: Studio, **Site**, **Footer**, add "Privacy policy" (`/privacy`) and
    "Terms of service" (`/terms`).

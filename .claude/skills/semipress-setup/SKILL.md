@@ -119,6 +119,11 @@ Check `git --version` and `node --version`.
   almost always x64; if you can tell it's ARM, say so) and tell them to click Next
   through it, accepting the defaults. Then restart Claude Code in the same folder, as
   above, and in PowerShell it's `exit` then `claude` again.
+- **On Windows, how Claude Code itself was installed matters a little.** The Studio's two AI helpers
+  (suggesting search text, making diagrams) start `claude` themselves. That works when Claude Code came from
+  Anthropic's own installer (a `claude.exe`). If it was installed through npm (a `claude.cmd`), the helpers
+  say Claude Code isn't found. Everything else works. Only if they want those helpers, send them to
+  Claude Code's own installation page to reinstall with the native installer; don't do it for them.
 
 ## Stage 2: get Semipress, and set up the safety files
 

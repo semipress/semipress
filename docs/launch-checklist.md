@@ -37,7 +37,7 @@ migration, a hosting account, environment variables and a terminal.
       skills (`cp`, `mv`, `lsof | xargs kill`, `open`) into `semi` commands that behave
       the same everywhere; (3) WRITTEN, NOT YET RUN: a Windows branch in the setup skill (Git for Windows and
       Node through winget, PowerShell, hidden files). **Still to do: a full run on a real
-      Windows PC**; the site-prep, tour, update and deploy skills' Windows steps are unchecked too
+      Windows PC**; the tour, update and deploy skills' Windows steps are unchecked (site-prep's `mv` now uses `git mv`; setup warns about an npm-installed Claude Code)
 - [ ] Fewer accounts and steps (decided 2026-12-18). Keep GitHub. A paid option where
       someone else runs the site for the writer, inside the writer's own host account
       (decided 2026-12-19; the plan is kept privately); it doesn't reduce the accounts. The deploy skill has a step for inviting a helper (written from Netlify's and Vercel's docs, unrun). Step cuts, WRITTEN (2026-12-18), **not yet run against
