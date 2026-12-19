@@ -25,8 +25,10 @@ Decided in conversation (2026-12-19):
 ### 1. Link rewriting (extends `semi import --all`)
 
 After the whole archive is imported, a link in an imported post to another imported post
-(`<name>.substack.com/p/<slug>` or the publication's custom domain `/p/<slug>`, with or without
-query string or trailing slash) becomes the relative `/p/<slug>`. Only links whose slug was
+(only on the publication's own addresses, never on someone else's: the address given to the import,
+plus any others the writer names with `--also-host`, for example an older `yourname.substack.com`;
+the Semitechnicals export links to both its custom domain, 74 times, and its old subdomain, 9 times;
+with or without query string or trailing slash) becomes the relative `/p/<slug>`. Only links whose slug was
 imported are rewritten; everything else (paid or skipped posts, other sites, `/archive`) is left
 exactly as it was. Only the link address changes, never link text or any other words. The run
 reports how many links were rewritten and which were left pointing at Substack.
@@ -50,10 +52,20 @@ and the skill tells the writer to take that list to their newsletter provider.
 - A post not yet in the folder is created through the same converter as a public import.
 - Paid posts (`audience` other than `everyone`; the original value is kept in the report) and
   Substack drafts come in as `status: draft`. Paid ones also get `audience: paid`.
-- The exact column names, file naming inside the zip, and `audience` values are **not confirmed**:
-  no official description exists. The parser reads the header row rather than fixed positions,
-  reports a clear error naming what it didn't find, and is built and tested against a real export
-  before release (see "Before building").
+- **The real format** (seen in a 2026-12-19 export of Semitechnicals; Substack doesn't document it):
+  a zip with `posts.csv`, `posts/<post_id>.html` and a subscriber list at the top level (never
+  opened). `posts.csv` columns: `post_id, post_date, is_published, email_sent_at, inbox_sent_at,
+  type, audience, title, subtitle, podcast_url`. `post_id` is `<number>.<slug>`, so the slug is
+  everything after the first dot. Dates are ISO (`2026-10-07T09:54:44.746Z`). `is_published` is
+  `true`/`false`; `type` is `newsletter`, `podcast` or `video`; `audience` was `everyone` or
+  `only_paid` (other values are treated as paid, and shown in the report). Each HTML file is the
+  **body only** (no title, no page wrapper), with Substack's usual pieces: `captioned-image-container`
+  figures, `button-wrapper` buttons, `native-video-embed` placeholders.
+- The parser reads the header row by name, not by position, and says plainly what it can't find.
+- **Unpublished rows are mostly junk:** 130 of 144 rows were unpublished (117 with a title, 13 with a
+  tiny or empty file; the four paid rows were all untitled empty drafts, so this export has no real
+  paid post to test with). Drafts are therefore **opt-in** (`--include-drafts`; the skill asks), and an
+  empty draft is always skipped. Podcast and video types are listed in the report, not imported.
 
 ### 4. The `audience` field and keeping paid posts safe
 
@@ -90,10 +102,15 @@ tag. The fixture is made up from the real export's layout once there is one.
 
 ## Before building
 
-Substack's export format isn't documented, so build the parser against a real export of
-Semitechnicals (Settings, Exports). Only `posts.csv` and the post HTML are read; the subscribers
-file stays unopened. Until it exists, the link rewriting, the report, the `audience` field and the
-public-archive path can be built first.
+Done: a real export of Semitechnicals is in hand (its format is in part 3). Only `posts.csv`, the
+list of file names and a few post HTML files were read to design this; the subscriber list was
+never opened. The export holds no titled paid post, so the paid path is tested with a made-up
+fixture row (`audience: only_paid`, titled, with a body).
+
+**Keep the export out of Git.** It contains the subscriber list. Before building, the writer's
+content folder should ignore it, and the skill tells every writer to keep the zip outside their
+content folder or to add it to `.gitignore` (the content folder has a Git history, often pushed
+to a GitHub copy).
 
 ## Docs to update when built
 
