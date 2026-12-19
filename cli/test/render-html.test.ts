@@ -103,3 +103,73 @@ test("source positions don't change anything else in the HTML", () => {
   const marked = renderHtml(tree, new Map(), new Map(), undefined, undefined, { sourcePositions: true });
   assert.equal(marked.replace(/ data-src-(?:start|end)="\d+"/g, ""), plain);
 });
+
+// Raw HTML in a post is the author's own, but a contributor's post must not be
+// able to run script on the site, so it is cleaned when the page is built.
+const render = (md: string, warn?: (m: string) => void) =>
+  renderHtml(parseBody(md), new Map(), new Map(), undefined, undefined, { warn });
+
+test("raw HTML that is harmless passes through", () => {
+  const html = render("Some <kbd>Ctrl</kbd> and <sup>2</sup>.\n\n<details><summary>More</summary>\n\nInside.\n\n</details>\n");
+  assert.match(html, /<kbd>Ctrl<\/kbd>/);
+  assert.match(html, /<sup>2<\/sup>/);
+  assert.match(html, /<details><summary>More<\/summary>/);
+});
+
+test("script, iframe and style tags are removed", () => {
+  const html = render('<script>alert(1)</script>\n\n<iframe src="https://evil.example"></iframe>\n\n<style>body{display:none}</style>\n\nText.\n');
+  assert.doesNotMatch(html, /<script|<iframe|<style|alert\(1\)/);
+  assert.match(html, /Text\./);
+});
+
+test("event handlers and javascript: links are removed", () => {
+  const html = render('<img src="https://example.com/a.png" onerror="alert(1)" alt="a">\n\n<a href="javascript:alert(1)">click</a>\n');
+  assert.doesNotMatch(html, /onerror|javascript:/);
+  assert.match(html, /<img src="https:\/\/example\.com\/a\.png"/);
+  assert.match(html, />click</);
+});
+
+test("raw HTML inside an inline position is cleaned too", () => {
+  const html = render('Hello <span onclick="x()">there</span> <script>bad()</script>friend.\n');
+  assert.doesNotMatch(html, /onclick|<script|bad\(\)/);
+  assert.match(html, /there/);
+});
+
+test("removed pieces are reported so the author knows", () => {
+  const seen: string[] = [];
+  render('<iframe src="https://evil.example"></iframe>\n\n<a href="https://example.com" onclick="x()">ok</a>\n', (m) => seen.push(m));
+  assert.equal(seen.length, 1);
+  assert.match(seen[0], /<iframe>/);
+  assert.match(seen[0], /onclick/);
+});
+
+test("clean posts report nothing", () => {
+  const seen: string[] = [];
+  render("# Title\n\nPlain **text** and a [link](https://example.com).\n\n| a | b |\n|---|---|\n| 1 | 2 |\n\nNote[^1].\n\n[^1]: A footnote.\n", (m) => seen.push(m));
+  assert.deepEqual(seen, []);
+});
+
+test("directive output and footnotes keep working after cleaning", () => {
+  const html = render(':::prompt{title="Try"}\nDo it.\n:::\n\n::diagram{src="d.html" alt="A" caption="C"}\n\nNote[^1].\n\n[^1]: Foot.\n');
+  assert.match(html, /<blockquote class="prompt-block">/);
+  assert.match(html, /<figure class="diagram"><img src="d\.html" alt="A" loading="lazy">/);
+  assert.match(html, /href="#user-content-fn-1"/);
+  assert.match(html, /id="user-content-fn-1"/);
+});
+
+test("a typed token can't pose as trusted output", () => {
+  const html = render("SEMIPRESSTRUSTED0X0X\n");
+  assert.match(html, /SEMIPRESSTRUSTED0X0X/);
+});
+
+test("raw HTML inside an extension directive's body is cleaned too", async () => {
+  const { buildDirectiveRuntime } = await import("../src/extensions/directives.ts");
+  const runtime = buildDirectiveRuntime(
+    [{ id: "demo", settings: {} } as any],
+    [{ id: "demo", cli: { directives: { box: { html: (_n: any, ctx: any) => `<div class="box">${ctx.renderChildren()}</div>` } } } } as any],
+    null,
+  );
+  const html = renderHtml(parseBody(":::box\nHi <script>bad()</script> there\n:::\n"), new Map(), new Map(), runtime);
+  assert.match(html, /<div class="box">/);
+  assert.doesNotMatch(html, /<script|bad\(\)/);
+});

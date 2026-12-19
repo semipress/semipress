@@ -241,12 +241,6 @@ the migration state anyway.
   for individual paths. Links on the platform's own subdomain (for example
   `yourname.substack.com/p/...`) keep working on Substack. Document this
   caveat in the user docs when the feature ships.
-- **Sanitize rendered HTML before any guest/untrusted authoring.**
-  `cli/src/content/render-html.ts` sets `allowDangerousHtml: true`, so raw
-  HTML in Markdown reaches `dangerouslySetInnerHTML` (post body, page body,
-  homepage creator bio) unsanitized. Fine while the author is the only writer; add a
-  sanitize step (e.g. `rehype-sanitize` with an allowlist for the custom
-  directive output) before guest posts or any reader-supplied Markdown.
 - **Privacy Policy and Terms of Service.** Each publication needs its own,
   as ordinary pages (`pages/privacy.md`, `pages/terms.md`) linked from the
   footer. They must match what the site does: today no accounts, no
@@ -456,7 +450,6 @@ Everything proven was fixed (see `docs/internal-notes.md`, Security notes). Left
 
 - **DNS rebinding against Next's dev endpoints.** `allowedDevOrigins: []` stops other sites, but a page that rebinds its own name to 127.0.0.1 is the same origin, and Next handles `/__nextjs_launch-editor` and `/_next/*` before the Studio's middleware, so no Host check applies. It can open a file in the writer's editor and learn whether a path exists; it can't read files. Fully closing it needs a small front server that checks the Host header (and the token) and proxies to Next, started by `semi studio`.
 - **The prompt goes to Claude as one command-line argument**, so a post over about 1 MB fails with a system error. Send it on stdin instead.
-- **Raw HTML in a post is published unchanged** (by design today). Before guest posts, contributors or reader sign-in, sanitize it or confine it, or a contributor's post can run script on the site.
 - **`semi import` size and address limits.** It reads a whole response before checking its size and downloads image addresses that point at the local network (`http://127.0.0.1/...`). Cap the size and refuse private addresses.
 - **Mermaid is still loaded from esm.sh at render time** with no integrity check, so ER diagrams depend on that CDN. Vendor it or check a hash.
 

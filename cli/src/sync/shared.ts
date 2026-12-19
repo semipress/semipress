@@ -36,3 +36,6 @@ export function findPlaceholders(text: string): string[] {
   if (/^\*\(Template: read it/m.test(text)) blanks.push("the \"Template: read it...\" line at the top (delete it once you've read and reviewed the page)");
   return blanks;
 }
+
+/** Bump when how Markdown becomes HTML changes (for example the raw-HTML cleaning), so every post and page is rebuilt on the next publish. */
+export const HTML_VERSION = "html-2";

@@ -4,10 +4,20 @@ import rehypeStringify from "rehype-stringify";
 import rehypeSlug from "rehype-slug";
 import type { Root } from "mdast";
 import { visit } from "unist-util-visit";
+import { toCleanHtml, trustedStore, type Trusted } from "./sanitize.js";
 import { extensionHtml, EMPTY_RUNTIME, type DirectiveRuntime } from "../extensions/directives.js";
 
 function escapeHtml(s: string): string {
   return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+// With `sourcePositions` (the Studio's preview), a directive's HTML gets the
+// offsets of its Markdown on its first tag, so the preview can scroll to it.
+function marked(html: string, node: any, on: boolean): string {
+  const start = node.position?.start?.offset;
+  const end = node.position?.end?.offset;
+  if (!on || typeof start !== "number" || typeof end !== "number") return html;
+  return html.replace(/^(\s*<[a-zA-Z][\w:-]*)/, `$1 data-src-start="${start}" data-src-end="${end}"`);
 }
 
 // Rewrite core and extension directives into plain HTML nodes (type: "html")
@@ -17,7 +27,9 @@ function inlineDirectives(
   diagramUrls: Map<string, string>,
   diagramDims: Map<string, { width: number; height: number }>,
   directives: DirectiveRuntime,
-  source?: string,
+  source: string | undefined,
+  trusted: Trusted,
+  withPositions: boolean,
 ) {
   visit(tree, (node: any, index, parent) => {
     if (node.type === "containerDirective" && node.name === "prompt" && parent && index !== undefined) {
@@ -26,9 +38,9 @@ function inlineDirectives(
       const innerHast = unified().use(remarkRehype).runSync(innerTree);
       const innerHtml = unified().use(rehypeStringify).stringify(innerHast as any);
       (parent.children as any[])[index] = {
-        type: "html",
+        type: "text",
         position: node.position,
-        value: `<blockquote class="prompt-block"><p><strong>${escapeHtml(title)}</strong></p>${innerHtml}</blockquote>`,
+        value: trusted.token(marked(`<blockquote class="prompt-block"><p><strong>${escapeHtml(title)}</strong></p>${innerHtml}</blockquote>`, node, withPositions)),
       };
     }
     if (node.type === "leafDirective" && node.name === "diagram" && parent && index !== undefined) {
@@ -39,14 +51,14 @@ function inlineDirectives(
       const dims = diagramDims.get(src);
       const dimAttrs = dims ? ` width="${dims.width}" height="${dims.height}"` : "";
       (parent.children as any[])[index] = {
-        type: "html",
+        type: "text",
         position: node.position,
-        value: `<figure class="diagram"><img src="${escapeHtml(url)}" alt="${escapeHtml(alt)}"${dimAttrs} loading="lazy"><figcaption>${escapeHtml(caption)}</figcaption></figure>`,
+        value: trusted.token(marked(`<figure class="diagram"><img src="${escapeHtml(url)}" alt="${escapeHtml(alt)}"${dimAttrs} loading="lazy"><figcaption>${escapeHtml(caption)}</figcaption></figure>`, node, withPositions)),
       };
     }
     if ((node.type === "leafDirective" || node.type === "containerDirective") && node.name !== "prompt" && node.name !== "diagram" && parent && index !== undefined) {
       const html = extensionHtml(node, directives, source);
-      if (html !== null) (parent.children as any[])[index] = { type: "html", value: html, position: node.position };
+      if (html !== null) (parent.children as any[])[index] = { type: "text", value: trusted.token(marked(html, node, withPositions)), position: node.position };
     }
   });
 }
@@ -85,11 +97,15 @@ export function renderHtml(
   /** The file being rendered, named in an extension's errors. */
   source?: string,
   /** `sourcePositions`: mark blocks with the offsets of their Markdown (the Studio's preview). Off for published HTML. */
-  options: { sourcePositions?: boolean } = {},
+  options: { sourcePositions?: boolean; /** Told what raw HTML was removed for safety. */ warn?: (message: string) => void } = {},
 ): string {
   const clone: Root = structuredClone(tree);
-  inlineDirectives(clone, diagramUrls, diagramDims, directives, source);
-  const hast = unified().use(remarkRehype, { allowDangerousHtml: true }).use(rehypeSlug).runSync(clone);
-  if (options.sourcePositions) markSourcePositions(hast);
-  return unified().use(rehypeStringify, { allowDangerousHtml: true }).stringify(hast as any);
+  const trusted = trustedStore();
+  inlineDirectives(clone, diagramUrls, diagramDims, directives, source, trusted, !!options.sourcePositions);
+  return toCleanHtml(clone, {
+    trusted,
+    warn: options.warn,
+    before: options.sourcePositions ? markSourcePositions : undefined,
+    after: (hast) => unified().use(rehypeSlug).runSync(hast),
+  });
 }

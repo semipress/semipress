@@ -1236,6 +1236,16 @@ when `main` changes, it already does; otherwise deploy first.
 
 The command and the environment setup are in *The `semi` CLI* above.
 
+- **Raw HTML is cleaned when the site is built.** You can put a little
+  HTML in a post or page (`<kbd>`, `<sup>`, `<details>`, tables, links,
+  images), and it stays. Scripts, iframes (embedded frames), styles, forms,
+  event handlers such as `onclick`, and `javascript:` links are removed, so a
+  guest or contributor can't run code on your site. Publishing and the Studio's
+  preview both tell you what was removed ("Some raw HTML was removed for
+  safety: `<iframe>`"). Your Markdown file is never changed, only the
+  published copy. To embed a YouTube video, use `::video` instead of an iframe.
+  The first publish after this change rebuilds every post and page once.
+
 - `--dry-run` only **validates** (catches things like an unknown
   series reference) and reports what *would* change — it writes
   nothing to the database. A dry run can never be "seen" on

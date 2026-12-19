@@ -6,7 +6,7 @@ import { parseBody } from "../content/parse-markdown.js";
 import { renderHtml } from "../content/render-html.js";
 import { checkDirectives, directiveFingerprint, EMPTY_RUNTIME, type DirectiveRuntime } from "../extensions/directives.js";
 import { getSql } from "../db.js";
-import { assertNotReserved, assertValidSlug, findPlaceholders, sha256, type SyncAction } from "./shared.js";
+import { assertNotReserved, assertValidSlug, findPlaceholders, sha256, HTML_VERSION, type SyncAction } from "./shared.js";
 import { findRow, readPreviousSlugs, writeRedirects } from "./identity.js";
 
 // The checks a page's frontmatter must pass to publish. Shared with the Studio,
@@ -36,7 +36,7 @@ export async function syncPage(
     (opts.warn ?? (() => {}))(`This page still has something to finish before you publish it: ${blank.startsWith("the ") ? blank : `fill in "${blank}"`}.`, sourcePath);
   }
   const fingerprint = directiveFingerprint(tree, directives);
-  const contentHash = fingerprint ? sha256(raw + "\u0000" + fingerprint) : sha256(raw);
+  const contentHash = sha256(raw + "\u0000" + HTML_VERSION + (fingerprint ? "\u0000" + fingerprint : ""));
   const sql = getSql();
   // Found by file, then slug, then previous_slugs (see identity.ts).
   const existing = await findRow(sql, "page", { sourcePath, slug, previousSlugs, filePath, columns: ["content_hash"] });
@@ -51,7 +51,7 @@ export async function syncPage(
     return { action: "would-sync", ...base };
   }
 
-  const bodyHtml = renderHtml(tree, new Map(), new Map(), directives, path.relative(contentDir, filePath));
+  const bodyHtml = renderHtml(tree, new Map(), new Map(), directives, path.relative(contentDir, filePath), { warn: (m) => (opts.warn ?? (() => {}))(m, sourcePath) });
   const title = String(data.title ?? "");
   const description = data.description ? String(data.description) : null;
   const comments = Boolean(data.comments);

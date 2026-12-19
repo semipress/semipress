@@ -2,10 +2,8 @@
 // Extension directives in posts and pages: site HTML at publish time, the
 // newsletter fallback, warnings, and a fingerprint so a settings change
 // re-renders the posts that use them. See the design's §6.
-import { unified } from "unified";
-import remarkRehype from "remark-rehype";
-import rehypeStringify from "rehype-stringify";
 import { visit } from "unist-util-visit";
+import { toCleanHtml } from "../content/sanitize.js";
 import type { Root } from "mdast";
 import type { DirectiveContext, DirectiveDef, DirectiveNode, RegisteredExtension } from "@semipress/extension-api";
 import { ValidationError } from "../errors.js";
@@ -49,8 +47,8 @@ function context(node: any, entry: { settings: unknown }, runtime: DirectiveRunt
     settings: entry.settings,
     siteUrl: runtime.siteUrl,
     renderChildren: () => {
-      const hast = unified().use(remarkRehype, { allowDangerousHtml: true }).runSync({ type: "root", children: node.children ?? [] } as Root);
-      return unified().use(rehypeStringify, { allowDangerousHtml: true }).stringify(hast as any);
+      // The author's own words, so raw HTML in them is cleaned like any other.
+      return toCleanHtml({ type: "root", children: node.children ?? [] } as Root);
     },
   };
 }

@@ -17,7 +17,7 @@ import {
 } from "../content/post-images.js";
 import { ValidationError, NetworkError } from "../errors.js";
 import { realInside } from "../content/real-path.js";
-import { assertNotReserved, assertValidSlug, sha256, type SyncAction } from "./shared.js";
+import { assertNotReserved, assertValidSlug, sha256, HTML_VERSION, type SyncAction } from "./shared.js";
 import { findRow, readPreviousSlugs, writeRedirects } from "./identity.js";
 import type { Root } from "mdast";
 import { checkDirectives, directiveFingerprint, EMPTY_RUNTIME, type DirectiveRuntime } from "../extensions/directives.js";
@@ -130,7 +130,7 @@ export async function syncPost(
   // just the raw post.md bytes — otherwise a diagram-only edit would never
   // trigger a resync of the post that uses it.
   const contentHash = sha256(
-    raw + "\u0000" + diagramSrcs.map((s) => diagramFileHashes.get(s)!).join("\u0000") + (fingerprint ? "\u0000" + fingerprint : "")
+    raw + "\u0000" + HTML_VERSION + "\u0000" + diagramSrcs.map((s) => diagramFileHashes.get(s)!).join("\u0000") + (fingerprint ? "\u0000" + fingerprint : "")
       + (postImages.length ? "\u0000images:" + postImages.map((i) => `${i.url}=${i.hash}`).join(",") : ""),
   );
 
@@ -198,7 +198,7 @@ export async function syncPost(
   rewriteImageUrls(tree, imageUrls);
   const bodyMd = rewriteImageMarkdown(body, imageRefs, imageUrls);
 
-  const bodyHtml = renderHtml(tree, diagramUrls, diagramDims, directives, path.relative(contentDir, filePath));
+  const bodyHtml = renderHtml(tree, diagramUrls, diagramDims, directives, path.relative(contentDir, filePath), { warn: (m) => (opts.warn ?? (() => {}))(m, sourcePath) });
 
   const status = String(data.status ?? "draft");
   // first_published_at is when the post first went live; published_at is the
