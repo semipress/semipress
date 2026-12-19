@@ -16,6 +16,8 @@ bio and any edits to a policy are theirs to say. You format, fix links, move fil
 commands.
 
 ## 1. Bring over all their posts
+**Use the `semipress-migrate` skill for this step** (`semipress/.claude/skills/semipress-migrate/SKILL.md`): it also keeps links between posts, handles paid posts and drafts from Substack's export, and writes a report. The short version is below, for a writer who only wants the free posts.
+
 Explain what happens first: it reads their public Substack archive, imports each **free**
 post as Markdown with its pictures, and skips paid posts (can't be read), podcast episodes,
 and anything already in their folder, listing each skip and why. Buttons, subscribe forms and

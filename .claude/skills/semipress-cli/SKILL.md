@@ -109,6 +109,14 @@ a folder that already exists (exit 3), and reports an unreachable page with exit
 5. Afterwards run `semi publish --dry-run`. Don't edit the imported text unless
 the writer asks.
 
+### `semi import --all ... [--also-host <addr>]` and `semi import --export <zip> <address> [--include-drafts]`
+
+`--all` also rewrites links between the imported posts to `/p/<slug>` (the address given plus each
+`--also-host`). `--export` reads Substack's export (only `posts.csv` and `posts/*.html`; never the
+subscriber list): fills a missing date or subtitle on posts already there, and brings paid-subscriber
+posts over as drafts with `audience: paid` (publishing refuses those). Both write
+`drafts/migration-report.md`. The `semipress-migrate` skill drives them.
+
 ### `semi env [--open]`, `semi stop [--port <n>]...`, `semi open <address or file>`
 
 Small helpers that behave the same on macOS, Windows and Linux, so a skill never needs

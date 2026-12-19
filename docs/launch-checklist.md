@@ -56,12 +56,11 @@ migration, a hosting account, environment variables and a terminal.
 - [x] `semi import <url>`: one post from any public link (Substack adapter
       first) as Markdown with its images; `semi import --all` for a whole
       Substack archive. The migration skill below builds on it
-- [ ] Migration skill: an agent skill that turns a Substack export into a content
-      folder: public posts as Markdown with the same slugs, dates, titles and
-      descriptions; images downloaded and stored with each post; links between
-      posts pointed at the new addresses; Substack's buttons and embeds converted
-      or dropped; and a report of anything it couldn't convert. The result is
-      checked with `semi publish --dry-run`
+- [x] Migration skill (`semipress-migrate`, 2026-12-19): free posts from the public archive with
+      links between them kept, then Substack's export for exact dates, paid posts (as drafts marked
+      `audience: paid`, never published) and opt-in drafts, with a report in
+      `drafts/migration-report.md`. The export pass was run on a real export. **Still to do: run the
+      skill as a writer would** (it was written, not run end to end), and the domain step below
 - [ ] Domain and redirects: a step-by-step cutover, tested on a real publication
       (a skill, after the Vercel deploy skill)
 

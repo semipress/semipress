@@ -189,6 +189,22 @@ so make sure that is this worktree's server or nothing.
 - Raw HTML in Markdown is rendered unsanitized (see "Before a publication goes live" in
   `roadmap.md` before accepting guest posts).
 
+### Substack migration (2026-12-19)
+
+Spec: `docs/specs/2026-12-19-substack-migration-design.md`. `cli/src/import/`: `rewrite-links.ts`
+(a pure rewriter that leaves code spans, fenced blocks and images alone, plus `rewriteLinksInPosts`),
+`migration-report.ts` (a section per pass, upserted between `<!-- section:... -->` markers in
+`drafts/migration-report.md`), `export-pass.ts` (a small CSV reader; `readExport` for a zip, using `fflate`'s
+`unzipSync` with a filter so only `posts.csv` and `posts/*.html` are ever inflated and sizes are capped, or a
+folder; `importExport` wraps each post body in a minimal Substack-shaped page so `extractArticle` and the
+Substack adapter clean it, then `writeArticle`, split out of `importPost`). `sync/audience.ts`: `audience`
+must be omitted, `everyone` or `paid`; published plus paid is a validation error before any database work.
+The Studio's post list shows a "Paid" badge. The export format was read from a real export (not documented by
+Substack): `posts.csv` columns `post_id` (`<number>.<slug>`), `post_date`, `is_published`, `type`, `audience`
+(`everyone`, `only_paid`), `title`, `subtitle`, `podcast_url`; bodies only, in `posts/<post_id>.html`. Tests:
+`rewrite-links`, `migration-report`, `export-pass`, `import-command`, `audience`, `import-all`, and the
+Studio's `posts`. Not covered: a paid post that is also listed by the archive API (it is skipped there).
+
 ### The Studio: designs, tests and dev-server notes
 
 Designs: `docs/specs/2026-12-05-studio-slice-1-design.md` (with its plan,

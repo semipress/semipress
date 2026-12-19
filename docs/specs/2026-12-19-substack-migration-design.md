@@ -1,6 +1,6 @@
 # Moving from Substack: the migration skill and what it needs
 
-Status: design, approved by Arpit in conversation on 2026-12-19; not built.
+Status: built 2026-12-19 (branch `substack-migration`); the skill hasn't been run end to end by a writer. Dry-run counting was dropped as unnecessary.
 
 ## What this is for
 
@@ -75,7 +75,7 @@ and the skill tells the writer to take that list to their newsletter provider.
 - `semi publish` **refuses** a post that is `status: published` with `audience: paid`, with a plain
   message ("This post is marked paid-only, and Semipress can't restrict a post to paying readers
   yet. Publishing it would give it away. Change `status` back to `draft`, or remove `audience` if
-  you mean to make it free."), exit code 3. `--dry-run` counts paid posts held back as drafts.
+  you mean to make it free."), exit code 3. `--dry-run` is unchanged (a paid post is a draft, which is already held back).
 - `semi schema` lists the field as checked at publish and not saved to the site yet.
 - The Studio's post list shows a small "Paid" tag beside the title, in any group, so a paid draft
   stands apart from other drafts. The editor's metadata form can set or clear the field.

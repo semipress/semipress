@@ -116,6 +116,9 @@ empty folder; it downloads Semipress and follows the repo's
      newsletter signup works today (a Substack signup address in `site.yml`; Substack's
      own embed only as pasted HTML), an honest list of what Semipress can't do yet
      and what's planned, and how updates work.
+   - **Move the Substack posts over** (`semipress-migrate`): the free posts from the public archive, links between
+     them kept, then (optionally) Substack's export for paid posts and drafts, and a plain report of what didn't
+     come across.
    - **Get the site ready** (`semipress-site-prep`): `semi import --all` for the
      whole Substack archive, the privacy and terms templates (put in
      `drafts/legal/` by `semi init`, filled in and moved to `pages/` after review),
@@ -301,6 +304,7 @@ items are written (every sync is hash-gated), so re-running is safe.
 | `semi init --content-dir <path> --name <text> --byline <text> [--welcome-post] [--no-git] [--json]` | Creates a new content folder (`site.yml`, About page, `CLAUDE.md`, drafts and assets folders, a `diagrams/` folder, a commented `diagram-style.yml`, and privacy and terms templates in `drafts/legal/`) and starts a local Git history. Only works on a new or empty folder |
 | `semi update [--check] [--json]` | Brings Semipress itself up to date from GitHub: `--check` only lists what's new. Updating only fast-forwards (it stops and changes nothing if you've changed Semipress's own code), installs new packages if needed, then runs `semi migrate`. Your writing, settings and keys aren't touched |
 | `semi import --all <site address> --content-dir <path> [--limit <n>] [--draft] [--json]` | Brings every free post of a Substack publication in one go (paid posts, podcasts and posts already in the folder are skipped, each with its reason; one failing post doesn't stop the rest) |
+| `semi import --export <zip or folder> <site address> --content-dir <path> [--include-drafts] [--also-host <address>] [--json]` | Second pass from Substack's export: exact dates, paid posts as drafts marked `audience: paid` (never published), drafts only with `--include-drafts`; writes `drafts/migration-report.md` |
 | `semi import <url> --content-dir <path> [--slug <slug>] [--draft] [--json]` | Brings one of your own published posts (from Substack or any public page) into the content folder as Markdown, with its images stored beside it. Never changes the words |
 | `semi env [--open]` | Creates `cli/.env` and `web/.env.local` from their examples (never overwrites one that exists); `--open` opens both in a plain text editor |
 | `semi supabase create --name <name> --region <americas\|emea\|apac>` | Makes your Supabase project through Supabase's own API and fills in `cli/.env` and `web/.env.local`, printing no keys. You give it a Supabase access token (pasted into `cli/.env`), and it removes the token when done |
@@ -626,6 +630,21 @@ it is the first step of moving from another platform.
   newsletter post through the same code as a single post, waits a moment between
   posts, and prints one summary: imported, skipped (with why) and failed (with
   why). Other platforms: one post at a time.
+- **Links between your posts.** After `--all`, a link from one imported post to another post on the
+  publication's own address (the one you gave, plus any `--also-host <address>`, such as an old
+  `yourname.substack.com`) becomes `/p/<slug>`. Only the link address changes. Links to posts that
+  weren't imported stay as they were and are listed.
+- **`--export <zip or folder> <address>`** is the second pass, from Substack's own export
+  (Settings, Exports). It reads only `posts.csv` and the post HTML; the subscriber list in the zip
+  is never opened (keep the zip out of your content folder, which has a Git history). Posts you
+  already have only get a missing date or subtitle filled in. Posts for paid subscribers come over
+  as drafts marked `audience: paid` and are never published. Substack drafts come over only with
+  `--include-drafts`. Podcasts and videos are listed, not imported. The export doesn't carry post
+  descriptions, so those come from the public-archive pass.
+- **`drafts/migration-report.md`** is written by both passes (a section each, replaced on a re-run;
+  `drafts/` isn't published): counts, what was skipped or failed and why, what was left out of each
+  post, pictures that couldn't be saved, links left pointing at the old address, and the paid posts
+  held as drafts.
 - Run `semi publish --dry-run` afterwards and read the post once.
 
 ### `semi doctor`
