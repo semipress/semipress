@@ -226,21 +226,13 @@ the migration state anyway.
 
 ## Before a publication goes live (Phase 7)
 
-- **Configurable redirects in `site.yml`.** Substack's common addresses are
-  covered by `previous_site_url` (shipped 2026-12-08: any address the site
-  doesn't have goes to the same address on the old site, and `/subscribe` to
-  the subscribe URL; see documentation.md, *Links to a previous site*). Still to
-  do: a general `redirects` list (`from`, `to`, with path params, joining the
-  `redirect` table) for anything else, such as sending `/s/:section` to a
-  series here. Substack's post URLs already match `/p/<slug>` as long as the
-  post keeps its slug. Without redirects those links 404 (or fall through to the
-  `[slug]` page route, which queries Supabase). This only works when the
-  publication keeps its domain and points it at Semipress: if it moves to a
-  new domain, requests for the old URLs never reach Semipress and have to be
-  redirected on the old platform or domain, which Substack doesn't support
-  for individual paths. Links on the platform's own subdomain (for example
-  `yourname.substack.com/p/...`) keep working on Substack. Document this
-  caveat in the user docs when the feature ships.
+- **Redirects: the list shipped (2026-12-22); the Studio editor didn't.** Substack's
+  common addresses are covered by `previous_site_url`, and `redirects` in
+  `site.yml` covers the rest (documentation.md, *Your own redirects list*). Still to do:
+  a Site-tab editor for the list (it's edited in `site.yml` today, like `extensions`),
+  and, for a publication that changes domain, nothing here can help: requests for the
+  old addresses never reach Semipress and have to be redirected on the old platform,
+  which Substack doesn't support for individual paths.
 - **Privacy Policy and Terms of Service.** Each publication needs its own,
   as ordinary pages (`pages/privacy.md`, `pages/terms.md`) linked from the
   footer. They must match what the site does: today no accounts, no

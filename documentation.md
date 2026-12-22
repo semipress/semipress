@@ -422,8 +422,42 @@ on. This only helps while the publication keeps its domain and points it at
 Semipress, with the old platform moved to its own address (for Substack, back
 to `you.substack.com`). When a post's old and new addresses differ
 (Ghost's `/old-post` brought over as `/p/old-post`), the old one still goes to
-the previous site; pointing it at the new post needs the planned `redirects`
-list.
+the previous site until you add a rule for it to the `redirects` list below.
+
+#### Your own redirects list
+
+For addresses you want to send somewhere on purpose, add `redirects` to
+`site.yml` (edit the file for now; the Studio's Site tab doesn't show it yet):
+
+```yaml
+redirects:
+  - from: /s/:section        # Substack's section pages...
+    to: /series/:section     # ...to the series with the same name
+  - from: /about-me
+    to: /about
+  - from: /:year/:month/:slug   # WordPress-style dated addresses
+    to: /p/:slug
+  - from: /blog/*              # everything under /blog/
+    to: /p/:splat
+  - from: /podcast
+    to: https://podcast.example.com
+```
+
+- **`:name`** matches one part of the address and fills the same `:name` in
+  `to`. A trailing **`/*`** takes the rest as `:splat`. A trailing slash makes
+  no difference.
+- **The first rule that matches wins**, so put specific rules before general
+  ones. Two rules with the same `from` are refused.
+- **`to`** is an address on this site (starts with `/`) or a full web address.
+  It's a permanent redirect (308).
+- **Order of checks:** your posts, pages and series first, then renamed
+  addresses, then this list, then `previous_site_url`. A rule never overrides
+  something your site really has.
+- `from` matches the address only (nothing after `?` or `#`), can't be `/`, and
+  can't start with `/api` or `/_next`. At most 500 rules. `semi publish` refuses
+  a bad list with a message that names the rule, even on a `--dry-run`.
+- Like the previous-site links, this only helps while the old addresses still
+  reach your site, that is, while the publication keeps its domain.
 
 #### Error pages
 

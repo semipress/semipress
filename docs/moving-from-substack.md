@@ -155,6 +155,7 @@ redirect for them yet. Tell Claude **"import this post"** and give it the link.
 Written and tested by the author's own checks: the import, the link rewriting, the
 paid-post safety and the site check, including against a real Substack export. **Not
 yet done by another writer:** the whole path, the domain switch, and the hosting steps.
-A general list of redirects for posts whose address changed isn't built; Substack's
-addresses already match Semipress's, so it isn't needed for a move from Substack on
-the same domain.
+If a post's address changed on the way over, or you want Substack's section pages
+(`/s/<section>`) to land on a series, add rules to the `redirects` list in `site.yml`;
+Claude can do it with you. Substack's post addresses already match Semipress's, so most
+moves from Substack need none.

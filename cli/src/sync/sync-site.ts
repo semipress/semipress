@@ -1,4 +1,5 @@
 // cli/src/sync/sync-site.ts
+import { parseRedirects } from "./redirect-rules.js";
 import fs from "node:fs/promises";
 import path from "node:path";
 import yaml from "js-yaml";
@@ -47,6 +48,7 @@ type SiteYml = {
   subscribe_url?: string;
   site_url?: string;
   previous_site_url?: string;
+  redirects?: unknown;
   email?: { from?: string; reply_to?: string };
   empty_state?: string;
   images?: Partial<Record<ImageKey, string>>;
@@ -123,6 +125,7 @@ export function parseSiteYml(raw: string, filePath: string): SiteYml {
   if (data.previous_site_url !== undefined && !isSiteUrl(data.previous_site_url)) {
     throw invalid('"previous_site_url" (your previous site\'s address, such as "https://you.substack.com", with no path)');
   }
+  parseRedirects(data.redirects); // refuses a bad list before anything is saved
   if (data.email !== undefined) {
     if (!isMapping(data.email)) throw invalid('"email" (mapping with "from" and optional "reply_to")');
     const { from, reply_to } = data.email as { from?: unknown; reply_to?: unknown };
@@ -288,12 +291,12 @@ export async function syncSite(
   await sql`
     insert into site_setting (
       id, site_title, hero_headline, hero_subheadline, nav, footer, creator_bio_md, creator_bio_html,
-      description, author, home_label, subscribe_url, previous_site_url, site_url, empty_state, logo_url, icon_url, favicon_url, social_image_url,
+      description, author, home_label, subscribe_url, previous_site_url, site_url, empty_state, redirects, logo_url, icon_url, favicon_url, social_image_url,
       theme_css, email_from, email_reply_to, theme_values, content_hash
     )
     values (
       1, ${data.site_title}, ${data.hero.headline}, ${subheadline}, ${sql.json(nav)}, ${sql.json(data.footer ?? {})}, ${bio}, ${bioHtml},
-      ${data.description ?? null}, ${data.author ?? null}, ${data.home_label ?? null}, ${data.subscribe_url ?? null}, ${data.previous_site_url ?? null}, ${data.site_url?.replace(/\/$/, "") ?? null}, ${data.empty_state ?? null},
+      ${data.description ?? null}, ${data.author ?? null}, ${data.home_label ?? null}, ${data.subscribe_url ?? null}, ${data.previous_site_url ?? null}, ${data.site_url?.replace(/\/$/, "") ?? null}, ${data.empty_state ?? null}, ${sql.json(parseRedirects(data.redirects))},
       ${imageUrls.logo}, ${imageUrls.icon}, ${imageUrls.favicon}, ${imageUrls.social},
       ${css || null}, ${data.email?.from?.trim() ?? null}, ${data.email?.reply_to?.trim() ?? null}, ${sql.json(themeValues(data.theme))}, ${contentHash}
     )
@@ -303,7 +306,7 @@ export async function syncSite(
       nav = excluded.nav, footer = excluded.footer,
       creator_bio_md = excluded.creator_bio_md, creator_bio_html = excluded.creator_bio_html,
       description = excluded.description, author = excluded.author, home_label = excluded.home_label,
-      subscribe_url = excluded.subscribe_url, previous_site_url = excluded.previous_site_url, site_url = excluded.site_url, empty_state = excluded.empty_state,
+      subscribe_url = excluded.subscribe_url, previous_site_url = excluded.previous_site_url, site_url = excluded.site_url, empty_state = excluded.empty_state, redirects = excluded.redirects,
       logo_url = excluded.logo_url, icon_url = excluded.icon_url, favicon_url = excluded.favicon_url, social_image_url = excluded.social_image_url,
       theme_css = excluded.theme_css, email_from = excluded.email_from, email_reply_to = excluded.email_reply_to, theme_values = excluded.theme_values,
       content_hash = excluded.content_hash, updated_at = now()

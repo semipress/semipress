@@ -25,3 +25,13 @@ test("without a previous site, unknown addresses stay a 404", () => {
   assert.equal(fallbackTarget("/archive", none), null);
   assert.equal(fallbackTarget("/subscribe", none), null);
 });
+
+// The writer's own redirects list (site.yml) is looked at before the previous site.
+import { listedRedirect } from "../lib/fallback.ts";
+
+test("an address on the writer's redirects list goes where they said", () => {
+  const settings = { redirects: [{ from: "/s/:section", to: "/series/:section" }] };
+  assert.equal(listedRedirect("/s/guides", settings), "/series/guides");
+  assert.equal(listedRedirect("/p/other", settings), null);
+  assert.equal(listedRedirect("/s/guides", { redirects: [] }), null);
+});

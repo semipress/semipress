@@ -66,7 +66,7 @@ migration, a hosting account, environment variables and a terminal.
       (new, read-only; tried against the real semitechnicals.com, which still serves Substack, and it said so).
       **Still to do: a real cutover on a real domain** (Substack's and the hosts' screens were not all
       readable, so some steps are written from third-party accounts and docs the agent must confirm on screen),
-      and a general `redirects` list for posts whose address changed (roadmap)
+      and the general `redirects` list is built (2026-12-22; edited in `site.yml`, not yet in the Studio)
 
 ## Ownership and project files
 

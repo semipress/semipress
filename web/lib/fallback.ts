@@ -1,3 +1,5 @@
+import { matchRedirect, type RedirectRule } from "./redirect-rules";
+
 // Where to send a reader whose address isn't on this site, so old links from a
 // previous platform keep working (for example a Substack, Ghost or WordPress
 // site the publication moved off but still keeps at its own address). Checked
@@ -15,4 +17,11 @@ export function fallbackTarget(
   const previous = settings.previousSiteUrl?.replace(/\/+$/, "") || null;
   if (path.replace(/\/+$/, "") === "/subscribe" && settings.subscribeUrl) return settings.subscribeUrl;
   return previous ? `${previous}${path}` : null;
+}
+
+// The writer's own redirects list from site.yml. Checked first, after the
+// site's own posts, pages and renamed addresses, and before the previous site.
+// A permanent redirect, because the writer chose it on purpose.
+export function listedRedirect(path: string, settings: { redirects: RedirectRule[] }): string | null {
+  return matchRedirect(path, settings.redirects);
 }

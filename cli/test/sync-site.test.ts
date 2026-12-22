@@ -41,6 +41,7 @@ test(
             bio: "Written by [Test Author](https://example.com).",
             previous_site_url: "https://test.substack.com",
             site_url: "https://test.example/",
+            redirects: [{ from: "/s/:section", to: "/series/:section" }],
           }),
         );
 
@@ -55,11 +56,12 @@ test(
       const dryRun = await syncSite(siteFile, { dryRun: true });
       assert.equal(dryRun.action, "would-sync");
 
-      const [row] = await sql`select site_title, hero_headline, creator_bio_html, nav, footer, previous_site_url, site_url from site_setting where id = 1`;
+      const [row] = await sql`select site_title, hero_headline, creator_bio_html, nav, footer, previous_site_url, site_url, redirects from site_setting where id = 1`;
       assert.equal(row.site_title, "Test Site");
       assert.equal(row.hero_headline, "Version One");
       assert.equal(row.previous_site_url, "https://test.substack.com");
       assert.equal(row.site_url, "https://test.example");
+      assert.deepEqual(row.redirects, [{ from: "/s/:section", to: "/series/:section" }]);
       assert.match(row.creator_bio_html, /<a href="https:\/\/example\.com">Test Author<\/a>/);
       assert.deepEqual(row.nav, [{ label: "Series", href: "/series/test" }]);
       assert.deepEqual(row.footer, {
@@ -84,6 +86,7 @@ test(
             previous_site_url = ${snapshot.previous_site_url},
             site_url = ${snapshot.site_url},
             empty_state = ${snapshot.empty_state},
+            redirects = ${sql.json(snapshot.redirects ?? [])},
             logo_url = ${snapshot.logo_url},
             icon_url = ${snapshot.icon_url},
             favicon_url = ${snapshot.favicon_url},
@@ -203,4 +206,11 @@ test("email.from: an unquoted display name with a comma is rejected; a quoted on
   assert.throws(() => parseSiteYml(yml({ email: { from: "Notes, Inc <hi@example.com>" } }), "site.yml"), /"email\.from"/);
   const ok = '"Notes, Inc" <hi@example.com>';
   assert.equal(parseSiteYml(yml({ email: { from: ok } }), "site.yml").email?.from, ok);
+});
+
+test("site.yml with a bad redirects list is refused, even on a dry run", async () => {
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), "semi-site-redirects-"));
+  const file = path.join(dir, "site.yml");
+  await fs.writeFile(file, yaml.dump({ site_title: "T", hero: { headline: "H" }, redirects: [{ from: "/a", to: "/a" }] }));
+  await assert.rejects(() => syncSite(file, { dryRun: true }), (e: unknown) => e instanceof ValidationError && /itself/.test((e as Error).message));
 });

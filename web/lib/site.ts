@@ -1,5 +1,6 @@
 import { cache } from "react";
 import { getSupabaseClient } from "./supabase";
+import type { RedirectRule } from "./redirect-rules";
 
 export type NavItem = { label: string; href: string };
 
@@ -17,6 +18,7 @@ export type SiteSettings = {
   homeLabel: string;
   subscribeUrl: string | null;
   previousSiteUrl: string | null; // site.yml previous_site_url; old links to posts not here go there
+  redirects: RedirectRule[]; // site.yml redirects: addresses the writer sends somewhere on purpose
   siteUrl: string | null; // site.yml site_url, no trailing slash
   emptyState: string;
   logoUrl: string | null;
@@ -36,7 +38,7 @@ export const getSiteSettings = cache(async (): Promise<SiteSettings | null> => {
   const { data, error } = await supabase
     .from("site_setting")
     .select(
-      "site_title, hero_headline, hero_subheadline, nav, footer, creator_bio_html, description, author, home_label, subscribe_url, previous_site_url, site_url, empty_state, logo_url, icon_url, favicon_url, social_image_url, theme_css",
+      "site_title, hero_headline, hero_subheadline, nav, footer, creator_bio_html, description, author, home_label, subscribe_url, previous_site_url, redirects, site_url, empty_state, logo_url, icon_url, favicon_url, social_image_url, theme_css",
     )
     .eq("id", 1)
     .maybeSingle();
@@ -54,6 +56,7 @@ export const getSiteSettings = cache(async (): Promise<SiteSettings | null> => {
     home_label: string | null;
     subscribe_url: string | null;
     previous_site_url: string | null;
+    redirects: RedirectRule[] | null;
     site_url: string | null;
     empty_state: string | null;
     logo_url: string | null;
@@ -74,6 +77,7 @@ export const getSiteSettings = cache(async (): Promise<SiteSettings | null> => {
     homeLabel: row.home_label || DEFAULT_HOME_LABEL,
     subscribeUrl: row.subscribe_url || null,
     previousSiteUrl: row.previous_site_url || null,
+    redirects: row.redirects ?? [],
     siteUrl: row.site_url?.replace(/\/+$/, "") || null,
     emptyState: row.empty_state || DEFAULT_EMPTY_STATE,
     logoUrl: row.logo_url,

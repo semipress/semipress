@@ -89,7 +89,7 @@ Only once `yourname.substack.com` works (step 3), and the domain reaches the hos
 - **To undo:** put the old DNS records back (their note from step 0) and turn the custom domain on in Substack again.
 
 ## Not covered yet
-A general list of redirects for posts whose address changed (Substack's addresses already match). Moving to a
+Redirects for posts whose address changed: add them to the `redirects` list in `site.yml` (see documentation.md, *Your own redirects list*; edit the file, the Studio doesn't show it yet). Substack's own post addresses already match. Moving to a
 different domain from the one Substack held: old links then can't reach Semipress at all, and have to be
 redirected on the old platform. Email on the domain (MX records) is the writer's own and untouched here.
 If something in Semipress itself seems broken, offer to write a bug report for them to post (no secrets).
