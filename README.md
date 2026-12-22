@@ -103,6 +103,9 @@ If something in Semipress itself seems broken, Claude will offer to write a shor
 for you to post at [github.com/semipress/semipress/issues](https://github.com/semipress/semipress/issues).
 It leaves out your keys and your writing, and you post it yourself.
 
+- **Prefer to read the whole path first?** See [Getting started](docs/getting-started.md)
+  and, if you're moving a publication over, [Moving from Substack](docs/moving-from-substack.md).
+
 ## How the pieces fit
 
 Your files (the content folder on your computer) are the original. The **Studio** edits

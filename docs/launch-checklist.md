@@ -84,10 +84,10 @@ migration, a hosting account, environment variables and a terminal.
       (the paste-in prompt), what works and what doesn't yet
 - [x] `documentation.md` split into user docs and internal notes
       (`docs/internal-notes.md`: how it's built, migration history, tests)
-- [ ] Getting started from zero: a Supabase project, migrations, Vercel, a
+- [x] Getting started from zero (written as `docs/getting-started.md`, 2026-12-22; not yet reviewed by a writer): a Supabase project, migrations, Vercel, a
       content folder, the first post (the setup and deploy skills hold the
       steps; this is the same for a reader of the docs site, with no agent)
-- [ ] Moving from Substack: domain, slugs, redirects, keeping the newsletter
+- [x] Moving from Substack (written as `docs/moving-from-substack.md`, 2026-12-22): domain, slugs, redirects, keeping the newsletter
 - [ ] Docs site on the Semipress domain
 
 ## Setup friction

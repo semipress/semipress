@@ -8,7 +8,7 @@ description: Use when the writer wants to put their Semipress site online (publi
 The writer has Semipress running on their computer with their posts published to their own
 database. This puts the **site** (what readers see) online on a host's address such as
 `your-name.netlify.app`, `your-name.up.railway.app` or `your-project.vercel.app`. **It doesn't
-connect a custom domain** (a later step, not covered yet), and it doesn't move the writer's
+connect a custom domain** (a later step: `semipress-domain`), and it doesn't move the writer's
 readers or links from Substack.
 
 Three hosts are guided (below); each has its own file with the exact steps. Netlify and Railway were

@@ -310,6 +310,6 @@ stage 8. (If they come back later and you're resuming, ask before trying stage 7
    They can do either now, or come back to it in any order. Putting the site online is a third
    step that comes after these: **Put the site online** (on Netlify, Railway or Vercel), in
    `semipress/.claude/skills/semipress-deploy/SKILL.md`. Mention it, but don't start it unless they ask.
-   A custom domain comes after that and isn't covered yet: say so if asked.
+   A custom domain comes after that: `semipress/.claude/skills/semipress-domain/SKILL.md` (and `semipress-migrate` for moving a Substack archive), if they ask.
 4. Remind them: next time, open Claude Code in this same folder, and ask to
    "start the site and the Studio" or "publish my changes".
