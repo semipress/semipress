@@ -17,6 +17,7 @@ import {
   writeRegistries,
   type PackageInfo,
 } from "./registry.js";
+import { npmCommand } from "../local/npm-command.js";
 import { addSiteEntry, hasSiteEntry, removeSiteEntry } from "./site-entry.js";
 
 const run = promisify(execFile);
@@ -34,7 +35,7 @@ export function npmInstaller(repoRoot: string): Installer {
   return {
     async install(spec) {
       const before = await rootDependencies(repoRoot);
-      await run("npm", ["install", spec], { cwd: repoRoot });
+      { const n = npmCommand(["install", spec]); await run(n.cmd, n.args, { cwd: repoRoot }); }
       const after = await rootDependencies(repoRoot);
       const added = Object.keys(after).filter((name) => !(name in before));
       if (added.length === 1) return added[0];
@@ -43,7 +44,7 @@ export function npmInstaller(repoRoot: string): Installer {
       throw new ConfigError(`Installed ${spec}, but couldn't tell which package it is. Add it with its package name, for example \`semi extension add semipress-ext-hello\`.`);
     },
     async uninstall(pkg) {
-      await run("npm", ["uninstall", pkg], { cwd: repoRoot });
+      { const n = npmCommand(["uninstall", pkg]); await run(n.cmd, n.args, { cwd: repoRoot }); }
     },
   };
 }

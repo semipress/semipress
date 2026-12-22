@@ -6,12 +6,14 @@
 import { execFile } from "node:child_process";
 import fs from "node:fs/promises";
 import path from "node:path";
+import { npmCommand } from "../local/npm-command.js";
 import { ConfigError, NetworkError, UsageError, ValidationError } from "../errors.js";
 
 export type Runner = (cmd: string, args: string[], cwd: string) => Promise<{ code: number; out: string }>;
 
-export const defaultRunner: Runner = (cmd, args, cwd) =>
+export const defaultRunner: Runner = (cmd0, args0, cwd) =>
   new Promise((resolve) => {
+    const { cmd, args } = cmd0 === "npm" ? npmCommand(args0) : { cmd: cmd0, args: args0 };
     execFile(cmd, args, { cwd, maxBuffer: 32 * 1024 * 1024 }, (err, stdout, stderr) => {
       const code = err ? (typeof (err as NodeJS.ErrnoException).code === "number" ? ((err as unknown as { code: number }).code) : 1) : 0;
       resolve({ code, out: `${stdout}${stderr}` });

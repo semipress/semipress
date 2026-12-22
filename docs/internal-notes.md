@@ -273,3 +273,7 @@ Reviewed on 2026-12-15 by the author's session and, independently, by a fresh re
 ### Packaging `@semipress/extension-api` (2026-12-22)
 
 In the repo the package points at its TypeScript source (`exports` is `./src/index.ts`), because every tool here (tsx, Next with `transpilePackages`) runs source. npm needs built JavaScript plus `.d.ts`, so `prepack` runs `scripts/pack-swap.mjs prepare` (build with `tsconfig.build.json`, then rewrite `exports`/`main`/`types` to `dist` and drop `scripts`/`devDependencies`) and `postpack` restores the file; the repo never changes. `test/package.test.ts` packs it, unpacks the tarball as if installed, and checks the file list, the manifest, plain Node import, and TypeScript acceptance and rejection (it uses Node plus `typescript/bin/tsc` so it also runs on Windows). It caught a wrong example in the README (a directive needs `kind` and `email`). Not yet published: see the launch checklist.
+
+### Starting npm on Windows (2026-12-22)
+
+`execFile("npm", ...)` fails on Windows (npm is `npm.cmd`, and Node won't start a `.cmd` without a shell; a shell would run a package name as a command). `cli/src/local/npm-command.ts` returns `node <npm-cli.js> <args>` there (from `npm_execpath`, else beside `node.exe`) and plain `npm` elsewhere; `semi update` (`npm ci`, migrate) and `semi extension add/remove` use it. Found by reading, not by running on Windows. Other child processes are `git`, `gh`, `claude` (native `.exe`) or already handled (`host-vars` quotes through a shell, `open`, `stop`).

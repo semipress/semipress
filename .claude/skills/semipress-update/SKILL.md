@@ -14,7 +14,7 @@ or their keys.
 2. If an update is available, tell them in plain words what's in it (the list is the change
    titles; summarise, don't just paste) and the latest release name if there is one. The titles
    don't reliably say whether the database changes, so also look (read-only):
-   `git diff --stat HEAD..@{u} -- supabase/migrations extensions.json` (from `semipress/`). New
+   `git diff --stat 'HEAD..@{u}' -- supabase/migrations extensions.json` (from `semipress/`; keep the quotes, Windows PowerShell reads a bare `@{u}` as something else). New
    files under `supabase/migrations` mean the database will be changed too; say so and say what
    it means (their tables get a new addition; their writing is never touched). If you can't tell,
    say that plainly. Ask: "Want me to update now?"

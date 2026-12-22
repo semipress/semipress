@@ -19,8 +19,9 @@ Say plainly what each AI feature does and that it uses their own Claude plan.
 
 ## Before you start
 1. Make sure the site and the Studio are running (stage 8 of setup started them). If
-   not, start them from the home folder: site with `cd semipress/web && npm run dev`
-   (background), Studio with `cd semipress && npm run semi -- studio --content-dir ../content`.
+   not, start them from the home folder: from `semipress/` (one command at a time; Windows PowerShell
+   may not accept `&&`): site with `npm run dev -w @semipress/web` (background), Studio with
+   `npm run semi -- studio --content-dir ../content`.
 2. Run `npm run semi -- doctor --content-dir ../content`. If something fails, fix that first.
 3. Open their imported post in the Studio and use it for everything below.
 
