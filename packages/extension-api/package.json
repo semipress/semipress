@@ -1,10 +1,47 @@
 {
   "name": "@semipress/extension-api",
   "version": "0.1.0",
-  "private": true,
   "type": "module",
   "description": "Types and small helpers for writing Semipress extensions. Experimental: API version 1 will change.",
-  "exports": { ".": "./src/index.ts" },
-  "scripts": { "test": "node --import tsx --test test/**/*.test.ts" },
-  "devDependencies": { "tsx": "^4.19.1", "typescript": "^5.6.3" }
+  "license": "MIT",
+  "author": "Astorik Pte Ltd",
+  "homepage": "https://github.com/semipress/semipress#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/semipress/semipress.git",
+    "directory": "packages/extension-api"
+  },
+  "bugs": {
+    "url": "https://github.com/semipress/semipress/issues"
+  },
+  "keywords": [
+    "semipress",
+    "extension",
+    "publishing",
+    "markdown"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "test": "node --import tsx --test test/**/*.test.ts",
+    "prepack": "node scripts/pack-swap.mjs prepare",
+    "postpack": "node scripts/pack-swap.mjs restore"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.1",
+    "typescript": "^5.6.3"
+  }
 }

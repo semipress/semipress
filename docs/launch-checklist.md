@@ -112,7 +112,7 @@ migration, a hosting account, environment variables and a terminal.
 ## Releases
 
 - [ ] Version 0.1.0 tagged, with release notes and a `CHANGELOG.md`
-- [ ] `@semipress/extension-api` published to npm
+- [ ] `@semipress/extension-api` published to npm. The package is ready (built to `dist/`, README, MIT licence, `npm publish --dry-run` clean, checked by installing the packed tarball into a clean folder) and the `@semipress` npm organisation exists. Held until the real-account tests are done (a published version stays on npm for good). On the day: `cd packages/extension-api && npm publish` (needs the npm login with two-factor), then change the "until it is published" sentence in `documentation.md` (Writing an extension) and the roadmap's Extensions note to say `npm install @semipress/extension-api`.
 
 ## Showcase
 

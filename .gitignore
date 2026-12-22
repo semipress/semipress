@@ -11,3 +11,4 @@ studio/playwright-report/
 
 # Netlify command line state
 .netlify/
+dist/
