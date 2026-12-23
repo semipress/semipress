@@ -118,7 +118,7 @@ migration, a hosting account, environment variables and a terminal.
 
 - [ ] A real publication running on Semipress (the "Before a publication
       goes live" list in `roadmap.md`)
-- [ ] Screenshots, or a short demo of writing and publishing a post
+- [x] Screenshots of writing and publishing a post (2026-12-23, in the README, from the real Studio on a throwaway database and the made-up Quiet Desk publication). A short screen recording of the same walk-through exists as a file on Arpit's Mac (`~/Movies/semipress-demo/`), not yet hosted or reviewed
 
 ## Domain
 

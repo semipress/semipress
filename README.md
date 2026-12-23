@@ -14,6 +14,23 @@ subscribe on your site, and posts you bring over can keep their addresses.
 *The Studio, a writing app that runs on your computer: write on the left, see the page
 as readers will on the right.*
 
+### From a first line to a published post
+
+Writing a post, then sending it to your site, in the Studio (the sample publication here is
+made up):
+
+![Writing a post: Markdown on the left, the page as readers will see it on the right](docs/images/studio-write.png)
+
+*Write in plain Markdown on the left. The right side is the page as readers will see it.*
+
+![The Update site dialog listing the one new post it will send](docs/images/studio-update-site.png)
+
+*Update site shows exactly what will change before anything is sent.*
+
+![The Site updated confirmation, with the post now live](docs/images/studio-updated.png)
+
+*Done. The post is live, and your files stay the original.*
+
 ## Why it's built this way
 
 - **You own your writing.** Every post is a file on your computer, with its history
