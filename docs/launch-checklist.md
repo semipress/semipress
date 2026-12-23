@@ -123,4 +123,4 @@ migration, a hosting account, environment variables and a terminal.
 ## Domain
 
 - [x] Domain registered (semipress.ink; semipress.org redirects to it)
-- [ ] Landing page
+- [ ] Landing page: built 2026-12-23 at `/` in `site/` (write, publish, grow; "Set it up with Claude" opens a modal with the copy-and-paste prompt, kept in step with the README by a test; unlisted with `noindex`; the Semitechnicals "See it live" section and a hosted-help price are left out until decided). Still to do: deploy with the docs site
