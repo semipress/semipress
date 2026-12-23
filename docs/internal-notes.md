@@ -13,7 +13,7 @@ content pipeline + schema (2) and the public site (3) are built. The Studio
 (4) edits posts, pages, series and every `site.yml` setting including the
 theme, renames and removes posts (old slugs redirect), makes diagrams from a
 selection with Claude Code, publishes, commits and pushes (see
-[The Studio](../documentation.md#the-studio)); the rich editor is still to come. Of email tooling (6), Copy for
+[The Studio](guide/the-studio.md)); the rich editor is still to come. Of email tooling (6), Copy for
 the newsletter is built, and a Full post copy pastes cleanly into Substack's
 editor (checked 2026-12-08, centred diagram captions included). Readers/comments (5) and launch (7) are not built.
 
@@ -21,7 +21,7 @@ editor (checked 2026-12-08, centred diagram captions included). Readers/comments
 
 ### Content pipeline (`cli/`)
 
-What gets published, and what is checked, is in [`documentation.md`](../documentation.md#what-gets-published). Implementation notes:
+What gets published, and what is checked, is in [How Semipress works](guide/how-it-works.md#what-gets-published). Implementation notes:
 
 - **Validation details** the user docs leave out: `ext` became a reserved slug with extensions, so an existing page whose slug is `ext` must be renamed; `creator_bio`'s old name `bio` is still accepted, but not both; `hero.subheadline`, `nav` (list of `{label, href}`) and `footer` (`copyright` string, `links` list) are optional. Problems raise a `ValidationError` even on a dry run.
 - **Shared helpers** live in `cli/src/sync/shared.ts` (`sha256`, slug checks,
@@ -166,7 +166,7 @@ needs and Supabase normally provides. The migrate tests each create and drop
 their own database on that server. `studio`: 153
 unit tests and 19 Playwright e2e tests (a global setup visits every page
 once first, so a cold dev-server compile can't time out the first test) (see
-[The Studio](../documentation.md#the-studio)). `web`: 64 tests (helpers, data layer and extension routes). The ones that read the database, and the 25 browser specs below, run against `test-stack/`: a throwaway database with a made-up publication published into it, read through PostgREST (`npm run test:stack`, `test:stack:e2e`; see `test-stack/README.md`). Without it those tests skip, so never point them at a real project. `packages/extension-api`: 6 and `packages/example-extension`: 3 unit tests (`npm test -w @semipress/extension-api`). `web` e2e: 25 Playwright
+[The Studio](guide/the-studio.md)). `web`: 64 tests (helpers, data layer and extension routes). The ones that read the database, and the 25 browser specs below, run against `test-stack/`: a throwaway database with a made-up publication published into it, read through PostgREST (`npm run test:stack`, `test:stack:e2e`; see `test-stack/README.md`). Without it those tests skip, so never point them at a real project. `packages/extension-api`: 6 and `packages/example-extension`: 3 unit tests (`npm test -w @semipress/extension-api`). `web` e2e: 25 Playwright
 specs (post, homepage, series, generic page, navbar, footer, subscribe forms,
 active nav, titles, asset loading, Contents position, Share
 behaviour/placement, no sideways scroll on phones). Playwright reuses whatever is already listening on port 3000,
@@ -285,3 +285,5 @@ In the repo the package points at its TypeScript source (`exports` is `./src/ind
 ### The site (`site/`, 2026-12-23)
 
 semipress.ink: an Astro 7 + Starlight project, landing page at `/` (a placeholder for now) and docs at `/docs`. Deliberately **not** in the root `workspaces`, with its own `package-lock.json`, so a writer's `npm ci` never installs Astro, and its Node requirement (22.23.4+) doesn't touch the setup's 22.9 minimum. Docs pages are generated from the repo's `docs/*.md` by `site/scripts/sync-docs.mjs` (`convert.mjs` adds frontmatter with `slug: docs/<name>`, drops the file's H1, rewrites links between pages to `/docs/<name>/` and other repo files to GitHub; code is left alone; tested in `site/test`). Output goes to `src/content/docs/docs/generated/` (gitignored). Styling reuses the Studio's palette and the serif-for-headings convention. All pages carry `noindex` until launch. CI job `site` runs `npm ci`, the tests and the build. Built output checked by hand: five pages, no broken internal links, search index built by Pagefind.
+
+**Slice 2 (2026-12-23): the guide.** The old `documentation.md` (1,507 lines) is now `docs/guide/*.md`, 13 pages, listed in `site/scripts/convert.mjs` (`PAGES`) and the sidebar in `site/astro.config.mjs`; `documentation.md` is only the map. Page links are relative paths (`site-settings-and-theme.md#theme`, `../getting-started.md`), which read right on GitHub, and the site converter resolves them against each page's folder (pages on the site, anything else to GitHub). `npm run check-links` (CI, after the build) checks every internal link and `#heading` on the built pages. When you add or change a feature, update the matching page in `docs/guide/`; to add a page, create it and add it to `PAGES` and the sidebar.

@@ -54,3 +54,43 @@ test("every page on the site has a source file name, a slug and a title", () => 
   for (const p of PAGES) assert.ok(p.src && p.slug && p.title && p.description, JSON.stringify(p));
   assert.equal(new Set(PAGES.map((p) => p.slug)).size, PAGES.length);
 });
+
+// Guide pages live in docs/guide/ and link to each other and to the rest of the repo by relative path.
+const guide = { src: "docs/guide/the-studio.md", slug: "the-studio", path: "guide/the-studio", title: "The Studio", description: "The local app." };
+
+test("a guide page's URL and slug come from its path", () => {
+  const out = convertDoc("# The Studio\n", guide);
+  assert.match(out, /\nslug: docs\/guide\/the-studio\n/);
+});
+
+test("a guide page links to a sibling guide page", () => {
+  const out = convertDoc("See [Theme](site-settings-and-theme.md#theme).\n", guide);
+  assert.match(out, /\]\(\/docs\/guide\/site-settings-and-theme\/#theme\)/);
+});
+
+test("a guide page links up to a start page", () => {
+  const out = convertDoc("See [Getting started](../getting-started.md#putting-the-site-online).\n", guide);
+  assert.match(out, /\]\(\/docs\/getting-started\/#putting-the-site-online\)/);
+});
+
+test("a start page links down to a guide page", () => {
+  const out = convertDoc("See [the Studio](guide/the-studio.md).\n", page);
+  assert.match(out, /\]\(\/docs\/guide\/the-studio\/\)/);
+});
+
+test("a guide page's links to repo files go to GitHub", () => {
+  const out = convertDoc("[a](../../roadmap.md) [b](../../docs/internal-notes.md#x) [c](../../cli/.env.example)\n", guide);
+  assert.match(out, /\]\(https:\/\/github\.com\/semipress\/semipress\/blob\/main\/roadmap\.md\)/);
+  assert.match(out, /\]\(https:\/\/github\.com\/semipress\/semipress\/blob\/main\/docs\/internal-notes\.md#x\)/);
+  assert.match(out, /\]\(https:\/\/github\.com\/semipress\/semipress\/blob\/main\/cli\/\.env\.example\)/);
+});
+
+test("a page's own section links inside a long guide page stay as they are", () => {
+  assert.match(convertDoc("[x](#renaming-and-removing)\n", guide), /\]\(#renaming-and-removing\)/);
+});
+
+test("a link whose text is code still gets its address fixed", () => {
+  const out = convertDoc("See [`roadmap.md`](../roadmap.md) and [`x` and more](getting-started.md).\n", page);
+  assert.match(out, /\]\(https:\/\/github\.com\/semipress\/semipress\/blob\/main\/roadmap\.md\)/);
+  assert.match(out, /\]\(\/docs\/getting-started\/\)/);
+});

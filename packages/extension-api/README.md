@@ -34,7 +34,7 @@ The types mention `Request` and `Response`, so a project using them needs the `D
 library or Node's types, as any Next.js project has.
 
 Everything else is in the guide, under "Writing an extension":
-<https://github.com/semipress/semipress/blob/main/documentation.md#writing-an-extension>.
+<https://github.com/semipress/semipress/blob/main/docs/guide/writing-an-extension.md>.
 The easiest way to start is to ask your coding agent to build one against that guide.
 
 MIT licence. An open-source project by Astorik Pte Ltd.

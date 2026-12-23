@@ -88,7 +88,7 @@ migration, a hosting account, environment variables and a terminal.
       content folder, the first post (the setup and deploy skills hold the
       steps; this is the same for a reader of the docs site, with no agent)
 - [x] Moving from Substack (written as `docs/moving-from-substack.md`, 2026-12-22): domain, slugs, redirects, keeping the newsletter
-- [ ] Docs site on the Semipress domain: slice 1 built 2026-12-23 in `site/` (Astro Starlight, landing at `/`, docs at `/docs`, Getting started and Moving from Substack, builds in CI, unlisted with `noindex`). Not deployed. Still to do: deploy on Netlify (base directory `site`) and point semipress.ink at it, split `documentation.md` into guides, generated reference pages (schema, commands, extension API), search tuning, `llms.txt` and Markdown copies of every page, the real landing page
+- [ ] Docs site on the Semipress domain: slice 1 built 2026-12-23 in `site/` (Astro Starlight, landing at `/`, docs at `/docs`, Getting started and Moving from Substack, builds in CI, unlisted with `noindex`). Slice 2 (2026-12-23): `documentation.md` split into 13 pages in `docs/guide/` (it is now the map of them), on the site under /docs/guide, with a built-site link check in CI. Not deployed. Still to do: deploy on Netlify (base directory `site`) and point semipress.ink at it, generated reference pages (schema, commands, extension API), search tuning, `llms.txt` and Markdown copies of every page, the real landing page
 
 ## Setup friction
 

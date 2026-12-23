@@ -133,8 +133,8 @@ shop, without growing the core. The full guide to using Semipress is
 
 ## For developers and contributors
 
-- [`documentation.md`](documentation.md) has the full reference, including
-  [setting up by hand](documentation.md#setting-up-by-hand) without Claude.
+- [`documentation.md`](documentation.md) is the map of the full guide (the pages are in `docs/guide/`), including
+  [setting up by hand](docs/guide/setting-up-by-hand.md) without Claude.
 - [`CLAUDE.md`](CLAUDE.md) holds the rules every publication shares (non-negotiables,
   stack, the content folder).
 - [`docs/internal-notes.md`](docs/internal-notes.md) explains how the parts are built

@@ -13,6 +13,8 @@ fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(out, { recursive: true });
 for (const page of PAGES) {
   const text = fs.readFileSync(path.join(repo, page.src), "utf8");
-  fs.writeFileSync(path.join(out, `${page.slug}.md`), convertDoc(text, page));
+  const file = path.join(out, `${page.path ?? page.slug}.md`);
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, convertDoc(text, page));
 }
 console.log(`Synced ${PAGES.length} docs pages.`);

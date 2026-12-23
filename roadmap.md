@@ -228,7 +228,7 @@ the migration state anyway.
 
 - **Redirects: the list shipped (2026-12-22); the Studio editor didn't.** Substack's
   common addresses are covered by `previous_site_url`, and `redirects` in
-  `site.yml` covers the rest (documentation.md, *Your own redirects list*). Still to do:
+  `site.yml` covers the rest (`docs/guide/publishing-and-addresses.md`, *Your own redirects list*). Still to do:
   a Site-tab editor for the list (it's edited in `site.yml` today, like `extensions`),
   and, for a publication that changes domain, nothing here can help: requests for the
   old addresses never reach Semipress and have to be redirected on the old platform,
@@ -265,8 +265,8 @@ it. (sitemap.xml and robots.txt shipped 2026-12-08.)
   but does nothing yet (the post stays off the site). Cheapest version: the
   site treats a scheduled post as published once its date has passed, so it
   appears within the usual five-minute refresh, with no extra service. Until
-  then `publish_at` only overrides the date shown (see documentation.md,
-  *Status and publish date*), and the Studio hides Scheduled.
+  then `publish_at` only overrides the date shown (see
+  `docs/guide/publishing-and-addresses.md`, *Status and publish date*), and the Studio hides Scheduled.
 
 - **Richer footer.** Today it is a copyright line plus a row of links from
   `site.yml`. Later: social links, an RSS link to `/feed`, and a
@@ -323,8 +323,8 @@ Copy for the newsletter, renaming and removing posts, pages and series (one
 - **Rich editor (Tiptap).** The round-trip spike collapsed `:::prompt` blocks
   onto one line, so it needs custom nodes for the directives first.
 - **Approve testimonials** (Phase 5, once readers can submit them) and
-  **import a Google Doc** into a post (see documentation.md's writing
-  workflow).
+  **import a Google Doc** into a post (see
+  `docs/guide/writing-workflow.md`).
 
 - **Rewrite site.yml links when a page is renamed.** Renaming a page leaves
   nav and footer links on the old address, which redirects; the Studio could

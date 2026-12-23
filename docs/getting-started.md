@@ -145,7 +145,7 @@ domain"** to Claude.
 ## Without an agent
 
 It's possible to set Semipress up by hand, but it's not the intended way. The
-[full guide](../documentation.md#setting-up-by-hand) has the steps.
+[full guide](guide/setting-up-by-hand.md) has the steps.
 
 ## If something goes wrong
 
@@ -161,5 +161,5 @@ It's possible to set Semipress up by hand, but it's not the intended way. The
 ## Where to go next
 
 - [Moving from Substack](moving-from-substack.md), if you're bringing a publication over.
-- The [full guide](../documentation.md), for everything Semipress can do.
+- [How Semipress works](guide/how-it-works.md) and the rest of the guide, for everything Semipress can do.
 - The [roadmap](../roadmap.md), for what's planned and what isn't built yet.

@@ -2,7 +2,7 @@
 
 Thanks for your interest. Semipress is a small publishing tool, so
 the bar for changes is "does this keep it lightweight?". Read `CLAUDE.md` for the
-rules that apply to any publication built on it, `documentation.md` for what Semipress
+rules that apply to any publication built on it, `docs/guide/` (mapped by `documentation.md`) for what Semipress
 does and how to use it, and `docs/internal-notes.md` for how the pieces are built and how
 to run the tests.
 

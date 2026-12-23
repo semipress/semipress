@@ -12,7 +12,20 @@ Semipress is a publishing tool for writers. You write in plain files on your own
 - [Getting started](/docs/getting-started/): from nothing to your own site running on your computer, then online.
 - [Moving from Substack](/docs/moving-from-substack/): bring your posts, your links and your own domain over.
 
-## More
+## Using Semipress
 
-- The [full guide](https://github.com/semipress/semipress/blob/main/documentation.md) covers everything Semipress can do. It is moving onto this site, page by page.
+- [How Semipress works](/docs/guide/how-it-works/): what it does today, what gets published and what the public site is.
+- [Guided setup and the skills](/docs/guide/guided-setup/) and [Setting up by hand](/docs/guide/setting-up-by-hand/).
+- [The Studio](/docs/guide/the-studio/), [Site settings and theme](/docs/guide/site-settings-and-theme/), [From a Google Doc to a post](/docs/guide/writing-workflow/) and [Diagrams](/docs/guide/diagrams/).
+
+## Commands and publishing
+
+- [The semi command](/docs/guide/the-semi-command/), [Dates, addresses and search](/docs/guide/publishing-and-addresses/) and [migrate, update, import and doctor](/docs/guide/more-commands/).
+
+## Extensions
+
+- [Using extensions](/docs/guide/using-extensions/), [Writing an extension](/docs/guide/writing-an-extension/) and [Email](/docs/guide/email/).
+
+## Also
+
 - The [roadmap](https://github.com/semipress/semipress/blob/main/roadmap.md) lists what is planned and what isn't built yet.
