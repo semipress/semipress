@@ -4,9 +4,9 @@
 const prompt = `I'm a writer, not a developer, and I want to set up Semipress, an open-source publishing tool, on my computer. This folder is empty and is where everything will live. Download Semipress from https://github.com/semipress/semipress.git into a folder called \`semipress\` here (if Git isn't installed, tell me how to install it). Then read \`semipress/.claude/skills/semipress-setup/SKILL.md\` and follow it with me, one step at a time, in plain language. Never ask me to type or paste a password or key into this chat: I'll put those in a file myself.`;
 const github = "https://github.com/semipress/semipress";
 const stages = [
-  { n: "Write", state: "Built in", title: "Write in files you own, in a Studio that saves you the busywork.", body: "Posts are plain Markdown files on your computer, with every change kept in Git. The Studio shows the page as readers will see it, makes diagrams from text you select, suggests search descriptions, and prepares a post to paste into your newsletter. Series and pages give a body of work a shape; books are next." },
-  { n: "Publish", state: "Built in", title: "Publish to your own site, database and domain.", body: "One button, Update site, sends a copy to a database in your own account and your own website. Nothing flows back, so your files stay the original. Renamed posts keep their old links, and the site is fast, searchable and open to search engines." },
-  { n: "Grow", state: "Started", title: "Grow an audience that belongs to you.", body: "Today, a signup box on your site hands readers to the newsletter provider you already use. Next: sending newsletters from your own site, comments and reactions stored in your own database, testimonials and sponsorships, and promotion posts written alongside each article. Each one arrives as an extension you choose." },
+  { n: "Write", state: "Built in", title: "Write in files you own.", body: "Plain Markdown on your computer, with every change kept in Git. The Studio shows the page as readers will see it.", img: "/shots/diagram.png", alt: "The Studio's preview of a post with a diagram and a prompt box" },
+  { n: "Publish", state: "Built in", title: "Publish to your own site.", body: "One button sends a copy to your own database and website. Nothing flows back, so your files stay the original.", img: "/shots/update-site.png", alt: "The Studio's Update site screen listing the changes about to go live" },
+  { n: "Grow", state: "Started", title: "Grow an audience that is yours.", body: "A signup box hands readers to your newsletter provider today. Comments, newsletters from your own site and promotion are next." },
 ];
 ---
 <!doctype html>
@@ -59,40 +59,76 @@ const stages = [
           {stages.map((s) => (
             <article>
               <div class="stagehead"><span class="stagename">{s.n}</span><span class="tag">{s.state}</span></div>
+              {s.img ? (
+                <div class={"thumb fit"}><img src={s.img} alt={s.alt} loading="lazy" /></div>
+              ) : (
+                <div class="thumb mock" aria-label="Illustration of a signup box, with planned comments and newsletters beside it">
+                  <div class="signup"><span class="field">you@example.com</span><span class="sub">Subscribe</span></div>
+                  <div class="planned"><span class="tag">Planned</span>
+                    <div class="bubble"><i></i><span>Comments and reactions, stored in your database</span></div>
+                    <div class="bubble"><i></i><span>Newsletters sent from your own site</span></div>
+                    <div class="bubble"><i></i><span>Promotion posts drafted beside each article</span></div>
+                  </div>
+                </div>
+              )}
               <h3>{s.title}</h3>
               <p>{s.body}</p>
             </article>
           ))}
         </div>
-        <div class="flow" aria-label="How your files become your site">
-          <div class="box"><b>Your files</b><span>Markdown on your computer</span></div>
-          <span class="arrow">Update site →</span>
-          <div class="box"><b>Your database</b><span>A Supabase project you own</span></div>
-          <span class="arrow">site reads →</span>
-          <div class="box"><b>Your site</b><span>On your domain</span></div>
-        </div>
       </section>
 
       <section>
         <h2>Where platforms stop</h2>
-        <p class="big">Platforms are built for the average post. Serious writing needs more.</p>
-        <div class="three">
-          <div><h4>A flat feed, and nothing more.</h4><p>No real series, no way to shape a body of work a reader can follow, and no book.</p></div>
-          <div><h4>Your readers' conversations aren't yours.</h4><p>Comments and reactions live on the platform. Switch, and they stay behind.</p></div>
-          <div><h4>Hours go to the gaps.</h4><p>Copying between tools, reformatting for the newsletter, drawing diagrams elsewhere, rewriting descriptions for search.</p></div>
+        <p class="big">Platforms are built for the average post.</p>
+        <div class="three icons">
+          <div>
+            <svg viewBox="0 0 160 80" role="img" aria-label="A flat feed of posts, against a series with order"><g fill="none" stroke-width="2"><g stroke="#b9b6ae"><rect x="6" y="6" width="56" height="12" rx="3"/><rect x="6" y="24" width="56" height="12" rx="3"/><rect x="6" y="42" width="56" height="12" rx="3"/><rect x="6" y="60" width="56" height="12" rx="3"/></g><path d="M78 40h18" stroke="#8a4b14" stroke-dasharray="3 3"/><g stroke="#00576c"><rect x="104" y="6" width="50" height="14" rx="3" fill="#e6eef0"/><rect x="104" y="30" width="50" height="14" rx="3" fill="#e6eef0"/><rect x="104" y="54" width="50" height="14" rx="3" fill="#e6eef0"/><path d="M129 20v10M129 44v10"/></g></g></svg>
+            <h4>A flat feed, and nothing more.</h4><p>No real series, no book. Semipress gives your work an order readers can follow.</p>
+          </div>
+          <div>
+            <svg viewBox="0 0 160 80" role="img" aria-label="Comments that stay on the platform if you leave"><g fill="none" stroke-width="2"><rect x="8" y="8" width="64" height="40" rx="8" stroke="#b9b6ae"/><path d="M24 48l-6 14 18-14" stroke="#b9b6ae"/><path d="M80 28h22" stroke="#8a4b14" stroke-dasharray="3 3"/><rect x="88" y="34" width="64" height="40" rx="8" stroke="#00576c" fill="#e6eef0"/><path d="M136 74l6 4-2-4" stroke="#00576c"/></g></svg>
+            <h4>Your readers' conversations aren't yours.</h4><p>On a platform they stay behind if you leave. Here they will live in your database.</p>
+          </div>
+          <div>
+            <svg viewBox="0 0 160 80" role="img" aria-label="Copying between tools, against one tool"><g fill="none" stroke-width="2"><g stroke="#b9b6ae"><rect x="6" y="10" width="34" height="24" rx="4"/><rect x="50" y="46" width="34" height="24" rx="4"/><path d="M40 22h20v24M72 46V22h12" stroke-dasharray="3 3"/></g><path d="M96 40h16" stroke="#8a4b14" stroke-dasharray="3 3"/><rect x="120" y="22" width="34" height="36" rx="4" stroke="#00576c" fill="#e6eef0"/></g></svg>
+            <h4>Hours go to the gaps.</h4><p>Copying, reformatting, drawing diagrams elsewhere. The Studio does it in one place.</p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Less busywork</h2>
+        <p class="big">The Studio does the copying, formatting and drawing.</p>
+        <div class="feature">
+          <div class="shotcard"><img src="/shots/diagram.png" alt="A post in the Studio showing a diagram in the writer's colours" loading="lazy" /></div>
+          <div class="ftext"><h3>Diagrams from your own text</h3><p>Select a passage and Claude drafts a diagram in your colours and fonts. You keep, change or discard it.</p></div>
+        </div>
+        <div class="feature flip">
+          <div class="shotcard"><img src="/shots/metadata.png" alt="The Studio's Details tab with a Suggest metadata button above the title and subtitle fields" loading="lazy" /></div>
+          <div class="ftext"><h3>Search text, suggested</h3><p>Suggest metadata drafts a description, summary and topics from the post. Nothing is saved until you choose.</p></div>
+        </div>
+        <div class="feature">
+          <div class="shotcard slim"><img src="/shots/toolbar.png" alt="The Studio's toolbar with a Copy for newsletter button" loading="lazy" /></div>
+          <div class="ftext"><h3>Copy for the newsletter</h3><p>One click prepares the post to paste cleanly into Substack, Beehiiv or another editor. No reformatting, no broken images.</p></div>
+        </div>
+        <div class="feature flip">
+          <div class="shotcard flow2" aria-label="Substack archive becomes files on your computer, with links kept">
+            <div class="box"><b>Your archive</b><span>Substack, or any public page</span></div><span class="arrow">import →</span><div class="box"><b>Your files</b><span>Pictures, dates and links kept</span></div>
+          </div>
+          <div class="ftext"><h3>Import instead of retyping</h3><p>Bring a whole Substack archive, or one post from WordPress, Beehiiv or any public page. <a href="/docs/moving-from-substack/">How moving over works</a></p></div>
         </div>
       </section>
 
       <section>
         <h2>Make it yours</h2>
         <p class="big">Enough out of the box. Extensible as far as you want to go.</p>
-        <ul class="rows">
-          <li><div><b>Enough out of the box</b><p>Series, pages, themes, a signup box, feeds, search descriptions and redirects all work from day one.</p></div><span>Ready on day one</span></li>
-          <li><div><b>Extensions for the rest</b><p>A feature that isn't in the core ships as an extension you turn on in your site's settings, each with its own plain-language guide.</p></div><span>Early, and growing</span></li>
-          <li><div><b>Built with your coding agent</b><p>Describe what you want and Claude Code builds an extension for you, against a documented interface, without touching the core.</p></div><span>Your own features</span></li>
-          <li><div><b>Open source, so nothing is off limits</b><p>The code is yours to read and change, under the MIT licence. Your design, menu, footer and homepage change without touching code.</p></div><span>No lock-in</span></li>
-          <li><div><b>On the way as extensions</b><p>Comments, testimonials, sponsorships, paid video and newsletters sent from your own site.</p></div><span class="tag">Planned</span></li>
-        </ul>
+        <div class="shotcard wide"><img src="/shots/site-settings.png" alt="The Studio's Site tab: settings on the left and a live preview of the site's home page on the right" loading="lazy" /></div>
+        <p class="caption">Site settings with a live preview. Fonts, colours, menu and footer change without touching code.</p>
+        <div class="chips">
+          <span>Series and pages</span><span>Signup box</span><span>Feed and sitemap</span><span>Redirects</span><span>Your own domain</span><span>Extensions you turn on</span><span>Extensions Claude builds for you</span><span>Open source (MIT)</span>
+        </div>
+        <p class="more">Coming as extensions: comments, testimonials, sponsorships, paid video and newsletters sent from your own site. <a href="/docs/guide/using-extensions/">How extensions work</a></p>
       </section>
 
       <section id="moving">
@@ -100,16 +136,15 @@ const stages = [
         <div class="split">
           <div>
             <p class="big">Bring your archive. Keep your links.</p>
-            <p>Semipress imports your posts with their pictures and dates, and rewrites the links between them so they still work. You keep publishing while you move, and nothing about your newsletter has to change on the day you do.</p>
+            <p>You keep publishing while you move, and your newsletter doesn't change on the day you do. <a href="/docs/moving-from-substack/">Moving from Substack, step by step</a></p>
           </div>
           <div class="facts">
-            <p><b>Substack:</b> import the whole archive at once, then load Substack's export for exact dates, drafts and paid posts. <span class="tag">Deepest support</span></p>
-            <p><b>Paid posts</b> arrive as drafts, marked Paid, and can't be published by accident.</p>
-            <p><b>WordPress, Beehiiv and others:</b> bring posts over one at a time from any public page.</p>
-            <p><b>Your domain:</b> if you keep it, old links keep working, and a built-in check tells you what a visitor will see before you switch.</p>
+            <p><b>Substack:</b> the whole archive at once, then its export for exact dates, drafts and paid posts. <span class="tag">Deepest support</span></p>
+            <p><b>Paid posts</b> arrive as drafts and can't be published by accident.</p>
+            <p><b>WordPress, Beehiiv, others:</b> one post at a time from any public page.</p>
+            <p><b>Your domain:</b> keep it and old links keep working.</p>
           </div>
         </div>
-        <p class="more"><a href="/docs/moving-from-substack/">Moving from Substack, step by step</a></p>
       </section>
 
       <section id="ai">
@@ -280,6 +315,22 @@ const stages = [
       .stagehead { display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; padding-bottom:8px; border-bottom:2px solid var(--accent); }
       .stagename { font-size:26px; font-weight:700; color:var(--accent); }
       h3 { margin:0 0 8px; font-size:19px; line-height:1.3; font-weight:600; }
+      .thumb { margin:0 0 14px; height:250px; border:1px solid rgba(26,26,26,.12); border-radius:10px; overflow:hidden; background:#fff; box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 20px rgba(0,0,0,.05); }
+      .thumb img { display:block; width:100%; height:100%; object-fit:cover; object-position:top left; } .thumb.fit { background:#f4f2ee; } .thumb.fit img { object-fit:contain; object-position:center; }
+      .thumb.mock { padding:16px; display:flex; flex-direction:column; gap:14px; background:#fff; }
+      .signup { display:flex; gap:8px; } .signup .field { flex:1; border:1px solid rgba(26,26,26,.2); border-radius:6px; padding:8px 10px; font-size:13px; color:#9a9a9a; }
+      .signup .sub { background:#1a1a1a; color:#fff; border-radius:6px; padding:8px 12px; font-size:13px; font-weight:500; }
+      .planned { border:1.5px dashed rgba(26,26,26,.25); border-radius:8px; padding:12px; display:flex; flex-direction:column; gap:8px; align-items:flex-start; }
+      .bubble { display:flex; align-items:center; gap:8px; font-size:13px; color:var(--body); } .bubble i { width:8px; height:8px; border-radius:50%; background:var(--accent); flex:none; }
+      .icons svg { width:100%; max-width:200px; height:auto; display:block; margin:0 0 12px; }
+      .feature { display:flex; align-items:center; gap:40px; padding:20px 0; border-bottom:1px solid rgba(26,26,26,.08); } .feature.flip { flex-direction:row-reverse; }
+      .shotcard { flex:1 1 55%; min-width:0; border:1px solid rgba(26,26,26,.12); border-radius:12px; overflow:hidden; background:#fff; box-shadow:0 1px 2px rgba(0,0,0,.04),0 10px 26px rgba(0,0,0,.06); }
+      .shotcard img { display:block; width:100%; height:auto; } .shotcard.slim { padding:18px; background:#f4f2ee; } .shotcard.slim img { border:1px solid rgba(26,26,26,.1); border-radius:6px; background:#fff; }
+      .shotcard.wide { max-width:860px; margin:0 auto; }
+      .flow2 { display:flex; align-items:center; justify-content:center; gap:12px; padding:28px 16px; flex-wrap:wrap; background:#fff; }
+      .ftext { flex:1 1 38%; min-width:0; } .ftext h3 { font-size:24px; } .ftext p { margin:0; font-size:16px; color:var(--body); }
+      .chips { margin:24px 0 0; display:flex; flex-wrap:wrap; gap:8px; justify-content:center; }
+      .chips span { border:1px solid rgba(26,26,26,.2); border-radius:999px; padding:6px 14px; font-size:14px; background:#fff; }
       .stages p, .three p, .faq p, .rows p { margin:0; font-size:15px; color:var(--body); }
       .tag { border:1px solid rgba(26,26,26,.25); border-radius:4px; padding:1px 6px; font-size:11px; font-weight:500; letter-spacing:.04em; text-transform:uppercase; color:var(--muted); white-space:nowrap; }
       .flow { margin-top:36px; display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:12px; padding:28px; border:1px solid rgba(26,26,26,.12); border-radius:12px; background:#fff; }
@@ -333,6 +384,7 @@ const stages = [
       footer > div { max-width:1080px; margin:0 auto; display:flex; flex-wrap:wrap; justify-content:space-between; gap:16px; font-size:13px; color:var(--muted); }
       footer .links { display:flex; gap:20px; } footer a { color:var(--muted); }
       @media (max-width: 800px) {
+        .feature, .feature.flip { flex-direction:column; align-items:stretch; gap:16px; } .thumb { height:auto; } .thumb img { height:auto; }
         h1 { font-size:40px; } .big { font-size:28px; } .stages, .three, .faq { grid-template-columns:1fr; }
         .nav { padding:8px 20px; } main { padding:0 20px; } .rows li { flex-direction:column; gap:4px; }
         .finalhead { font-size:30px; }
