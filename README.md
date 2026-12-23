@@ -79,10 +79,12 @@ and it's yours) and [Claude Code](https://claude.com/claude-code).
    in your **home folder** (the one named after you in Finder's sidebar), not in
    Documents or Desktop: those are often synced to iCloud, which doesn't suit a
    folder full of software. Everything for your publication will live in it.
-2. Open Claude Code in that folder. In Terminal (Cmd+Space, type "Terminal"), type
-   `cd ~/"The Quiet Desk"` (with your folder's name, in quotes), press Enter, then
-   type `claude` and press Enter. If you use Claude Code inside an editor such as
-   VS Code, open the folder there instead (File, then Open Folder).
+2. Open Claude Code in that folder. The easiest way is the Claude app: open it, click
+   **Code**, choose **Local**, then **Open folder…** and pick your empty folder.
+   Or, in Terminal (Cmd+Space, type "Terminal"), type `cd ~/"The Quiet Desk"` (with
+   your folder's name, in quotes), press Enter, then type `claude` and press Enter.
+   If you use Claude Code inside an editor such as VS Code, open the folder there
+   instead (File, then Open Folder).
 3. Paste this and press Enter:
 
 > I'm a writer, not a developer, and I want to set up Semipress, an open-source

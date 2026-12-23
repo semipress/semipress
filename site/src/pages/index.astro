@@ -173,18 +173,43 @@ const stages = [
     <dialog id="setup" aria-labelledby="setup-title">
       <form method="dialog"><button class="x" aria-label="Close">×</button></form>
       <h3 id="setup-title">Set it up with Claude</h3>
-      <p>Semipress is set up by Claude Code, the coding agent from Anthropic, working on your computer. You give it one message, and it walks you through the rest.</p>
-      <ol>
-        <li><b>Copy the prompt below.</b></li>
-        <li><b>Open Claude Code in an empty folder</b> on your computer. In a terminal, go to the folder and type <code>claude</code>. In an editor such as VS Code, open the folder there.</li>
-        <li><b>Paste the prompt and press Enter.</b> Claude takes it from there, one step at a time, in plain language.</li>
-      </ol>
-      <div class="prompt small"><p class="prompt-text">{prompt}</p></div>
-      <div class="dialog-actions">
-        <button type="button" class="copy" data-copy>Copy the prompt</button>
-        <span class="copied" role="status" aria-live="polite"></span>
+
+      <div data-view="choose">
+        <p>Semipress is set up by Claude Code, an assistant from Anthropic that works on your computer. You give it one message and it walks you through the rest, in plain words. You've never used it before? That's fine: this guide takes you through every click.</p>
+        <p class="ask"><b>Where would you like to use Claude Code?</b></p>
+        <div class="choices">
+          <button type="button" class="choice" data-pick="app"><b>In the Claude app</b><span>The easiest way. No terminal, no typing commands. Recommended if you're not sure.</span></button>
+          <button type="button" class="choice" data-pick="terminal"><b>In a terminal</b><span>For people who already use one, or prefer to. Mac Terminal or Windows PowerShell.</span></button>
+        </div>
+        <p class="more">You need a Claude plan that includes Claude Code, and a Mac or a Windows PC.</p>
       </div>
-      <p class="more">Nothing goes on the internet until you say so, and you type your own keys into a file yourself. New to Claude Code? <a href="/docs/getting-started/">The getting-started guide</a> covers everything you need.</p>
+
+      <div data-view="app" hidden>
+        <button type="button" class="back" data-back>← Choose again</button>
+        <p class="path">In the Claude app</p>
+        <ol class="steps">
+          <li><b>Get the Claude app and sign in.</b> Download it from <a href="https://claude.com/download">claude.com/download</a>, install it, open it and sign in. Claude Code is built into the app, so there's nothing else to install.</li>
+          <li><b>Make an empty folder for your publication.</b> Name it after your publication, for example <code>The Quiet Desk</code>, and put it in your <b>home folder</b> (the one named after you), not in Documents or Desktop. Everything for your publication will live in it.</li>
+          <li><b>Open the Code tab and choose your folder.</b> In the Claude app, click <b>Code</b>. Below the message box, choose <b>Local</b>, then choose the folder button, pick <b>Open folder…</b> and select the empty folder you just made.</li>
+          <li><b>Copy the prompt.</b> <button type="button" class="copy" data-copy>Copy the prompt</button> <span class="copied" role="status" aria-live="polite"></span><div class="prompt small"><p class="prompt-text">{prompt}</p></div></li>
+          <li><b>Paste it into the message box and press Enter.</b> Claude takes it from there, one step at a time. Say yes if your computer asks whether Claude may make changes: it's installing the tools your site needs.</li>
+        </ol>
+      </div>
+
+      <div data-view="terminal" hidden>
+        <button type="button" class="back" data-back>← Choose again</button>
+        <p class="path">In a terminal</p>
+        <ol class="steps">
+          <li><b>Install Claude Code and sign in.</b> Follow the <a href="https://code.claude.com/docs/en/quickstart">official quickstart</a> for your computer. When it works, typing <code>claude</code> in a terminal opens Claude Code and asks you to sign in.</li>
+          <li><b>Make an empty folder for your publication.</b> Name it after your publication, for example <code>The Quiet Desk</code>, and put it in your <b>home folder</b> (the one named after you), not in Documents or Desktop.</li>
+          <li><b>Open a terminal in that folder.</b> <i>Mac:</i> press Cmd+Space, type Terminal, press Enter, then type <code>cd ~/"The Quiet Desk"</code> (your folder's name, in quotes) and press Enter. <i>Windows:</i> open the Start menu, type PowerShell, press Enter, then type <code>cd "$HOME\The Quiet Desk"</code> and press Enter.</li>
+          <li><b>Start Claude Code.</b> Type <code>claude</code> and press Enter. A VS Code user can instead open the folder in VS Code and start Claude Code there.</li>
+          <li><b>Copy the prompt.</b> <button type="button" class="copy" data-copy>Copy the prompt</button> <span class="copied" role="status" aria-live="polite"></span><div class="prompt small"><p class="prompt-text">{prompt}</p></div></li>
+          <li><b>Paste it and press Enter.</b> Claude takes it from there, one step at a time. Say yes if your computer asks whether Claude may make changes: it's installing the tools your site needs.</li>
+        </ol>
+      </div>
+
+      <p class="foot">Nothing goes on the internet until you say so, and you type your own keys into a file yourself. If you stop halfway, open Claude Code in the same folder and say "continue setting up Semipress". More detail: <a href="/docs/getting-started/">the getting-started guide</a>.</p>
     </dialog>
 
     <script is:inline>
@@ -203,7 +228,7 @@ const stages = [
         }
       }
       document.querySelectorAll("[data-copy]").forEach((b) =>
-        b.addEventListener("click", () => copyPrompt(b.closest("dialog, .prompt-wrap"))));
+        b.addEventListener("click", () => copyPrompt(b.closest("li, .prompt-wrap"))));
       // Without JavaScript these links still jump to the section further down.
       document.querySelectorAll("[data-setup]").forEach((a) =>
         a.addEventListener("click", (e) => {
@@ -211,6 +236,13 @@ const stages = [
           e.preventDefault();
           dialog.showModal();
         }));
+      function show(view) {
+        dialog.querySelectorAll("[data-view]").forEach((v) => { v.hidden = v.dataset.view !== view; });
+        dialog.scrollTop = 0;
+      }
+      dialog.querySelectorAll("[data-pick]").forEach((b) => b.addEventListener("click", () => show(b.dataset.pick)));
+      dialog.querySelectorAll("[data-back]").forEach((b) => b.addEventListener("click", () => show("choose")));
+      dialog.addEventListener("close", () => show("choose"));
       dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });
     </script>
 
@@ -277,8 +309,23 @@ const stages = [
       dialog ol { margin:16px 0; padding-left:22px; display:grid; gap:8px; } dialog li b { color:var(--ink); }
       dialog code { background:rgba(26,26,26,.07); border-radius:4px; padding:1px 5px; font-size:13px; }
       dialog .x { position:absolute; top:12px; right:14px; border:0; background:none; font-size:26px; line-height:1; color:var(--muted); cursor:pointer; }
+      dialog[hidden], [data-view][hidden] { display:none; }
+      dialog { max-height:calc(100vh - 48px); overflow:auto; }
+      .ask { margin:20px 0 10px; font-size:16px; color:var(--ink); }
+      .choices { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+      .choice { text-align:left; font:inherit; background:#fff; border:1.5px solid rgba(26,26,26,.2); border-radius:10px; padding:16px; cursor:pointer; color:var(--ink); display:flex; flex-direction:column; gap:6px; }
+      .choice:hover, .choice:focus-visible { border-color:var(--accent); outline:none; background:#f3f8f9; }
+      .choice b { font-size:16px; } .choice span { font-size:14px; color:var(--body); }
+      .back { font:inherit; font-size:14px; color:var(--accent); background:none; border:0; padding:0; cursor:pointer; margin-top:6px; }
+      .path { margin:10px 0 0; font-size:12px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+      .steps { margin:12px 0 0; padding-left:22px; display:grid; gap:14px; }
+      .steps li::marker { font-weight:600; color:var(--accent); }
+      .steps .copy { margin-left:6px; padding:5px 12px; }
+      .steps .prompt { margin-top:10px; }
+      .foot { margin:20px 0 0; padding-top:14px; border-top:1px solid var(--line); font-size:13px; }
+      @media (max-width:800px) { .choices { grid-template-columns:1fr; } }
       .prompt.small { padding:14px 16px; } .prompt.small p { margin:0; font-size:13px; }
-      .dialog-actions { margin:16px 0 4px; }
+      
       .faq { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:32px 48px; }
       .final { margin-top:72px; border-top:1px solid var(--line); padding:64px 0; text-align:center; }
       .finalhead { margin:0 auto 24px; max-width:640px; font-weight:700; font-size:40px; line-height:1.15; letter-spacing:-0.015em; }

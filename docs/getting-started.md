@@ -37,9 +37,12 @@ Nothing goes on the internet until you say so.
    in your **home folder** (the one named after you), not in Documents or Desktop.
    Those are often synced to iCloud or OneDrive, which doesn't suit a folder full of
    software. Everything for your publication will live in it.
-2. **Open Claude Code in that folder.** On a Mac, in Terminal: `cd ~/"The Quiet Desk"`
-   (your folder's name, in quotes), then `claude`. In an editor such as VS Code, open
-   the folder there instead.
+2. **Open Claude Code in that folder.** The easiest way is the Claude app
+   ([claude.com/download](https://claude.com/download)): open it, click **Code**, choose
+   **Local**, then **Open folder…** and pick your empty folder. Or, on a Mac, in
+   Terminal: `cd ~/"The Quiet Desk"` (your folder's name, in quotes), then `claude`; on
+   Windows, in PowerShell: `cd "$HOME\The Quiet Desk"`, then `claude`. In an editor such
+   as VS Code, open the folder there instead.
 3. **Paste this and press Enter:**
 
 > I'm a writer, not a developer, and I want to set up Semipress, an open-source
