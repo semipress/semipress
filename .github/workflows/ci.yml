@@ -78,6 +78,24 @@ jobs:
 
   # Windows. It skips the tests that need a database, since GitHub's Windows
   # machines can't run a Postgres service container (the Linux job runs those).
+  site:
+    # semipress.ink (the landing page and the docs). Its own install, not part of the workspaces.
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: site
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+
   windows:
     runs-on: windows-latest
     timeout-minutes: 30

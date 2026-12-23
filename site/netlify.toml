@@ -1,0 +1,7 @@
+# semipress.ink on Netlify: set the site's base directory to `site`.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"

@@ -1,0 +1,18 @@
+/* The Studio's look: paper background, ink text, one teal accent, serif
+   headings like post titles, the system font for everything else. */
+:root {
+  --sl-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+  --sl-color-accent-low: #d9e8ec;
+  --sl-color-accent: #00576c;
+  --sl-color-accent-high: #00384a;
+  --sl-color-bg: #fdfcfa;
+  --sl-color-text: #1a1a1a;
+}
+:root[data-theme="dark"] {
+  --sl-color-accent-low: #00232d;
+  --sl-color-accent: #4db3cc;
+  --sl-color-accent-high: #a8dbe8;
+  --sl-color-bg: #14130f;
+  --sl-color-text: #ece9e3;
+}
+h1, h2, h3, .site-title { font-family: "Source Serif 4", Georgia, "Times New Roman", serif; letter-spacing: -0.01em; }
