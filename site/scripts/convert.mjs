@@ -23,6 +23,10 @@ export const PAGES = [
   { src: "docs/guide/site-settings-and-theme.md", slug: "site-settings-and-theme", path: "guide/site-settings-and-theme", title: "Site settings and theme", description: "Everything in site.yml: copy, images, the theme, and making a change live." },
   { src: "docs/guide/writing-workflow.md", slug: "writing-workflow", path: "guide/writing-workflow", title: "From a Google Doc to a post", description: "How a post gets from a Google Doc onto the site, the writing style guide and the post folder." },
   { src: "docs/guide/diagrams.md", slug: "diagrams", path: "guide/diagrams", title: "Diagrams", description: "Make and refine diagrams from your own text, and the diagram style guide." },
+  { src: "docs/reference/site-yml.md", slug: "site-yml", path: "reference/site-yml", title: "site.yml fields", description: "Every setting in site.yml, generated from the code." },
+  { src: "docs/reference/content-fields.md", slug: "content-fields", path: "reference/content-fields", title: "Post, page and series fields", description: "Every field you can set on a post, page or series, and the directives you can write in a post." },
+  { src: "docs/reference/commands.md", slug: "commands", path: "reference/commands", title: "Command reference", description: "Every semi command with its help text." },
+  { src: "docs/reference/extension-api.md", slug: "extension-api", path: "reference/extension-api", title: "Extension API reference", description: "Every type and function in @semipress/extension-api." },
 ];
 
 const bySrc = new Map(PAGES.map((p) => [p.src, p]));

@@ -19,6 +19,7 @@ export default defineConfig({
         { label: "Using Semipress", items: [{ slug: "docs/guide/how-it-works" }, { slug: "docs/guide/guided-setup" }, { slug: "docs/guide/setting-up-by-hand" }, { slug: "docs/guide/the-studio" }, { slug: "docs/guide/site-settings-and-theme" }, { slug: "docs/guide/writing-workflow" }, { slug: "docs/guide/diagrams" }] },
         { label: "Commands and publishing", items: [{ slug: "docs/guide/the-semi-command" }, { slug: "docs/guide/publishing-and-addresses" }, { slug: "docs/guide/more-commands" }] },
         { label: "Extensions", items: [{ slug: "docs/guide/using-extensions" }, { slug: "docs/guide/writing-an-extension" }, { slug: "docs/guide/email" }] },
+        { label: "Reference", items: [{ slug: "docs/reference/site-yml" }, { slug: "docs/reference/content-fields" }, { slug: "docs/reference/commands" }, { slug: "docs/reference/extension-api" }] },
       ],
     }),
   ],

@@ -8,6 +8,7 @@
     "packages/*"
   ],
   "scripts": {
+    "docs:reference": "node --import tsx scripts/gen-reference.ts",
     "semi": "node --env-file-if-exists=cli/.env --import tsx cli/src/index.ts",
     "test:stack:unit": "node --test test-stack/test/*.test.mjs",
     "test:stack": "node test-stack/run.mjs -- npm test -w @semipress/web",

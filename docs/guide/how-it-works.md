@@ -1,5 +1,7 @@
 # How Semipress works
 
+*The fields you can set on posts, pages and series are in the [fields reference](../reference/content-fields.md).*
+
 ## What works today
 
 You write Markdown files in a content folder on your computer. The Studio, a local

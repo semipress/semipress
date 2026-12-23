@@ -26,6 +26,12 @@ Semipress is a publishing tool for writers. You write in plain files on your own
 
 - [Using extensions](/docs/guide/using-extensions/), [Writing an extension](/docs/guide/writing-an-extension/) and [Email](/docs/guide/email/).
 
+## Reference
+
+Generated from the code, so they match what Semipress does:
+
+- [site.yml fields](/docs/reference/site-yml/), [post, page and series fields](/docs/reference/content-fields/), [every command](/docs/reference/commands/) and the [extension API](/docs/reference/extension-api/).
+
 ## Also
 
 - The [roadmap](https://github.com/semipress/semipress/blob/main/roadmap.md) lists what is planned and what isn't built yet.

@@ -1,5 +1,7 @@
 # The semi command
 
+*Every command and its options is in the [command reference](../reference/commands.md).*
+
 `semi` is the only thing that writes to the database. It reads the content
 folder and syncs it one way, from files to Supabase (database rows and Storage
 images), and never writes back. Run it from the repo root (or `cli/`):

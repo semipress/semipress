@@ -1,5 +1,7 @@
 # Writing an extension
 
+*Every exported type and function is in the [extension API reference](../reference/extension-api.md).*
+
 An extension is a package with a `semipress` field and up to five exports:
 
 ```json

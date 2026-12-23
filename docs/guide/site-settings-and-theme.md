@@ -1,5 +1,7 @@
 # Site settings and theme
 
+*Every `site.yml` field, with its type, is listed in the [site.yml reference](../reference/site-yml.md).*
+
 `site.yml` lives in the content repo, not in this codebase
 (`<content-folder>/site.yml`). It holds `site_title`,
 the homepage hero `headline`, and optional `hero.subheadline` (the
