@@ -1,136 +1,97 @@
 # The Studio
 
-A local app for writing and publishing without editing Markdown, frontmatter
-or YAML by hand: posts, pages, series and the site's settings and theme. Start
-it from the repo root:
+The Studio is a writing app that runs on your computer. You use it to write posts and pages, organise series, change your site's settings and look, and send your changes to your site. It saves everything as ordinary files in your content folder, so there is nothing to export and nothing it can lock you into.
+
+## Starting it
+
+Ask Claude Code to **"start the Studio"**. It opens in your browser at a private link that changes every time the Studio starts. The Studio runs only on your computer, and only that link can open it. To start it yourself, from your `semipress` folder:
 
 ```bash
 npm run semi -- studio --content-dir ~/my-publication
 ```
 
-It opens your browser at a link with a fresh token for this run. The Studio runs only
-on your machine (`127.0.0.1`), and only that link can use it. Add
-`--port <number>` to use a port other than 4000, or `--no-open` to print the
-link without opening the browser. Stop it with Ctrl+C.
+Use `--port <number>` for a port other than 4000, or `--no-open` to print the link without opening the browser. Stop it with Ctrl+C, or ask Claude to "stop the Studio".
 
-- **Posts:** every post, drafts first, then published, with its series part
-  and when it was edited. **New post** creates
-  `posts/<slug>/post.md` as a draft. **⌘S** (Ctrl+S) saves whatever editor is
-  open, like its Save button. The header's **Push** button shows how many
-  commits aren't pushed; its tooltip says how many files aren't committed.
-  **Delete** (the trash icon in the editor) removes a
-  draft's folder and commits the deletion to your content repo, so you can
-  restore it from Git history (a draft never committed is gone for good).
-  A published post can be deleted too: it stays on the site until the next
-  publish, whose preview lists it under **Will be removed from the site**.
-- **Changing a post's slug:** saving a new slug renames `posts/<old>/` to
-  `posts/<new>/`, commits the rename and opens the post at its new address;
-  a banner says so before you save. If that folder already exists, Save
-  refuses and writes nothing. For a published or scheduled post the old slug
-  goes into `previous_slugs`, so once published the old address redirects. A
-  folder already out of step with its saved slug gets a **Rename folder**
-  button. The publish preview shows renames as "Renamed from …; … will
-  redirect".
-- **Pages:** saving a new slug renames `pages/<old>.md` to `pages/<new>.md`,
-  adds the old slug to `previous_slugs` and commits ("Rename page: old →
-  new"); a banner says so first. **Delete** commits the deletion; the page
-  stays on the site until the next Update site. Nav and footer links in
-  `site.yml` aren't rewritten: the old address redirects.
-- **Series:** the slug is editable on the Series tab. Saving a new one renames
-  `series/<old>.yml`, adds `previous_slugs`, and rewrites `series:` in every
-  post of that series, in one commit ("Rename series: old → new"); the banner
-  lists the posts first. **Delete series** works only when no post uses it.
-- **New series from a post:** the post's Series field has **New series…**,
-  which creates `series/<slug>.yml` and selects it.
-- **Editor:** **Details** is a form for the frontmatter, built from
-  `semi schema`; **Write** is the Markdown body; the preview uses the site's
-  styles and shows diagrams as they'll be published. Prompt blocks show the same
-  **Copy** and **Run in Claude** buttons as the site (the preview runs no script of
-  its own, so the Studio adds them). Drag the divider between
-  the editor and the preview to resize them (double-click it to reset); the
-  Studio remembers the width. Click a paragraph in **Write** (or move between
-  lines with the up and down keys) and the preview scrolls to that block, a
-  third of the way down; a block already fully on screen leaves the preview
-  where it is. The top bar shows a live word count of the
-  body (link text counts, URLs, images, directives and HTML tags don't). **Save** rewrites
-  only the frontmatter lines of the fields you changed (a changed field keeps
-  its trailing comment, quotes and `[a, b]` list style), so every other line
-  stays exactly as you wrote it and Git diffs show just your edit. The body is
-  written exactly as typed. If the file changes elsewhere (another editor, Claude
-  Code), the Studio warns you and won't overwrite it without asking.
-- **Copy for newsletter** (the outlined button beside Delete and Save in the
-  post editor): copies an email version of the saved
-  post to paste into a new post in your newsletter's editor (for example
-  Substack's). **Full post** (default) is the whole body, ending with "Read
-  this on <site title>"; the title and subtitle have their own Copy buttons,
-  for the editor's separate boxes. **Teaser** is a short blurb for mentioning
-  the post inside another issue: the Summary, a diagram you pick (the first by
-  default) and a "Read the full post →" link, with no title or subtitle. The body is plain
-  semantic HTML: prompts become quotes with a bold title, diagrams become their
-  published PNG in a `<figure>`, centred, with the caption centred and in italics below it (as in the editor),
-  tables become bulleted lists (Substack's editor has no tables: one item per
-  row, the first cell in bold, later cells labelled with their header when
-  there are three or more columns; the dialog says so), links to your own pages become
-  full addresses, and site-only blocks and raw HTML are left out. The dialog
-  warns when the post isn't published, a diagram's image isn't online yet,
-  there are unsaved edits, or there's no Summary; it needs **Site address**
-  (`site_url`) set on the Site tab before it can copy. A spinner shows while
-  it prepares the email; most of that time is checking each diagram's image
-  is online, and images found online are remembered for five minutes.
-  The email follows the editor's styling: any change to how the editor or
-  site styles content (captions, quotes, prompts, code, images) needs the
-  matching change in `renderEmailHtml`.
-- **Suggest metadata:** drafts the search description, summary, questions it
-  answers, FAQ and topics with Claude Code on your machine, using your own
-  Claude plan. Needs Claude Code installed and signed in. Each click is a
-  separate run and uses some of your plan. Suggestions only fill the form;
-  nothing is written until you Save.
-- **For AI tools:** Questions it answers and FAQ sit in a collapsed section
-  of Details, because readers never see them; they go only in the post's
-  `/p/<slug>.md`. Changing Status to Published (from anything else) fills
-  whichever of the two is empty, with one Suggest metadata run that asks for
-  just those fields (`fields` in `POST /api/suggest`; `lib/publish-fill.ts`
-  decides which). It never overwrites what you wrote, opens the section with
-  a note saying what happened, and writes nothing until you Save. Without
-  Claude Code the note says so and the fields stay empty. A post whose file
-  already says `status: published` isn't filled; run Suggest metadata.
-- **Update site** (runs `semi publish`): sends every saved change in the
-  content folder (posts, pages, series, site settings), not just the item
-  open in the editor. It shows what will change (a dry run), sends it after
-  you confirm, then commits those files in your content folder. Drafts are
-  sent but stay hidden; a post's Status decides whether it's on the site.
-  Nothing is deployed: the site's code isn't rebuilt, it just reads the
-  database. Other files
-  you've changed or staged stay out of the commit (its message still starts
-  `Publish:`). **Push** sends those commits to your remote; the Studio never
-  pulls or force-pushes. Pushing doesn't change the site: Update site does,
-  and Push is a backup. Update site first, then Push. The dialog and the Push
-  button's tooltip say this in the Studio. Updating uses the same
-  credentials as `semi publish` (`cli/.env`).
-- **Pages:** every page in `pages/` with its address. **New page** creates
-  `pages/<slug>.md` (refusing reserved slugs and ones another page uses) and
-  can add a link to it in the nav or the footer (Footer by default). A page
-  opens in the same editor as a post, without Delete, Suggest metadata or a
-  subtitle. The file name stays fixed if you change the slug.
-- **Series:** every series with how many posts use it. **New series** creates
-  `series/<slug>.yml`. A series has a title and a blurb; its slug can't change
-  in the Studio, because posts point at it.
-- **Site:** every `site.yml` setting in sections (General, Homepage,
-  Navigation, Footer, Newsletter, Images, Theme), with one **Save**, and a live
-  preview beside the form: a small mock of the navbar, the top of the homepage,
-  a byline and the footer, in your theme, that outlines where the field you're
-  editing appears (fields that never appear on a page say where they're used).
-  Nav and footer links are rows you can reorder; images are picked from the
-  files in `assets/`. The Theme section has four colour pickers, a heading and
-  a body font picked from font files in `assets/`, and a live sample of your
-  unsaved choices; it warns when text on the background is hard to read
-  (contrast below 4.5:1) and when no bold file is chosen (see [Theme](site-settings-and-theme.md#theme)).
-  The post preview uses the saved theme.
-- **Saving pages, series and `site.yml`** rewrites only the changed fields'
-  lines. A changed nested field (say the hero headline) rewrites its small
-  block, and the values in it you didn't touch keep their quoting. Before
-  writing, the Studio runs the same checks `semi publish` does and refuses a
-  file that publishing would reject. Saving never changes the live site;
-  Publish does (see [Making a theme change live](site-settings-and-theme.md#making-a-theme-change-live) for the steps).
+## The top bar
 
-Designs and tests for the Studio are in [`docs/internal-notes.md`](../../docs/internal-notes.md).
+- **Update site** sends everything you've saved to your site. See [Update site and Push](#update-site-and-push).
+- **Push** backs up your changes to a copy of your folder on GitHub (or another remote), if you've set one up. Its tooltip says how many changes haven't been pushed yet.
+- **Save** (or **⌘S**, **Ctrl+S** on Windows) saves whatever you're editing.
+
+## Posts
+
+The Posts tab lists every post, drafts first, then published, with its place in a series and when it was last edited. **New post** creates a draft.
+
+### Writing a post
+
+A post has two tabs and a preview:
+
+- **Details** is a form for the post's title, address, description and other settings. It's built from the same field list as [Post, page and series fields](../reference/content-fields.md).
+- **Write** is where the text goes, in Markdown.
+- **The preview** beside them uses your site's own look and shows diagrams as they'll be published. Prompt blocks show the same **Copy** and **Run in Claude** buttons as the site. Drag the divider to resize the two sides (double-click it to reset); the Studio remembers the width. Click a paragraph in **Write** and the preview scrolls to it.
+
+The top bar shows a live word count (the words of the text; link addresses, images and directives don't count).
+
+**Saving changes only what you changed.** The Studio rewrites just the lines of the fields you edited. Every other line stays exactly as you wrote it, so your Git history shows only your edit, and the text of the post is saved exactly as you typed it. If the file changes somewhere else while it's open (another editor, Claude Code), the Studio warns you and won't overwrite it without asking.
+
+### Changing a post's address
+
+The address of a post is its **URL slug**. If you change it and save, the Studio renames the post's folder to match, commits the rename, and opens the post at its new address. A banner tells you this before you save. If a folder with that name already exists, saving stops and changes nothing. For a post that is already published, the old address is remembered and redirects to the new one the next time you update the site. The update dialog shows these as "Renamed from …; … will redirect".
+
+### Deleting a post
+
+Use the trash icon in the editor. A draft's folder is removed and the deletion is committed to your content folder's history, so you can get it back from Git (a draft that was never committed is gone for good). A published post can be deleted too. It stays on your site until the next update, where it's listed under **Will be removed from the site**.
+
+## Pages
+
+The Pages tab lists every page with its address. **New page** creates one, refuses reserved or already-used addresses, and can add a link to it in your menu or footer (the footer by default). A page edits like a post, without Delete, Suggest metadata or a subtitle.
+
+Changing a page's address renames its file, remembers the old address so it redirects, and commits the change; a banner says so first. Links in your menu or footer aren't rewritten, but the old address redirects, so they keep working. Deleting a page commits the deletion, and the page stays on the site until your next update.
+
+## Series
+
+The Series tab lists every series and how many posts use it. **New series** creates one with a title and a short description. You can also create one from a post: the post's **Series** field has a **New series…** choice.
+
+Changing a series' address renames its file, remembers the old address, and updates the `series` field in every post of that series, all in one commit. The banner lists the posts first. A series can only be deleted when no post uses it.
+
+## Copy for newsletter
+
+The **Copy for newsletter** button in the post editor copies an email version of the saved post, ready to paste into a new post in your newsletter's editor (checked with Substack's; other editors may differ).
+
+- **Full post** (the default) is the whole text, ending with "Read this on <your site title>". The title and subtitle have their own Copy buttons, for the editor's separate boxes.
+- **Teaser** is a short blurb for mentioning the post inside another issue: the summary, a diagram you pick (the first by default) and a "Read the full post →" link, with no title or subtitle.
+
+The copy uses only formatting that a newsletter editor keeps: prompts become quotes with a bold title, diagrams become their published picture with a centred, italic caption, links to your own pages become full addresses, and raw HTML and site-only blocks are left out. Tables become bulleted lists, because Substack's editor has no tables: one item per row, with the first cell in bold.
+
+The dialog warns you if the post isn't published, a diagram's picture isn't online yet, you have unsaved edits, or there's no summary. It needs your **Site address** set on the Site tab before it can copy.
+
+## Suggest metadata
+
+On the Details tab, **Suggest metadata** drafts the search description, summary, the questions the post answers, a short FAQ and topics. It runs Claude Code on your computer, on your own Claude plan: it needs Claude Code installed and signed in, and each click is a separate run that uses a little of your plan. Suggestions only fill in the form. Nothing is written until you Save, and you can undo.
+
+**For AI tools.** The "questions it answers" and FAQ fields sit in a collapsed section, because readers never see them. They appear only in the post's Markdown version (`/p/<address>.md`), which AI tools read. When you change a post's Status to **Published**, the Studio fills whichever of the two is empty with one suggestion run, opens the section with a note saying what happened, and writes nothing until you Save. It never overwrites what you wrote. Without Claude Code, the note says so and the fields stay empty. A post whose file already says `status: published` isn't filled automatically: run Suggest metadata yourself.
+
+## Make diagram
+
+Select text in **Write** and choose **Make diagram**, or **Refine diagram** on an existing diagram line. See [Diagrams](diagrams.md).
+
+## Update site and Push
+
+**Update site** sends every saved change in your content folder (posts, pages, series and site settings), not only the item open in the editor. It first shows what will change, sends it after you confirm, then commits those files to your content folder's history. Details:
+
+- **Drafts** are sent but stay hidden. A post's **Status** decides whether it's on the site.
+- **Unsaved edits** aren't included.
+- **Nothing is deployed.** Your site's code isn't rebuilt. The site just reads the updated database, and shows your changes within about five minutes.
+- Other files you've changed stay out of the commit. The commit message starts with `Publish:`.
+
+**Push** sends those commits to your remote, as a backup. It doesn't change the site, and the Studio never pulls or force-pushes. So: Update site first, then Push. Both buttons say this in the Studio. Updating uses the same credentials as `semi publish` (in `cli/.env`).
+
+## Site settings
+
+The Site tab shows every site setting in sections (General, Homepage, Navigation, Footer, Newsletter, Images and Theme), with one **Save**, and a live preview beside the form: a small mock of the menu, the top of the homepage, a byline and the footer, in your theme. It outlines where the field you're editing appears. Menu and footer links are rows you can reorder. Images are picked from the files in your `assets` folder.
+
+The Theme section has four colour pickers and a heading and body font picked from font files in `assets`, with a live sample of your unsaved choices. It warns when text on your background is hard to read (contrast below 4.5:1) and when no bold font file is chosen. See [Theme](site-settings-and-theme.md#theme).
+
+Saving a setting rewrites only the lines you changed. Before writing, the Studio runs the same checks as publishing and refuses a file that publishing would reject. **Saving never changes the live site; Update site does.** See [Making a theme change live](site-settings-and-theme.md#making-a-theme-change-live).
+
+For how the Studio is built and tested, see [`docs/internal-notes.md`](../../docs/internal-notes.md).

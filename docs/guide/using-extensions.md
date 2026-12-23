@@ -1,19 +1,12 @@
 # Using extensions
 
-An extension is an npm package that adds to Semipress without editing its
-core: a content folder that `semi publish` syncs into its own tables, Markdown
-directives, API routes and pages on the site, and a panel in the Studio. Comments, testimonials and sponsorships are meant to ship this way. The example in `packages/example-extension` (id `hello`) is the one used below.
+An extension adds a feature to your site without changing Semipress itself. A feature that isn't in the core ships as an extension: comments, testimonials and sponsorships are planned that way. An extension can add its own content to sync (a folder in your content folder), special blocks you can write in posts, pages and routes on your site, and a panel in the Studio. The example used below is the one in `packages/example-extension` (id `hello`).
 
-**The extension API is experimental.** It is version 1 (`"api": 1` in an
-extension's `package.json`) and will change, notably to let an extension add a
-whole kind of content, such as books (see `docs/content-types-brainstorm.md`).
-A change that breaks existing extensions ships as a new API version, and
-`semi extension add` refuses an extension built for a version it doesn't
-support. Expect to update your extensions when that happens.
+You don't have to write extensions yourself: ask Claude Code to install one, or to build one for you (see [Writing an extension](writing-an-extension.md)). Every extension is meant to come with its own plain-language guide.
 
-**Extensions are fully trusted.** An installed extension runs on your machine
-during `semi publish`, on your web host, and inside the Studio, with your
-database and secrets in reach. Install only ones you trust.
+**The extension API is experimental.** It is version 1 (`"api": 1` in an extension's `package.json`) and will change, notably to let an extension add a whole new kind of content, such as books (see [`docs/content-types-brainstorm.md`](../content-types-brainstorm.md)). A change that breaks existing extensions ships as a new API version, and `semi extension add` refuses an extension built for a version it doesn't support. Expect to update your extensions when that happens.
+
+**Extensions are fully trusted.** An installed extension runs on your computer when you publish, on your web host, and inside the Studio, with your database and secrets within reach. **Install only extensions you trust.**
 
 ## Installing
 
@@ -38,8 +31,8 @@ an entry to `site.yml`, and prints what is left to do:
 
 `semi extension list` shows what is installed; `semi extension list --check`
 exits non-zero if `extensions.json`, `package.json` and the generated files
-disagree, so run it in CI and after touching any of them. Never hand-edit
-`*.generated.ts`; `semi extension regenerate` rewrites them.
+disagree, so run it in CI and after touching any of them. Never edit the
+generated files by hand; `semi extension regenerate` rewrites them.
 
 ## Turning it on in `site.yml`
 
@@ -60,7 +53,7 @@ must be inside the content folder, and can't be `posts`, `pages`, `series`,
 entry for an extension that isn't installed stops `semi publish` and tells you
 to run `semi extension add`.
 
-## What `semi publish` does with extensions
+## What publishing does with extensions
 
 After series and `site.yml`, and before posts and pages, publish saves each
 enabled extension's settings (table `extension_setting`) and runs its `sync`

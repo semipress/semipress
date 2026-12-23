@@ -1,5 +1,7 @@
 # Email
 
+**You only need this page if you install an extension that sends email.** Nothing here applies to your newsletter, which your provider sends.
+
 The site can send one email at a time for the extensions you install, for
 example a confirmation when someone joins a waitlist. Newsletters still go out
 from your provider, such as Substack; the site never sends to a list. With no

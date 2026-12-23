@@ -1,112 +1,53 @@
 # Diagrams
 
-**Status: built** (`docs/specs/2026-12-08-make-diagram-design.md`). The
-diagrams themselves still go through the same publish pipeline as any
-hand-made diagram.
+Select a passage of your post and Claude drafts a diagram of it, in your own colours and fonts. You can adjust it with follow-up requests, then save it into your post. Claude only answers with a diagram. **The Studio, not Claude, writes the file**, and nothing is saved until you click **Save diagram**.
 
-## Make diagram and Refine diagram
+## Making a diagram
 
-In a post's **Write** tab, select a passage and click **Make diagram** in the
-editor's top bar. Put the cursor on an existing `::diagram` line and the same
-button becomes **Refine diagram**, which starts from that saved file (HTML
-diagrams only; a very large file, like Part 1's saved mermaid pages, points
-you to Claude Design instead).
+1. In a post's **Write** tab, select a passage and click **Make diagram** in the top bar.
+2. Choose a format:
+   - **Diagram** (the default): a picture built from separate boxes and labels on one fixed-size canvas, 1600 pixels wide. This is the shape Semipress crops to when it publishes.
+   - **Entity relationship diagram**: for showing how things relate, such as users and orders. Claude writes the source and the Studio draws it in your theme's font and colours. The source stays in the file, so you can refine it later.
+3. Add instructions if you want ("make it top-down", "only three boxes"), then click **Generate**.
 
-The dialog offers two formats:
+A run takes from about 30 seconds to a couple of minutes, uses some of your Claude plan, and can be cancelled. It runs Claude Code on your computer on your own plan. There's no API key to set up, and Claude is given no tools, the same way Suggest metadata works. Claude Code must be installed and signed in.
 
-- **Diagram** (default): an HTML page with one fixed-size canvas, 1600 px wide,
-  built from separate absolutely positioned boxes and labels, the shape the
-  renderer crops to.
-- **Entity relationship diagram**: Claude writes mermaid `erDiagram` source and
-  the Studio wraps it in a small page (`<!-- semipress:erd -->`) that draws it
-  in the theme's font and colours. The source sits in the file, so Refine can
-  read it back.
+## Refining and choosing a version
 
-Add optional instructions, click **Generate**, and Claude Code runs on your
-machine: headless `claude -p` with your own Claude plan, no API key and no
-tools, the same way as Suggest metadata (the shared runner is
-`studio/lib/claude.ts`). Claude only answers; the Studio writes the files. A
-run takes from about 30 seconds to a couple of minutes, uses some of your
-plan, and can be cancelled.
+Each answer is a version (v1, v2 and so on). **Change…** sends a follow-up request with the version you're looking at, and you can flip between versions while the dialog is open. Closing the dialog drops versions you haven't saved.
 
-Each answer is a version (v1, v2, …). **Change…** sends a follow-up request
-("make it top-down") with the shown version, and you can flip between versions
-while the dialog is open; closing it drops unsaved versions. The preview shows
-the diagram live; **Preview as published** runs it through the real renderer
-(crop and watermark). Once there is a diagram the dialog grows to fill the
-window and the preview is scaled down to show the whole diagram without
-scrolling (a diagram is drawn at a fixed size, 1600 px wide by default). The
-save fields and **Save diagram** are in the left column; the button stays in
-view while the rest of that column scrolls.
+The preview shows the diagram live. **Preview as published** runs it through the real publishing step (crop and watermark). Once there's a diagram, the dialog grows to fill the window and scales the preview so the whole diagram is visible without scrolling. The save fields and the **Save diagram** button stay in view on the left.
 
-**Save diagram** writes `diagrams/<topic>/<name>.html`. The folder defaults to
-the one this post's diagrams use most, else the first existing folder, else one named after the post (and is created if it doesn't exist; a line under the field says so), and the file name, alt text and caption
-come from Claude's answer, all editable. A new diagram never overwrites a file;
-refining overwrites its own file, since diagram paths are permanent. Saving
-inserts `::diagram{src alt caption}` after the selected paragraph (or updates
-the refined line's alt and caption); save the post as usual afterwards. The
-diagram file is committed when the post is published.
+To change a diagram you saved earlier, put the cursor on its `::diagram` line: the same button becomes **Refine diagram** and starts from the saved file. It works on HTML diagrams only. A very large file, such as a saved mermaid page, points you to Claude Design instead.
 
-**Open in Claude Design** copies the same prompt and style brief, for making
-the diagram by hand there and saving it into `diagrams/<topic>/` yourself.
+## Saving it
 
-## What Claude is told
+**Save diagram** writes `diagrams/<topic>/<name>.html` in your content folder.
 
-The prompt holds the selected passage, any instructions, the post's title and
-Markdown body for context, the style brief below, and, when refining, the
-current version and the requested change. It asks for JSON: a file name, alt
-text, a caption, and the HTML or mermaid source. A Diagram must be an HTML
-document whose body starts with a fixed-width root `<div>`; an ERD must start
-with `erDiagram`. Anything else is reported as "not a usable diagram".
+- **The folder** defaults to the one this post's diagrams already use, else the first existing folder, else one named after the post. It's created if it doesn't exist, and a line under the field says so.
+- **The file name, alt text and caption** come from Claude's answer, and you can edit all three.
+- **A new diagram never overwrites a file.** Refining overwrites its own file, because a diagram's path is permanent and never moves.
+- **In your post,** saving inserts `::diagram{src alt caption}` after the selected paragraph (or updates the alt text and caption of the line you refined). Save the post as usual afterwards. The diagram file is committed when you publish.
+
+**Open in Claude Design** copies the same prompt and style instructions, so you can make the diagram by hand there and save it into `diagrams/<topic>/` yourself.
+
+## Your style guide
+
+Diagrams follow a style guide that's built from two places in your content folder, plus a few fixed rules.
+
+- **From your theme in `site.yml`** (shared with your site): the font (your body font), the text colour and the main accent. Each colour's light tint, used for fills, is worked out as 25% colour and 75% white (so `#1a6f9e` becomes `#c6dbe7`). With no theme, the site's defaults apply.
+- **From `diagram-style.yml`** (diagrams only): the diagram background, an optional second accent for telling two groups apart, the canvas and the watermark clearance. There is no third accent colour: a diagram with three or more groups varies the shade within one colour instead. The canvas settings are all optional: `width` (default 1600 px), `aspect_ratios` (default 16:9, 4:3 and 1:1, and Claude picks one per diagram) and `padding` (default 64 px). The file `semi init` creates lists them as comments. Because the saved picture is cropped to its content, these set the canvas Claude draws on, not the published size. `layout` is `centered` by default, which centres a diagram's content with even space on each side, or `left`.
+- **House rules:** flat, with no gradients or shadows; simple boxes and cards rather than heavy notation unless you ask for it; separate boxes, not one big drawing; no scripts; the font loaded from Google Fonts (a theme font that isn't on Google Fonts falls back in generated diagrams).
+- **Your watermark** is stamped on automatically when a diagram is turned into a picture. Claude never draws one: it's told to leave the bottom-right corner clear of real content, so the logo can sit there. With no watermark set, diagrams get none.
+
+**Changing colours doesn't recolour old diagrams.** Changing your theme or `diagram-style.yml` affects diagrams made or refined afterwards. A diagram's colours are written into its own file, and publishing redraws a diagram only when its file (or the watermark) changes. To bring an old one up to date, open it with **Refine diagram** and ask for the new colours. An entity relationship diagram made in the Studio is re-wrapped with your current colours whenever you refine and save it.
+
+A check that warns, without blocking, when a diagram breaks the style guide is planned but not built. See the [roadmap](../../roadmap.md).
 
 ## What a diagram may load
 
-A diagram is HTML, and it is treated as untrusted: it might have come from Claude or from a content folder you didn't write. While it is turned into a picture it can use files stored in its own folder (`diagrams/<topic>/`), inline data, and fonts and libraries from Google Fonts, esm.sh, jsDelivr, cdnjs and unpkg. Pictures from other web addresses aren't loaded, and no diagram can read another file on your computer. If a diagram needs a picture, save it next to the diagram. A diagram whose script never finishes is stopped after a minute.
+A diagram is HTML, and Semipress treats it as untrusted, because it might have come from Claude or from a content folder you didn't write. While it's turned into a picture, it can use files stored in its own folder (`diagrams/<topic>/`), inline data, and fonts and libraries from Google Fonts, esm.sh, jsDelivr, cdnjs and unpkg. Pictures from other web addresses aren't loaded, and no diagram can read another file on your computer. If a diagram needs a picture, save it next to the diagram. A diagram whose script never finishes is stopped after a minute.
 
-## Style guide
+## For developers: what Claude is told
 
-The style brief comes from two places in the content folder, plus a few fixed house rules:
-
-- **From `site.yml`'s `theme`** (shared with the site): the font (the body
-  font), the text colour and the main accent. Each colour's light **tint** for
-  fills is worked out as 25% colour, 75% white (which turns `#1a6f9e` into
-  `#c6dbe7`). With no theme, the site's defaults apply.
-- **From `diagram-style.yml`** (diagrams only): the diagram background, an
-  optional second accent for telling two groups apart (its tint is worked out
-  the same way), the canvas and the watermark clearance. No third accent hue:
-  a diagram with 3+ groups varies shade within one hue instead.
-- **House rules** (in `studio/lib/make-diagram.ts`): flat, no gradients or
-  shadows; simple boxes and cards rather than heavy notation unless asked;
-  separate absolutely positioned elements, not one big SVG; no scripts; the
-  font loaded from Google Fonts. A theme font that isn't on Google Fonts
-  falls back in generated diagrams.
-
-- **Canvas** (`canvas` in `diagram-style.yml`, all optional): `width` (default 1600 px),
-  `aspect_ratios` (default 16:9, 4:3 and 1:1; Claude picks one per diagram) and `padding`
-  (default 64 px). The file `semi init` creates lists them as comments. The saved
-  picture is cropped to its content, so these set the canvas Claude draws on, not the
-  published size.
-- **Layout** (`layout` in `diagram-style.yml`): `centered`, the default,
-  tells Claude to centre a canvas diagram's content with even space on each
-  side; `left` aligns it to the left padding. Mermaid ERDs are laid out by
-  mermaid and cropped to their content.
-
-Changing colours (the theme or `diagram-style.yml`) affects diagrams generated
-or refined afterwards. A diagram's colours are written into its own file, so
-existing diagrams keep theirs, and publishing doesn't recolour them: the
-publish step re-renders a diagram only when its file (or the watermark)
-changes. To bring one up to date, open it with **Refine diagram** and ask for
-the new colours; an ERD made in the Studio is re-wrapped with the current
-colours whenever it's refined and saved.
-
-- **Canvas** (fixed-canvas Design-style diagrams only — mermaid ERDs
-  and other naturally-sized SVGs are exempt): 1600px logical width,
-  16:9/4:3/1:1, 64px padding, exported at 2x, flat style
-- **Watermark:** applied automatically by the render pipeline after
-  generation. Claude Design / Claude Code never draws one — the style
-  brief instead tells it to leave the bottom-right 20%×15% corner free
-  of real content, so the renderer can overlay the logo in place
-  instead of falling back to its canvas-extending band.
-
-A check that warns (never blocks) at publish time when a diagram breaks the
-guide is planned, not built (see `roadmap.md`).
+The prompt holds the selected passage, your instructions, the post's title and Markdown body for context, the style brief above and, when refining, the current version and the requested change. It asks for JSON: a file name, alt text, a caption, and the HTML or mermaid source. A Diagram must be an HTML document whose body starts with a fixed-width root `<div>`, and an entity relationship diagram must start with `erDiagram`. Anything else is reported as "not a usable diagram". The prompt builder is `studio/lib/make-diagram.ts`; the runner shared with Suggest metadata is `studio/lib/claude.ts`; the design is in [`docs/specs/2026-12-08-make-diagram-design.md`](../specs/2026-12-08-make-diagram-design.md).

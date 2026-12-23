@@ -2,6 +2,8 @@
 
 *Every exported type and function is in the [extension API reference](../reference/extension-api.md).*
 
+**This page is for developers**, or for you to hand to your coding agent: ask it to "build me a Semipress extension that does X, following this page". If you only want to use an extension, see [Using extensions](using-extensions.md).
+
 An extension is a package with a `semipress` field and up to five exports:
 
 ```json

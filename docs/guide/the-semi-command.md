@@ -2,60 +2,71 @@
 
 *Every command and its options is in the [command reference](../reference/commands.md).*
 
-`semi` is the only thing that writes to the database. It reads the content
-folder and syncs it one way, from files to Supabase (database rows and Storage
-images), and never writes back. Run it from the repo root (or `cli/`):
+`semi` is the program that copies your writing to your database. It reads your content folder and copies it, one way, to your Supabase database (the text) and storage (the pictures). It never writes back to your files, and it is the only thing that writes to your database. Most of the time Claude Code runs it for you, and the Studio's **Update site** button runs the same thing. This page is for when you want to know what it's doing, or to run it yourself.
+
+## Running it
+
+From your `semipress` folder:
 
 ```bash
-npm run --silent semi -- publish --content-dir <content-folder> --dry-run --json
+npm run semi -- publish --content-dir ~/my-publication --dry-run
 ```
 
-What each part does:
+What each part means:
 
-- `npm run semi` runs the CLI's TypeScript source directly (no build step, so
-  it can't be stale) and loads the credentials in `cli/.env`, such as
-  `SUPABASE_DB_URL`. Without them the CLI stops with a `config` error. Copy
-  `cli/.env.example` to start.
-- `--silent` stops npm printing its own banner first, which would otherwise
-  break `--json` output for scripts and agents. Optional for plain text.
-- `--` tells npm that everything after it belongs to `semi`, not to npm.
-  Wherever the docs or `--help` say `semi <command>`, type
-  `npm run semi -- <command>`.
-- `publish --content-dir <content-folder>` syncs everything in that folder:
-  series, `site.yml`, posts and pages. Use an absolute path or `~/...`.
-- `--dry-run` checks everything and reports what would change, but writes
-  nothing. `--json` prints the result as structured data instead of text.
+- `npm run semi` runs Semipress's command-line program and loads your database settings from `cli/.env`. Without them it stops with a message saying what's missing. (`cli/.env.example` shows what goes in it.)
+- `--` tells npm that everything after it belongs to `semi`. Wherever the docs or a `--help` say `semi <command>`, type `npm run semi -- <command>`.
+- `publish --content-dir <folder>` copies everything in that folder: series, site settings, posts and pages. Use the full path or one starting `~/`.
+- `--dry-run` checks everything and reports what *would* change, but sends nothing. Always a safe thing to try first.
 
-In help text, `<angle brackets>` mark a value you fill in and `[square
-brackets]` mark something optional.
+To publish for real, run the same command without `--dry-run`. Only what changed is sent, so running it again is safe.
 
-To publish for real, run the same command without `--dry-run`. Only changed
-items are written (every sync is hash-gated), so re-running is safe.
+In help text, `<angle brackets>` mark a value you fill in and `[square brackets]` mark something optional. **Every command accepts `--help`.**
+
+## The commands
 
 | Command | What it does |
 | --- | --- |
-| `semi publish --content-dir <path> [--dry-run] [--json]` | Syncs the content folder to Supabase |
-| `semi schema [--json]` | Prints the frontmatter fields and directives the CLI understands. No database needed |
-| `semi migrate [--dry-run] [--baseline] [--contract] [--json]` | Brings the database to the schema this version expects (core and installed extensions) |
-| `semi init --content-dir <path> --name <text> --byline <text> [--welcome-post] [--no-git] [--json]` | Creates a new content folder (`site.yml`, About page, `CLAUDE.md`, drafts and assets folders, a `diagrams/` folder, a commented `diagram-style.yml`, and privacy and terms templates in `drafts/legal/`) and starts a local Git history. Only works on a new or empty folder |
-| `semi update [--check] [--json]` | Brings Semipress itself up to date from GitHub: `--check` only lists what's new. Updating only fast-forwards (it stops and changes nothing if you've changed Semipress's own code), installs new packages if needed, then runs `semi migrate`. Your writing, settings and keys aren't touched |
-| `semi import --all <site address> --content-dir <path> [--limit <n>] [--draft] [--json]` | Brings every free post of a Substack publication in one go (paid posts, podcasts and posts already in the folder are skipped, each with its reason; one failing post doesn't stop the rest) |
-| `semi check-site <address> --content-dir <path> [--json]` | Asks the live address what a visitor's browser would: posts load from this site, the Markdown version works, an unknown address goes to the previous site, the Site address matches, www and the bare domain both answer. Read-only; exit 4 if something fails |
-| `semi import --export <zip or folder> <site address> --content-dir <path> [--include-drafts] [--also-host <address>] [--json]` | Second pass from Substack's export: exact dates, paid posts as drafts marked `audience: paid` (never published), drafts only with `--include-drafts`; writes `drafts/migration-report.md` |
-| `semi import <url> --content-dir <path> [--slug <slug>] [--draft] [--json]` | Brings one of your own published posts (from Substack or any public page) into the content folder as Markdown, with its images stored beside it. Never changes the words |
-| `semi env [--open]` | Creates `cli/.env` and `web/.env.local` from their examples (never overwrites one that exists); `--open` opens both in a plain text editor |
-| `semi supabase create --name <name> --region <americas\|emea\|apac>` | Makes your Supabase project through Supabase's own API and fills in `cli/.env` and `web/.env.local`, printing no keys. You give it a Supabase access token (pasted into `cli/.env`), and it removes the token when done |
-| `semi host-vars <netlify\|railway>` | Gives your hosting service the site's two public settings, read from `web/.env.local` (nothing else is sent, no value is printed) |
-| `semi stop [--port <n>]` | Stops the site (port 3000) and the Studio (port 4000) running on this computer, on any system |
-| `semi open <address or file>` | Opens an address in your browser, or a file in a plain text editor |
-| `semi doctor [--content-dir <path>] [--json]` | Checks your setup (tools, credentials, database, migrations, extensions) and says how to fix what's wrong. Read-only |
+| `semi publish` | Copies your content folder to your database and storage. This is what **Update site** does. |
+| `semi schema` | Lists every field Semipress understands in a post, page, series or site settings. Needs no database. |
+| `semi init` | Creates a new content folder, with a starter About page, a notes file for Claude, drafts and assets folders, a diagram style file, privacy and terms templates, and its own Git history. Only works on a new or empty folder. |
+| `semi migrate` | Brings your database up to the version Semipress expects. See [migrate, update, import and doctor](more-commands.md). |
+| `semi update` | Brings Semipress itself up to date from GitHub, without touching your writing, settings or keys. |
+| `semi import` | Brings posts over from Substack or any public page. Never changes the words. |
+| `semi check-site` | Asks your live address what a visitor would see, to confirm your own site is the one answering. Read-only. |
+| `semi doctor` | Checks your setup and says how to fix what's wrong. Read-only. |
+| `semi env` | Creates your two settings files from their examples, ready to fill in. It never overwrites one that already exists. `--open` opens them for you. |
+| `semi supabase create` | Makes your Supabase project through Supabase's own service and fills in your settings files, printing no keys. You give it a Supabase access token, pasted into `cli/.env`, and it removes the token when it's done. |
+| `semi host-vars` | Gives your hosting service (Netlify or Railway) the site's two public settings. Nothing else is sent, and no value is printed. |
+| `semi studio` | Starts the Studio. |
+| `semi stop` | Stops the site (port 3000) and the Studio (port 4000) running on this computer. |
+| `semi open` | Opens an address in your browser, or a file in a plain text editor. |
+| `semi extension` | Installs, removes and lists extensions. |
 
-Every command accepts `--help`.
+## What the output means
 
-## What to expect
+A dry run prints one line for each item that would change, then a summary:
 
-With `--json`, a successful run prints one object. This is a dry run where
-nothing needs publishing:
+```text
+site: site (would sync)
+post: hello-world (would sync)
+
+Dry run: 2 item(s) would sync, 0 unchanged. Nothing was written.
+```
+
+Each item is marked one of:
+
+- **unchanged**: it matches what's already published, so nothing happens.
+- **would sync** (dry run) or **synced** (real run): it's new or changed.
+- **would remove** or **removed**: for posts only. The post's file is gone, so the real run deletes it from the site. Check these before publishing for real.
+
+A post's entry can also say it was **renamed from** an old address, which will redirect to the new one. In the summary, the count of items that would sync (or did) is what matters: **0 means there is nothing to publish.** After a real run, it should match what the dry run said.
+
+A post counts as changed when its text, or any diagram it uses, changed. Changing your watermark redraws every diagram.
+
+## For developers and agents
+
+Every command supports `--json`, which prints one machine-readable object instead of text, and failures exit with a distinct code per kind of problem (bad input, invalid content, missing config, network error, conflict). Add `--silent` to npm (`npm run --silent semi -- ...`) so npm's own banner doesn't break the JSON. A dry run's JSON looks like this:
 
 ```json
 {
@@ -70,19 +81,4 @@ nothing needs publishing:
 }
 ```
 
-- `ok: true` means every file validated. Check `summary` first.
-- Each item's `action` is one of:
-  - `unchanged`: the content matches what is already published, so nothing happens.
-  - `would-sync`: dry run only. The item is new or changed and the real run
-    would write it.
-  - `synced`: real run only. The item was written.
-  - `would-remove` / `removed`: posts only. The post's file is gone, so the
-    real run deletes it from the site (`removed`). Check these before
-    publishing for real.
-  - A post item may carry `previousSlug` when its slug changed; the old
-    address redirects to the new one.
-- In `summary`, `wouldSync` (dry run) and `synced` (real run) count what
-  changes. **`0` means there is nothing to publish.** After a real run, expect
-  `synced` to match what the dry run's `wouldSync` said.
-- A post counts as changed when its text or any diagram it references changed.
-  Changing the watermark image re-renders every diagram.
+`ok: true` means every file validated. Each item's `action` is `unchanged`, `would-sync`, `synced`, `would-remove` or `removed`. The agent skill [`semipress-cli`](../../.claude/skills/semipress-cli/SKILL.md) holds the full command reference, JSON shapes and exit codes.

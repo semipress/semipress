@@ -1,8 +1,6 @@
 # Setting up by hand
 
-The [guided setup](guided-setup.md) does all of this for you. If you'd rather do it yourself,
-or hand this to your agent and work through it together, these are the steps. They are
-meant for someone comfortable in a terminal.
+This page is for someone comfortable in a terminal. Most writers should use [Getting started](../getting-started.md) instead, where Claude Code does all of this and explains each step. If you'd rather do it yourself, or hand this page to your agent and work through it together, these are the steps.
 
 You need Node.js 22.9 or newer, Git, and a free [Supabase](https://supabase.com)
 project. (If a command stops with `bad option: --env-file-if-exists`, your
@@ -91,7 +89,7 @@ npm run semi -- studio --content-dir ~/my-publication
 ```
 
 A local editor for posts: a form for the details, a Markdown body with a live
-preview, and a Publish button. See
+preview, and an **Update site** button. See
 [The Studio](the-studio.md).
 
 `npm run semi -- <command>` is how you run the `semi` CLI from this repo, so
@@ -110,7 +108,7 @@ the commands, the safe dry-run-first workflow and how to read the results, and
 [`CLAUDE.md`](../../CLAUDE.md) gives it the project's rules. The same goes for setup:
 Claude can walk you through steps 1 to 7 above and explain anything that fails.
 
-## Using `semi` with agents
+## For developers: using `semi` with agents
 
 The `semi` CLI (in `cli/`) is agent-friendly: every command supports
 `--json` for machine-readable output and `--help` for usage, `semi publish`

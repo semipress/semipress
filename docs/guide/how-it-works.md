@@ -1,83 +1,51 @@
 # How Semipress works
 
-*The fields you can set on posts, pages and series are in the [fields reference](../reference/content-fields.md).*
+*Every field you can set on a post, page or series is listed in the [fields reference](../reference/content-fields.md).*
 
-## What works today
+## The idea in a minute
 
-You write Markdown files in a content folder on your computer. The Studio, a local
-editor, edits them: posts, pages, series and every setting in `site.yml` including the
-theme; renaming and removing posts (old addresses redirect); making diagrams from a
-selection with Claude; suggesting search metadata; and a "Copy for the newsletter"
-version of a post that pastes cleanly into Substack's editor. `semi publish` copies the
-files one way into your Supabase database, and the Next.js site reads from there. Setup,
-tour, updates and putting the site online are guided by Claude Code skills (see
-[Guided setup](guided-setup.md)). Not built yet: readers and comments, a rich-text editor
-in the Studio, and a Studio editor for the redirects list. See [`roadmap.md`](../../roadmap.md).
+Your writing is a folder of ordinary files on your computer. You edit them in **the Studio**, a writing app that runs on your computer, and see the page as readers will see it beside what you type. When you choose **Update site**, Semipress copies what changed into **your own database** (a free Supabase account in your name), and your website shows that copy.
+
+The copy only ever goes one way. Your files are always the original: nothing on the website, and nothing in the database, can change them.
+
+## What you can do today
+
+- **Write and edit** posts, pages and series in the Studio, with a live preview. Everything you type is saved as a file on your computer.
+- **Change every site setting** in the Studio, including the fonts and colours, without touching code.
+- **Rename or remove** a post, and the old address keeps working.
+- **Make diagrams** from text you select, in your own colours and fonts. Claude drafts them.
+- **Get search text suggested** (a description, a summary, topics) so search engines and AI tools understand each post. Nothing is saved until you choose.
+- **Copy a post for your newsletter** in a form that pastes cleanly into Substack's editor.
+- **Set the whole thing up, take a tour, update it and put it online** by talking to Claude Code. See [Guided setup](guided-setup.md).
+
+**Not built yet:** reader accounts and comments, a rich-text editor in the Studio (posts are Markdown today), sending newsletters from your own site, and a Studio editor for the redirects list. The [roadmap](../../roadmap.md) has the plan.
 
 ## What gets published
 
-`semi publish` is the only thing that writes to the database. It syncs, in order: series,
-`site.yml`, posts, pages. Every sync is hash-gated, so running it again on unchanged
-files changes nothing.
+Publishing never changes your files. It copies, in this order: your series, your site settings, your posts, your pages. Publishing again with nothing changed changes nothing, so it's always safe to run.
 
-- **Posts** are frontmatter plus Markdown (with the custom directives) rendered to HTML.
-  Diagrams a post references are rendered to PNG by Playwright, cropped to their content,
-  watermarked if you set a watermark, and uploaded to the `diagrams` Storage bucket. A
-  post is republished when the post or any diagram it references changes.
-- **Post images** are pictures stored next to their post
-  (`posts/<folder>/images/photo.png`) and written as plain Markdown,
-  `![alt](images/photo.png)`. `semi publish` checks each one (it must be inside the post's
-  own folder, a PNG, JPG, GIF, WebP or AVIF file, and at most 10 MB; a dry run reports a
-  problem), uploads it to the public `post-images` bucket under a name made from the file's
-  contents, and publishes the post with the public address. An unchanged image isn't
-  uploaded again, and replacing only an image's bytes republishes the post. Web images
-  (`https://...`) are left alone. The Studio's preview shows local images from your folder,
-  and "Copy for the newsletter" uses the public addresses (and warns until you've
-  published). Images you stop using stay in the bucket. Not supported yet: SVG images and
-  reference-style `![alt][ref]` images.
-- **Pages** (`pages/*.md`), **series** (`series/*.yml`) and **`site.yml`** (site title,
-  hero headline and publication description, menu, creator bio, footer and more; run
-  `semi schema` for every field).
-- **Checks.** Slugs must be lowercase letters, digits and hyphens. Posts and pages may not
-  use a reserved slug (`p`, `series`, `topics`, `feed`, `api`, `go`, `ext`). A series needs
-  a valid slug and a title. `site.yml` needs `site_title` and `hero.headline`; the other
-  fields are optional. Problems stop the publish with a plain message, even on a dry run.
+- **Posts.** Each is Markdown text, rendered into a web page. A post is sent again when the post, or any diagram it uses, changes.
+- **Diagrams.** A diagram you've added to a post is turned into a picture, cropped to its content, stamped with your watermark if you have one, and uploaded.
+- **Pictures in posts.** Keep a post's pictures in an `images` folder beside it and write them as `![description](images/photo.png)`. Each must be a PNG, JPG, GIF, WebP or AVIF file, at most 10 MB, and inside that post's own folder. Semipress checks them when you publish (a dry run reports any problem) and uploads each one once; a picture that hasn't changed isn't uploaded again. Pictures from other websites (`https://...`) are left as they are. The Studio's preview shows your local pictures, and "Copy for the newsletter" uses their public addresses (and warns you until you've published). Pictures you stop using stay in storage. Not supported yet: SVG pictures.
+- **Pages, series and site settings.** Pages are `pages/*.md`, series are `series/*.yml`, and your site settings are `site.yml`.
 
-## The public site
+**Checks before anything is sent.** Addresses (slugs) can use only lowercase letters, digits and hyphens. A post or page can't use one of these reserved words as its address: `p`, `series`, `topics`, `feed`, `api`, `go`, `ext`. A series needs a valid address and a title. `site.yml` needs a `site_title` and a `hero.headline`. If something is wrong, publishing stops with a plain message saying what, even on a dry run (a "what would change" check that sends nothing).
+
+## What readers see
 
 | Address | What it shows |
 | --- | --- |
-| `/` | The headline, publication description and creator bio, the subscribe box and your 20 most recent posts |
-| `/p/<slug>` | A post: title, reading time, a contents list and series sidebar, the body (diagrams open larger; prompt blocks have a copy button), previous and next links |
-| `/series/<slug>` | A series: title, blurb and its posts in order |
-| `/<slug>` | A page from `pages/*.md`, for example `/about`; unknown addresses show a not-found page or go to your previous site (see [Links to a previous site](publishing-and-addresses.md#links-to-a-previous-site)) |
+| `/` | Your headline, publication description and bio, the signup box and your 20 most recent posts |
+| `/p/<address>` | A post: title, reading time, a contents list and series list, the text (diagrams open larger; prompt blocks have a copy button), and links to the previous and next post |
+| `/series/<address>` | A series: its title, a short description and its posts in order |
+| `/<address>` | A page, for example `/about`. An address your site doesn't have shows a "not found" page, or goes to your previous site (see [Links to a previous site](publishing-and-addresses.md#links-to-a-previous-site)) |
 
-Changes you publish show up within about five minutes (pages are cached and refreshed on
-that schedule). The share button under a post copies its link with tracking parameters
-(`utm_source=share`).
+Changes you publish show up within about five minutes.
 
-**Menu and logo.** The menu has a home link first (its label comes from `home_label`,
-default "Home"), then the `nav` list from `site.yml`. The logo and square icon come from
-`images.logo` and `images.icon`; with no logo the site shows your title as text.
+**Menu and logo.** The menu starts with a home link (labelled "Home" unless you change it), then the links you choose. With no logo, the site shows your title as text.
 
-**Footer.** Optional, set in `site.yml`; with neither key, no footer shows:
+**Footer.** Optional. You can set a copyright name and a list of links. The year is added for you. With neither, no footer shows. Privacy and terms pages are ordinary pages: write them, then link them from the footer. `semi init` puts starter templates in `drafts/legal/` for you to review.
 
-```yaml
-footer:
-  copyright: "My Publication"   # shows as "© <current year> My Publication"
-  links:
-    - label: "About"
-      href: "/about"
-```
+**Signup box.** If you've set a **Subscribe URL** (for example `https://yourname.substack.com/subscribe`), a signup box appears on the home page and under every post. It sends the reader to that page, with their email filled in, in a new tab, and they finish signing up there. Any newsletter provider whose signup page accepts an email in its address works the same way. Nothing is sent from your site.
 
-Privacy and terms pages are ordinary pages (`pages/privacy.md`, `pages/terms.md`); link
-them from the footer. `semi init` puts templates in `drafts/legal/` for you to review.
-
-**Subscribe box.** Shown on the home page and under every post when `subscribe_url` is set
-in `site.yml` (for example `https://yourname.substack.com/subscribe`), hidden otherwise. It
-is a plain form that sends the reader to that page with their email filled in, in a new
-tab, and they finish the signup there. Any newsletter provider whose subscribe page
-accepts an `email` query parameter works the same way. Nothing is sent from your site.
-
-**Look.** Fonts and colours come from `theme` in `site.yml` (see [Theme](site-settings-and-theme.md#theme)); with no
-theme the defaults apply.
+**Look.** Fonts and colours come from your theme (see [Site settings and theme](site-settings-and-theme.md#theme)). With no theme, sensible defaults apply.

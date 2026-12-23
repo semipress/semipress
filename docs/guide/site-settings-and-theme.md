@@ -2,107 +2,80 @@
 
 *Every `site.yml` field, with its type, is listed in the [site.yml reference](../reference/site-yml.md).*
 
-`site.yml` lives in the content repo, not in this codebase
-(`<content-folder>/site.yml`). It holds `site_title`,
-the homepage hero `headline`, and optional `hero.subheadline` (the
-publication description, under the headline), `nav` (links after Home; the
-navbar itself always shows), `creator_bio` (Markdown, under the description;
-`bio` is its old name), `footer` (`copyright`, `links`), `description`, `author`, `home_label`,
-`subscribe_url`, `email` (`from` and `reply_to`, see [Email](email.md)), `site_url` (your site's public address, used for links in
-newsletter copies and the sitemap), `previous_site_url` (see [Links to a previous
-site](publishing-and-addresses.md#links-to-a-previous-site)), `empty_state`, `images` (`logo`, `icon`, `favicon`, `social`,
-`watermark`) and `theme` (fonts and colours) — run `semi schema` for every field, or see
-`CLAUDE.md`'s Content folder section for the shape. Edit it in the
-Studio's Site tab, or directly with any editor.
-## Site images
+Your site's settings live in one file, `site.yml`, in your content folder. You can change all of them in the Studio's **Site** tab, which is easier and checks your entries, or edit the file with any text editor. Either way, **a change isn't live until you choose Update site**.
 
-`images.*` paths in `site.yml` are relative to the content folder and must
-stay inside it (by convention in `<content-folder>/assets/`).
-`logo`, `icon` and `favicon` accept png, jpg, webp, svg or ico (favicon and
-icon may be ico) and are uploaded by `semi publish` to the public
-`site-assets` bucket under a content-hashed name (`logo-3fa9c1d2.png`), so a
-changed image gets a new URL. Editing only an image re-syncs `site.yml`.
-`watermark` (png, jpg, webp or svg) is never uploaded: the diagram renderer
-reads it locally, and its bytes feed every diagram's hash, so swapping it
-re-renders all diagrams on the next publish. With no watermark, diagrams get
-none. `--dry-run` checks that every image exists and has a supported type.
+## What's in it
+
+| Setting | What it does |
+| --- | --- |
+| `site_title` | Your publication's name, shown in the menu, the browser tab and link previews. Required. |
+| `hero.headline` | The large line at the top of your home page. Required. |
+| `hero.subheadline` | A line or two about your publication, under the headline. |
+| `creator_bio` | A short bio about you, in Markdown, under that description. (Its old name, `bio`, still works.) |
+| `nav` | Links in the menu, after the Home link. The menu itself always shows. |
+| `home_label` | What the first menu link says. "Home" if you leave it out. |
+| `footer` | A copyright name and a list of links. The year is added for you. |
+| `description` | What search engines and link previews show for your home page. |
+| `author` | The name shown as the author of your posts. |
+| `subscribe_url` | Where the signup box sends readers. With none, the box is hidden. |
+| `site_url` | Your site's public address, for example `https://yourname.com`. Used for links in newsletter copies and your sitemap. |
+| `previous_site_url` | Where your writing lived before. See [Links to a previous site](publishing-and-addresses.md#links-to-a-previous-site). |
+| `redirects` | Old addresses you want to send somewhere on purpose. See [Your own redirects list](publishing-and-addresses.md#your-own-redirects-list). |
+| `empty_state` | What the home page says before you've published a post. |
+| `email` | The sender and reply address for emails sent by extensions. See [Email](email.md). |
+| `images` | Your logo, icon, favicon, link-preview image and diagram watermark. |
+| `theme` | Fonts and colours. See below. |
+| `extensions` | Extensions you've turned on. See [Using extensions](using-extensions.md). |
+
+Run `semi schema` for the full list with every detail.
+
+## Images
+
+The paths under `images` are relative to your content folder and must stay inside it. By convention they live in `assets/`.
+
+- **Logo, icon and favicon** can be PNG, JPG, WebP, SVG or ICO (the icon and favicon can be ICO). Publishing uploads each one under a name that includes a fingerprint of its contents, so a changed image always gets a new address and nobody sees a stale copy.
+- **Watermark** (PNG, JPG, WebP or SVG) is never uploaded. It's stamped onto your diagrams when they're turned into pictures, so swapping it redraws all your diagrams on the next publish. With no watermark, diagrams have none.
+- **A dry run** checks that every image exists and has a supported type.
 
 ## Theme
 
-The optional `theme` section sets the site's fonts and colours:
+The `theme` section sets your site's fonts and colours. Every part is optional, and anything you leave out keeps the default (Source Serif 4 for headings, Inter for text, and the colours below).
 
 ```yaml
 theme:
   fonts:
     heading:              # titles and headings
-      name: Fraunces      # the CSS family name
+      name: Fraunces      # the font's family name
       files: [assets/fonts/fraunces.woff2, assets/fonts/fraunces-italic.woff2]
     body:                 # post text and everything else
       name: Inter
       files: [assets/fonts/inter.woff2]
-  colors:                 # hex
+  colors:                 # hex colours
     text: "#1a1a1a"
     background: "#fdfcfa"
     accent: "#1a6f9e"     # links, quote borders, new diagrams
     muted: "#6b6b6b"      # captions, dates, secondary text
 ```
 
-- Every key is optional; anything left out keeps the default (Source Serif 4,
-  Inter and the colours shown).
-- Font files are `.woff2`, `.woff`, `.ttf` or `.otf` inside the content folder.
-  One variable font file covers every weight; static fonts need a file per
-  weight and style. Semipress reads each file's weight and style itself. Fonts
-  from Google Fonts work: download them into `assets/fonts/`. A paid font needs a
-  licence that allows embedding on a website; that's your responsibility.
-- `semi publish` (and `--dry-run`) fails with the field named when a colour
-  isn't hex or a font file is missing, outside the folder, of another type or
-  unreadable. It uploads font files to `site-assets` under hash-based names
-  (`font-3fa9c1d2.woff2`) and stores the generated CSS in
-  `site_setting.theme_css`. Changing a font file re-syncs `site.yml`.
-- On the site, each theme font comes first in its stack, then the built-in
-  font, then system fonts, so a font that fails to load falls back cleanly.
-- The theme also sets new diagrams' text colour, accent and font (see the
-  diagram *Style guide*). Existing diagrams keep the colours in their files.
+- **Font files** are `.woff2`, `.woff`, `.ttf` or `.otf` files inside your content folder. One variable font file covers every weight; static fonts need a file for each weight and style. Semipress reads each file's weight and style itself. Fonts from Google Fonts work: download them into `assets/fonts/`. A paid font needs a licence that allows use on a website, which is your responsibility.
+- **If something is wrong**, publishing (and a dry run) fails and names the field: a colour that isn't a hex colour, or a font file that is missing, outside the folder, the wrong type or unreadable.
+- **If a font doesn't load**, the site falls back cleanly: your font first, then the built-in font, then the reader's system fonts.
+- **Diagrams:** the theme also sets the text colour, accent and font of *new* diagrams (see [Diagrams](diagrams.md)). Diagrams you've already made keep the colours in their files.
 
 ### Making a theme change live
 
-1. **Save** (in the Studio's Site tab) or edit `site.yml` by hand. This only
-   changes the file on your machine.
-2. **Update site** (in the Studio), or `semi publish`. This uploads any new
-   font files and stores the theme in the database. If the Studio has unsaved
-   theme edits, Update site offers to save them first.
-3. **Commit and push** the content repo (the Studio commits on Publish; Push
-   sends it), so GitHub matches what's live.
-4. **Wait up to 5 minutes.** The site refreshes each page from the database
-   every 5 minutes, so the new fonts and colours appear on the next refresh.
+1. **Save** in the Studio's Site tab, or edit `site.yml` yourself. This changes only the file on your computer.
+2. **Update site** in the Studio. This uploads any new font files and stores the theme in your database. If you have unsaved theme edits, Update site offers to save them first.
+3. **Push**, so your backup on GitHub matches what's live. (Update site commits your files; Push sends them.)
+4. **Wait up to five minutes.** The site refreshes each page every five minutes, so your new fonts and colours appear on the next refresh.
 
-The deployed site must be running a version of `web/` that includes the theme.
-If your host deploys automatically
-when `main` changes, it already does; otherwise deploy first.
+Your deployed site must be running a version of Semipress that includes the theme. If your host deploys automatically when your code changes, it already is. Otherwise, deploy first.
 
-## Publishing notes
+## Good to know
 
-The command and the environment setup are in [The semi command](the-semi-command.md).
+- **A little raw HTML is fine, and it's cleaned.** You can put some HTML in a post or page (`<kbd>`, `<sup>`, `<details>`, tables, links, images) and it stays. Scripts, embedded frames (iframes), styles, forms, event handlers such as `onclick` and `javascript:` links are removed when the site is built, so a post can't run code on your site. Publishing and the Studio's preview both tell you what was removed ("Some raw HTML was removed for safety: `<iframe>`"). Your Markdown file is never changed, only the published copy. To embed a YouTube video, use the `::video` block instead of an iframe. The first publish after this change rebuilds every post and page once.
+- **A dry run checks, but sends nothing.** `semi publish --dry-run` catches problems (an unknown series, say) and reports what *would* change, without writing to your database. You can't see a dry run on your site, because the site reads from the database, not from your files.
+- **The summary counts everything.** "Done. N item(s) synced, M unchanged" counts every kind of item, not only posts.
+- **On your own computer**, refresh the page after publishing to see a change straight away.
 
-- **Raw HTML is cleaned when the site is built.** You can put a little
-  HTML in a post or page (`<kbd>`, `<sup>`, `<details>`, tables, links,
-  images), and it stays. Scripts, iframes (embedded frames), styles, forms,
-  event handlers such as `onclick`, and `javascript:` links are removed, so a
-  guest or contributor can't run code on your site. Publishing and the Studio's
-  preview both tell you what was removed ("Some raw HTML was removed for
-  safety: `<iframe>`"). Your Markdown file is never changed, only the
-  published copy. To embed a YouTube video, use `::video` instead of an iframe.
-  The first publish after this change rebuilds every post and page once.
-
-- `--dry-run` only **validates** (catches things like an unknown
-  series reference) and reports what *would* change — it writes
-  nothing to the database. A dry run can never be "seen" on
-  localhost, since the dev server reads from Supabase, not from
-  `site.yml` directly.
-- The final summary counts every item type ("Done. N item(s) synced, M
-  unchanged"), not just posts — a run that only syncs `site.yml` used to
-  print "0 post(s) synced", which looked like nothing happened.
-- Drop `--dry-run` to actually write the change to the live Supabase
-  `site_setting` row. Refresh the local dev server afterward to see
-  it — `getSiteSettings()` isn't deduped across requests in dev mode,
-  so a normal page refresh picks up the new value immediately.
+For the command itself and the environment setup, see [The semi command](the-semi-command.md).
