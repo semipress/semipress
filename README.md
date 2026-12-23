@@ -65,8 +65,8 @@ made up):
 ## What it can't do yet
 
 Semipress is early. Not built yet: comments and reader accounts, a rich-text editor
-(posts are Markdown today), sending newsletters from your own site, a guided custom
-domain cutover, and Linux setup. Windows setup is written and its automated tests pass, but it hasn't been run end to end on a real Windows PC yet, so expect rough edges. The plan is in
+(posts are Markdown today), sending newsletters from your own site, and Linux setup. A guided custom
+domain cutover exists but is still being tested. Windows setup is written and its automated tests pass, but it hasn't been run end to end on a real Windows PC yet, so expect rough edges. The plan is in
 [`roadmap.md`](roadmap.md).
 
 ## Start here: set it up with Claude
