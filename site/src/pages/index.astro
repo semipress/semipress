@@ -179,7 +179,7 @@ const stages = [
         <p class="ask"><b>Where would you like to use Claude Code?</b></p>
         <div class="choices">
           <button type="button" class="choice" data-pick="app"><b>In the Claude app</b><span>The easiest way. No terminal, no typing commands. Recommended if you're not sure.</span></button>
-          <button type="button" class="choice" data-pick="terminal"><b>In a terminal</b><span>For people who already use one, or prefer to. Mac Terminal or Windows PowerShell.</span></button>
+          <button type="button" class="choice" data-pick="terminal"><b>In a terminal or an editor like VS Code</b><span>For people who already use one of these, or prefer to. Many writers end up here.</span></button>
         </div>
         <p class="more">You need a Claude plan that includes Claude Code, and a Mac or a Windows PC.</p>
       </div>
@@ -198,12 +198,12 @@ const stages = [
 
       <div data-view="terminal" hidden>
         <button type="button" class="back" data-back>← Choose again</button>
-        <p class="path">In a terminal</p>
+        <p class="path">In a terminal or an editor like VS Code</p>
         <ol class="steps">
           <li><b>Install Claude Code and sign in.</b> Follow the <a href="https://code.claude.com/docs/en/quickstart">official quickstart</a> for your computer. When it works, typing <code>claude</code> in a terminal opens Claude Code and asks you to sign in.</li>
           <li><b>Make an empty folder for your publication.</b> Name it after your publication, for example <code>The Quiet Desk</code>, and put it in your <b>home folder</b> (the one named after you), not in Documents or Desktop.</li>
-          <li><b>Open a terminal in that folder.</b> <i>Mac:</i> press Cmd+Space, type Terminal, press Enter, then type <code>cd ~/"The Quiet Desk"</code> (your folder's name, in quotes) and press Enter. <i>Windows:</i> open the Start menu, type PowerShell, press Enter, then type <code>cd "$HOME\The Quiet Desk"</code> and press Enter.</li>
-          <li><b>Start Claude Code.</b> Type <code>claude</code> and press Enter. A VS Code user can instead open the folder in VS Code and start Claude Code there.</li>
+          <li><b>Open a terminal in that folder.</b> <i>In VS Code (or a similar editor):</i> choose File, then Open Folder, pick your empty folder, then Terminal, then New Terminal. It opens already inside the folder. <i>Mac Terminal:</i> press Cmd+Space, type Terminal, press Enter, then type <code>cd ~/"The Quiet Desk"</code> (your folder's name, in quotes) and press Enter. <i>Windows PowerShell:</i> open the Start menu, type PowerShell, press Enter, then type <code>cd "$HOME\The Quiet Desk"</code> and press Enter.</li>
+          <li><b>Start Claude Code.</b> Type <code>claude</code> and press Enter. (If you use Claude Code's VS Code extension instead, open its panel with the folder open and continue from the next step.)</li>
           <li><b>Copy the prompt.</b> <button type="button" class="copy" data-copy>Copy the prompt</button> <span class="copied" role="status" aria-live="polite"></span><div class="prompt small"><p class="prompt-text">{prompt}</p></div></li>
           <li><b>Paste it and press Enter.</b> Claude takes it from there, one step at a time. Say yes if your computer asks whether Claude may make changes: it's installing the tools your site needs.</li>
         </ol>
