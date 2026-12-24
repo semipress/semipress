@@ -26,13 +26,42 @@ This is the part most writers care about most, so give it the time. **They do it
 Open the Studio's **Site** tab (it has a live preview beside the settings). Walk through, one area at a time,
 and let them try things and see the preview change:
 - **Name and headline:** the publication name, the homepage headline and sub-headline, their bio.
-- **Look:** **Theme** (fonts, text and background colours, the accent; the Studio warns if text is hard to read), then the **logo,
-  icon and favicon** (the picture files go in `content/assets/`; offer to copy a file there for them, since that's a
+- **Colours:** **Theme**, then the text, background, accent and muted colours: each has a colour picker, the sample beside it
+  changes as they choose, and the Studio warns if the text gets hard to read. Try a few; **Use default** undoes any of them.
+- **Fonts:** be straight about this: Semipress's own fonts are **Source Serif 4 for titles and Inter for text**, and those are what
+  the site uses until they add another. There's no menu of other fonts built in. Ask once: "Would you like a different font for
+  your titles or your text?" If not, move on. If so, follow **Adding a font** below.
+- **Logo, icon and favicon:** the picture files go in `content/assets/` (offer to copy a file there for them, since that's a
   file move the Studio can't do).
 - **Menu and footer:** the links in the header and footer.
 - **Subscribe URL:** their newsletter provider's signup page (the tour explains it).
 Leave **Site address** empty unless they already have the domain they'll use. Then **Update site** (top bar), and look at
 http://localhost:3000 together. Remind them they can come back to the Site tab any time, with no help from you.
+
+### Adding a font
+Say what you're doing in plain words: "A font is a file. I'll fetch the font you pick into your content folder's `assets/fonts` folder,
+and you'll choose it in the Studio."
+1. **They choose.** They browse https://fonts.google.com (free, open licences that allow use on a website), pick a font for titles
+   and/or text, and tell you its **exact name**, for example "Lora" or "Playfair Display". One font can do both. A **paid font** needs
+   a licence that allows use on a website, which is their responsibility; don't fetch fonts from random sites.
+2. **You fetch the files**, after saying what and from where: Fontsource's copy of Google's open fonts, served by jsDelivr.
+   The font's id is its name in lowercase with hyphens (`Playfair Display` is `playfair-display`). From `semipress/`:
+   - Make the folder: `mkdir -p ../content/assets/fonts` (on Windows PowerShell: `New-Item -ItemType Directory -Force ../content/assets/fonts`).
+   - Regular, bold and italic, one command each (on Windows use `curl.exe`):
+     `curl -fL -o ../content/assets/fonts/<id>-400.woff2 https://cdn.jsdelivr.net/fontsource/fonts/<id>@latest/latin-400-normal.woff2`
+     then the same with `latin-700-normal` (bold) and `latin-400-italic` (italic, if they use it; skip it if that file isn't found).
+   - **If the font has a variable version**, one file covers every weight, so try it first:
+     `curl -fL -o ../content/assets/fonts/<id>.woff2 "https://cdn.jsdelivr.net/fontsource/fonts/<id>:vf@latest/latin-wght-normal.woff2"`.
+     If it says not found, use the three files above. Check each file arrived (`ls -l ../content/assets/fonts`; none should be tiny or empty).
+   - These are the **latin** letters: right for English and most European languages. For Cyrillic, Greek, Vietnamese or accented Latin
+     beyond that, replace `latin` in the file names with `cyrillic`, `greek`, `vietnamese` or `latin-ext` (ask which they write in).
+   - If a download fails (a name typo is most likely), check the exact name at https://fontsource.org/fonts; or they can download the font from
+     Google Fonts themselves, and you move the `.woff2`, `.ttf` or `.otf` files from Downloads into `content/assets/fonts/`.
+3. **They apply it in the Studio**: **Site**, **Theme**, **Fonts**. In the **Heading font** (titles) or **Body font** (text) box they type the
+   family name **exactly** (for example `Lora`), then tick that font's files in the list below (the Studio lists everything in `assets/`
+   and describes each file's weight and style). The **Sample** beside it changes as they go. If they didn't tick a bold file, the Studio says
+   so; the bold file (`700`) fixes it. Then **Update site** and look at http://localhost:3000.
+4. If the sample doesn't change, the name isn't an exact match or no file is ticked: check both with them.
 
 ## 2. Their own privacy policy and terms
 Explain why, plainly: while readers were on a platform such as Substack, that platform's policies covered them. On

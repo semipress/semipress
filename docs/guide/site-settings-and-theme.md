@@ -57,7 +57,10 @@ theme:
     muted: "#6b6b6b"      # captions, dates, secondary text
 ```
 
-- **Font files** are `.woff2`, `.woff`, `.ttf` or `.otf` files inside your content folder. One variable font file covers every weight; static fonts need a file for each weight and style. Semipress reads each file's weight and style itself. Fonts from Google Fonts work: download them into `assets/fonts/`. A paid font needs a licence that allows use on a website, which is your responsibility.
+- **Your site starts with two fonts**: Source Serif 4 for titles and Inter for text. There's no menu of other fonts: to use another, you add its font files, then choose them in the Studio's **Site** tab under **Theme**, **Fonts**.
+- **Font files** are `.woff2`, `.woff`, `.ttf` or `.otf` files inside your content folder. One variable font file covers every weight; static fonts need a file for each weight and style. Semipress reads each file's weight and style itself. Fonts from Google Fonts work: download them into `assets/fonts/`.
+
+  **To try a font quickly**, ask Claude Code: "I'd like to use the Lora font for my titles." It fetches the files from Fontsource's copy of Google's open fonts (for example `https://cdn.jsdelivr.net/fontsource/fonts/lora@latest/latin-400-normal.woff2`, and `latin-700-normal` for bold) into `assets/fonts/`. Then in the Studio, under **Theme**, **Fonts**, type the font's family name exactly (`Lora`) in the **Heading font** or **Body font** box and tick its files. The **Sample** beside it shows the result, and the Studio warns if you haven't chosen a bold file. Those downloads are the Latin letters, which suits English and most European languages; for other alphabets Fontsource has `cyrillic`, `greek`, `vietnamese` and `latin-ext` versions of each file. A paid font needs a licence that allows use on a website, which is your responsibility.
 - **If something is wrong**, publishing (and a dry run) fails and names the field: a colour that isn't a hex colour, or a font file that is missing, outside the folder, the wrong type or unreadable.
 - **If a font doesn't load**, the site falls back cleanly: your font first, then the built-in font, then the reader's system fonts.
 - **Diagrams:** the theme also sets the text colour, accent and font of *new* diagrams (see [Diagrams](diagrams.md)). Diagrams you've already made keep the colours in their files.
