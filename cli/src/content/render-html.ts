@@ -89,6 +89,35 @@ function markSourcePositions(hast: any): void {
   for (const child of hast.children ?? []) walk(child, true);
 }
 
+// A paragraph that is only an image with a title (Markdown: ![alt](src "caption"))
+// becomes <figure class="image"><img><figcaption>, like a diagram. Keep the styles in
+// step with web/app/globals.css and renderEmailHtml.
+function captionedImages(hast: any): void {
+  const walk = (node: any) => {
+    const kids: any[] = node.children ?? [];
+    for (let i = 0; i < kids.length; i++) {
+      const p = kids[i];
+      if (p.type === "element" && p.tagName === "p") {
+        const real = (p.children ?? []).filter((c: any) => !(c.type === "text" && !c.value.trim()));
+        const img = real[0];
+        if (real.length === 1 && img.type === "element" && img.tagName === "img" && typeof img.properties?.title === "string" && img.properties.title) {
+          const { title, ...rest } = img.properties;
+          kids[i] = {
+            type: "element",
+            tagName: "figure",
+            properties: { className: ["image"], ...(p.properties?.dataSrcStart !== undefined ? { dataSrcStart: p.properties.dataSrcStart, dataSrcEnd: p.properties.dataSrcEnd } : {}) },
+            children: [{ ...img, properties: rest }, { type: "element", tagName: "figcaption", properties: {}, children: [{ type: "text", value: title }] }],
+            position: p.position,
+          };
+          continue;
+        }
+      }
+      walk(p);
+    }
+  };
+  walk(hast);
+}
+
 export function renderHtml(
   tree: Root,
   diagramUrls: Map<string, string>,
@@ -105,7 +134,10 @@ export function renderHtml(
   return toCleanHtml(clone, {
     trusted,
     warn: options.warn,
-    before: options.sourcePositions ? markSourcePositions : undefined,
+    before: (hast) => {
+      if (options.sourcePositions) markSourcePositions(hast);
+      captionedImages(hast);
+    },
     after: (hast) => unified().use(rehypeSlug).runSync(hast),
   });
 }

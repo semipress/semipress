@@ -122,6 +122,12 @@ function toEmailNodes(nodes: any[], opts: EmailOptions, depth = 0): any[] {
       out.push(...toEmailNodes([tableToList(node)], opts, depth));
       continue;
     }
+    // An image on its own line with a title is a captioned image: a figure, like a diagram.
+    if (node.type === "paragraph" && node.children?.length === 1 && node.children[0].type === "image" && node.children[0].title) {
+      const img = node.children[0];
+      out.push(...diagramNodes({ src: "", alt: img.alt ?? "", caption: img.title }, absolute(img.url, opts.siteUrl)));
+      continue;
+    }
     const copy = { ...node };
     if ((copy.type === "link" || copy.type === "image") && typeof copy.url === "string") copy.url = absolute(copy.url, opts.siteUrl);
     if (copy.children) copy.children = toEmailNodes(copy.children, opts, depth);

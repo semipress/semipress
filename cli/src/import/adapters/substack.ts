@@ -48,7 +48,8 @@ export const substack: Adapter = {
     }
     // Headings carry a hidden "copy link" control.
     for (const el of body.querySelectorAll(".header-anchor-parent, .header-anchor")) el.remove();
-    // A captioned image becomes an image, then its caption as an italic line.
+    // A captioned image becomes an image that carries its caption as its title
+    // (Markdown: ![alt](src "caption")), which the site and the newsletter copy show as a caption.
     for (const box of [...body.querySelectorAll(".captioned-image-container, figure")]) {
       if (!box.parentNode) continue;
       const img = box.querySelector("img");
@@ -64,18 +65,11 @@ export const substack: Adapter = {
       const clean = doc.createElement("img");
       clean.setAttribute("src", src || img.getAttribute("src") || "");
       clean.setAttribute("alt", img.getAttribute("alt") || "");
-      p.append(clean);
       const caption = box.querySelector("figcaption");
       const captionText = caption ? text(caption) : "";
-      const replacement = [p];
-      if (captionText) {
-        const c = doc.createElement("p");
-        const em = doc.createElement("em");
-        em.textContent = captionText;
-        c.append(em);
-        replacement.push(c);
-      }
-      box.replaceWith(...replacement);
+      if (captionText) clean.setAttribute("title", captionText);
+      p.append(clean);
+      box.replaceWith(p);
     }
   },
 };

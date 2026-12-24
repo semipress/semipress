@@ -173,3 +173,17 @@ test("raw HTML inside an extension directive's body is cleaned too", async () =>
   assert.match(html, /<div class="box">/);
   assert.doesNotMatch(html, /<script|bad\(\)/);
 });
+
+test("an image on its own line with a title becomes a figure with a caption", () => {
+  const tree = parseBody('![My desk](https://cdn.example/desk.jpg "My desk, in its corner.")\n');
+  const html = renderHtml(tree, new Map());
+  assert.match(html, /<figure class="image"><img src="https:\/\/cdn\.example\/desk\.jpg" alt="My desk"[^>]*><figcaption>My desk, in its corner\.<\/figcaption><\/figure>/);
+  assert.doesNotMatch(html, /<p><img/);
+});
+
+test("an image without a title, or inside a sentence, stays a plain image", () => {
+  const plain = renderHtml(parseBody("![A desk](https://cdn.example/desk.jpg)\n"), new Map());
+  assert.doesNotMatch(plain, /<figure|<figcaption/);
+  const inline = renderHtml(parseBody('See ![icon](https://cdn.example/i.png "Icon") here.\n'), new Map());
+  assert.doesNotMatch(inline, /<figure|<figcaption/);
+});

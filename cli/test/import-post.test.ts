@@ -55,8 +55,8 @@ test("imports a Substack post: Markdown, front matter, original date and the ima
   assert.equal(new Date(data.publish_at as string).toISOString(), "2026-10-07T09:54:44.000Z");
   assert.match(body, /\*\*It changed how I write\*\*/);
   assert.match(body, /^## Why a corner$/m);
-  assert.match(body, /!\[\]\(images\/desk_1456x1048\.jpeg\)/);
-  assert.match(body, /^\*My desk, in its corner\.\*$/m);
+  assert.match(body, /!\[\]\(images\/desk_1456x1048\.jpeg "My desk, in its corner\."\)/);
+  assert.doesNotMatch(body, /^\*My desk, in its corner\.\*$/m);
   assert.doesNotMatch(body, /Subscribe|Share|substackcdn/);
   assert.deepEqual(report.images.saved.map((i) => i.file), ["images/desk_1456x1048.jpeg"]);
   // What publish will check: the post's images are all there and acceptable.

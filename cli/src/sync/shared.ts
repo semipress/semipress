@@ -38,4 +38,4 @@ export function findPlaceholders(text: string): string[] {
 }
 
 /** Bump when how Markdown becomes HTML changes (for example the raw-HTML cleaning), so every post and page is rebuilt on the next publish. */
-export const HTML_VERSION = "html-2";
+export const HTML_VERSION = "html-3"; // html-3: captioned images (figure/figcaption) are kept

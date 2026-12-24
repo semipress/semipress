@@ -99,3 +99,10 @@ test("a table becomes a bulleted list: first cell bold, later cells labelled whe
   assert.match(three, /<li><strong>Free<\/strong>: Price: \$0; Seats: 1<\/li>/);
   assert.match(three, /<li><strong>Team<\/strong>: Price: \$8<\/li>/);
 });
+
+test("an image with a title becomes a centred figure with an italic caption, like a diagram", () => {
+  const html = renderEmailHtml(opts({ body: '![My desk](/images/desk.jpg "My desk, in its corner.")\n' }));
+  assert.match(html, /<figure style="text-align:center"><img src="https:\/\/semis\.example\/images\/desk\.jpg" alt="My desk"><figcaption style="text-align:center"><em>My desk, in its corner\.<\/em><\/figcaption><\/figure>/);
+  const plain = renderEmailHtml(opts({ body: "![A desk](/images/desk.jpg)\n" }));
+  assert.doesNotMatch(plain, /<figure|<figcaption/);
+});

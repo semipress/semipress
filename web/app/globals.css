@@ -20,8 +20,15 @@
   /* Diagram, quote and prompt styles here also drive the Studio editor's
      preview. Mirror any change in the newsletter copy: renderEmailHtml in
      cli/src/content/render-email.ts. */
-  .prose figure.diagram {
+  .prose figure.diagram,
+  .prose figure.image {
     @apply text-center;
+  }
+  .prose figure.image img {
+    @apply mx-auto;
+  }
+  .prose figure.image figcaption {
+    @apply mt-2 text-center text-sm italic text-muted;
   }
   .prose figure.diagram img {
     @apply mx-auto rounded-md border border-muted/30;

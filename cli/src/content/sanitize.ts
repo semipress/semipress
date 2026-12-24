@@ -8,19 +8,22 @@ import { randomBytes } from "node:crypto";
 import { unified } from "unified";
 import remarkRehype from "remark-rehype";
 import rehypeRaw from "rehype-raw";
-import rehypeSanitize, { defaultSchema } from "rehype-sanitize";
+import rehypeSanitize, { defaultSchema, type Options as SanitizeSchema } from "rehype-sanitize";
 import rehypeStringify from "rehype-stringify";
 import type { Root as HastRoot } from "hast";
 import type { Root } from "mdast";
 
 // `data-src-*` are the Studio preview's own scroll marks (numbers only).
-export const SCHEMA = {
+export const SCHEMA: SanitizeSchema = {
   ...defaultSchema,
   // remark-rehype already prefixes footnote ids; don't prefix them twice.
   clobber: ["name"],
+  // A captioned image (see captionedImages in render-html.ts): a figure and its caption, nothing else.
+  tagNames: [...(defaultSchema.tagNames ?? []), "figure", "figcaption"],
   attributes: {
     ...defaultSchema.attributes,
     "*": [...(defaultSchema.attributes?.["*"] ?? []), "dataSrcStart", "dataSrcEnd"],
+    figure: [["className", "image"]],
   },
 };
 

@@ -90,7 +90,7 @@ function cleanBody(body: any, url: URL, dropped: string[]): void {
       img.remove();
       continue;
     }
-    for (const attr of [...img.getAttributeNames()]) if (attr !== "alt") img.removeAttribute(attr);
+    for (const attr of [...img.getAttributeNames()]) if (attr !== "alt" && attr !== "title") img.removeAttribute(attr);
     img.setAttribute("src", abs);
   }
   for (const a of body.querySelectorAll("a[href]")) {
@@ -128,7 +128,7 @@ function cleanBody(body: any, url: URL, dropped: string[]): void {
   }
   for (const el of body.querySelectorAll("*")) {
     for (const attr of [...el.getAttributeNames()]) {
-      if (!["href", "src", "alt"].includes(attr)) el.removeAttribute(attr);
+      if (!["href", "src", "alt"].includes(attr) && !(attr === "title" && el.tagName === "IMG")) el.removeAttribute(attr);
     }
   }
 }

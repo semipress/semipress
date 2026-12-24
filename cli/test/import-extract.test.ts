@@ -31,10 +31,10 @@ test("Substack: the body has the writing and none of the page's furniture", () =
   assert.doesNotMatch(bodyHtml, /junk|<script|<button|<svg|<form|<iframe|Type your email|Subscribe/);
 });
 
-test("Substack: images use the original file, with the caption kept as italic text", () => {
+test("Substack: images use the original file, with the caption kept on the image as its title", () => {
   const { bodyHtml } = extractArticle(page("substack-post.html"), "https://quiet.example/p/x");
-  assert.match(bodyHtml, /<img src="https:\/\/substack-post-media\.s3\.amazonaws\.com\/public\/images\/desk_1456x1048\.jpeg"/);
-  assert.match(bodyHtml, /<p><em>My desk, in its corner\.<\/em><\/p>/);
+  assert.match(bodyHtml, /<img src="https:\/\/substack-post-media\.s3\.amazonaws\.com\/public\/images\/desk_1456x1048\.jpeg"[^>]*title="My desk, in its corner\."/);
+  assert.doesNotMatch(bodyHtml, /<p><em>My desk, in its corner\.<\/em><\/p>/);
 });
 
 test("Substack: relative links become absolute", () => {
