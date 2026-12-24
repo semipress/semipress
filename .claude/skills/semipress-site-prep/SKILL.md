@@ -68,11 +68,40 @@ Leave **Site address** empty until they have one. Save, **Update site**, look at
 
 ## 5. Back up their writing
 Their posts live in `content/`, with a Git history **on this computer only**. If the computer
-were lost, so would the writing. Recommend one or both: Time Machine, and a **private**
-repository on GitHub. For GitHub: they create an empty **private** repository on github.com
-and give you its address; then from `content/`: `git remote add origin <address>` and
-`git push -u origin HEAD` (a GitHub sign-in window may open). Tell them Semipress never pushes
-anything on its own, and that "Push" in the Studio does it when they choose.
+were lost, so would the writing. Say that, then walk them through both backups, one at a time. They can
+skip either ("I'll do it later"); note it and move on, without pushing.
+
+**5a. A copy on a drive.** *Mac:* Time Machine (System Settings, General, Time Machine; it needs an external
+drive, or a network drive). *Windows:* File History (Settings, then Update & Security, Backup) on an external
+drive. Don't set it up for them; tell them where it is and let them do it, or say they'll do it later.
+
+**5b. A private copy on GitHub** (so the writing survives losing the computer, and so they can work from a
+second computer later). Say what it is in plain words: "GitHub will hold a private copy of your writing folder
+that only you can see. Nothing is published, and Semipress only sends changes when you press **Push** in the Studio."
+Then, one step at a time:
+1. **A GitHub account.** If they don't have one: https://github.com, **Sign up** (free). They do this themselves.
+2. **Let this computer talk to GitHub.** `gh --version`. If GitHub's command-line tool isn't installed, have them
+   install it from https://cli.github.com (macOS or Windows installer; on Windows, `winget install --id GitHub.cli`
+   also works), like installing Node in setup. Then they run `gh auth login` themselves in the Claude Code prompt
+   by typing `!` before the command (it asks questions and opens a browser; choose GitHub.com, HTTPS, and sign in
+   with the browser). Check with `gh auth status`. If you can't tell which answers to pick, ask what the screen says.
+3. **Check the folder first.** From `content/`: `git status --short` should print nothing (if it lists files, ask
+   what they are; don't commit for them). `git log --oneline -1` should show a commit. This folder holds their
+   writing and settings only: no keys, since those live in the two settings files in `semipress/`.
+4. **Make and connect the private repository.** Ask what to call it (suggest `<publication>-content`, lowercase)
+   and get their agreement that it's **private**. Then, from `content/`:
+   `gh repo create <name> --private --source=. --remote=origin --push`
+   In plain words: it creates the empty private repository on their account, links this folder to it, and uploads
+   the writing and its history. If `origin` already exists, read `git remote -v` to them and ask before changing it.
+5. **Check it worked.** `git remote -v` shows the address; `git status -sb` says `main...origin/main` with nothing
+   ahead. Have them open the repository's page on github.com and see their files, and that it says **Private**.
+6. **Explain Push.** From now on, **Push** in the Studio's top bar sends new saved changes to that repository,
+   when they choose. Semipress never pushes on its own. **Update site** is a different thing: it publishes to the site.
+
+(If they'd rather not install anything: they can create an empty **private** repository on github.com by hand
+(**New repository**, a name, **Private**, and **no** README or other files), give you its address, and you run
+`git remote add origin <address>` then `git push -u origin HEAD` from `content/`. A browser sign-in window may open, or
+GitHub may ask for a token, which is harder for a first-timer, so recommend `gh`.)
 
 ## Finish
 Summarise what's ready and what isn't. Next is putting the site online
