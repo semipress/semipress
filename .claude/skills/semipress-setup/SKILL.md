@@ -320,7 +320,7 @@ stage 8. (If they come back later and you're resuming, ask before trying stage 7
    the imported post is there if they want to change anything. Tell them they can
    always ask you to "stop the site and the Studio" or "start them again": they're
    running in the background of this session, so you stop them (if they started them
-   in a Terminal window of their own, Ctrl+C there does it).
+   in a Terminal window of their own, Ctrl+C there does it). Stage 9 teaches them to do it themselves.
 
 ## Stage 9: wrap-up
 
@@ -342,3 +342,18 @@ stage 8. (If they come back later and you're resuming, ask before trying stage 7
    A custom domain comes after that: `semipress/.claude/skills/semipress-domain/SKILL.md` (and `semipress-migrate` for moving a Substack archive), if they ask.
 4. Remind them: next time, open Claude Code in this same folder, and ask to
    "start the site and the Studio" or "publish my changes".
+5. **Teach them to start and stop the site and the Studio themselves**, so they don't depend on you for it.
+   Say it in plain words, then show the commands. Both run in the `semipress` folder, in a terminal window
+   (a terminal is the text window where you type commands: Terminal on a Mac, PowerShell on Windows; in an
+   editor like VS Code, the terminal panel; in the Claude app they can open one from their computer's own
+   Terminal or PowerShell):
+   - **Start the site** (what readers see, at http://localhost:3000): `npm run dev -w @semipress/web`
+   - **Start the Studio** (where they write, at http://localhost:4000): `npm run semi -- studio --content-dir ../content`
+   - They each take over that terminal window while running, so use **two windows**, one for each.
+   - **Stop either one:** click its window and press **Ctrl+C** (Control and C together, on a Mac too).
+   - **Stop both at once from any window:** `npm run semi -- stop`
+   - To get to the right folder first: `cd` into the folder named after their publication, then into `semipress`
+     (a Mac example: `cd ~/"The Quiet Desk"/semipress`; Windows: `cd "$HOME\The Quiet Desk\semipress"`).
+   Then have them **try it once with you watching**: stop with `npm run semi -- stop`, start the Studio in a
+   window of their own, see it open, and Ctrl+C it. Say that asking you is always fine too, and that nothing is lost
+   by stopping: their writing is in files.

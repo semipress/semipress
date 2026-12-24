@@ -121,11 +121,31 @@ words:
 - **"Get my site ready."** Bring over all your posts, put in your own privacy policy and
   terms, write your About page, set the look, and back up your writing.
 - **"Put my site online."** See the next section.
-- **"Start the site and the Studio"** and **"Stop the site and the Studio."**
+- **"Start the site and the Studio"** and **"Stop the site and the Studio."** You can
+  also do both yourself, see below.
 - **"Publish my changes."** Copies what you've written to your database so the site
   shows it. The Studio has an **Update site** button for the same thing.
 - **"Update Semipress."** Checks for a new version and updates safely. Your writing,
   settings and keys are never touched.
+
+## Starting and stopping the site and the Studio yourself
+
+The site (what readers see) and the Studio (where you write) run on your computer only while
+they're started, so after a restart you start them again. You can ask Claude, or do it
+yourself. Each runs in a **terminal**, the text window where you type commands (Terminal on a
+Mac, PowerShell on Windows, or the terminal panel in an editor like VS Code). Open one in your
+`semipress` folder, which sits inside the folder named after your publication. For example, on a
+Mac: `cd ~/"The Quiet Desk"/semipress`; on Windows: `cd "$HOME\The Quiet Desk\semipress"`.
+
+| To | Type | Then open |
+| --- | --- | --- |
+| Start the site | `npm run dev -w @semipress/web` | http://localhost:3000 |
+| Start the Studio | `npm run semi -- studio --content-dir ../content` | http://localhost:4000 (it opens itself) |
+| Stop one | Click its window and press **Ctrl+C** (also on a Mac) | |
+| Stop both | `npm run semi -- stop` in any window | |
+
+Each one keeps its terminal window busy while it runs, so use **two windows**. Stopping loses
+nothing: your writing is saved in files, and the site shows what you last updated.
 
 ## Putting the site online
 
