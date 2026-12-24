@@ -77,8 +77,8 @@ what they like. (Section 4 explains what those fields are for; don't repeat it h
 
 Then the **Write** tab, where the post's text goes, with a live preview beside it. The text is written in
 **Markdown**, which is easy: plain text with a few simple symbols. Say that in a sentence, show a heading and a bit of
-bold in their own post, and tell them that if they ever want help learning Markdown, they can ask you. Be honest that the
-Studio edits Markdown with a preview and isn't a Word-style editor yet. Many writers write in Google Docs or Claude and bring
+bold in their own post, and tell them that if they ever want help learning Markdown, they can ask you. Say it plainly, without apology: the
+Studio edits Markdown with a live preview. Many writers write in Google Docs or Claude and bring
 it in: they can ask you to bring a document in, and you only format, never rewrite. **Save** (or Cmd+S) saves the file.
 
 Mention **Pages**, **Series** and **Site** (name, menu, footer, fonts and colours) as tabs they'll use later.
