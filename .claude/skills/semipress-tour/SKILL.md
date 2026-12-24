@@ -71,9 +71,15 @@ Check they've followed it ("does that make sense so far?") before moving on.
 Show the **Posts** list (drafts first) and open the post they just imported. Don't go through the **Details**
 form field by field: title, status, search description and the rest explain themselves. Point at one thing instead:
 the **Suggest metadata** button at the top of Details. **Have them click it on this post**: Claude reads the post and
-drafts the search description, summary, topics and the other search and AI fields, filling the form only. Nothing is saved
-until they choose **Save**, so they can read what it wrote, change it or ignore it. Then they can leave the form and keep
-what they like. (Section 4 explains what those fields are for; don't repeat it here.)
+drafts the search description, summary, topics and the other search and AI fields. Show them how to take what it
+offers, in whatever way suits them:
+- Each field gets a **Suggested** box under it with a **Use** button, so they can take the suggestion for one field and
+  skip another.
+- **Use all** at the top fills every field at once.
+- **Undo** puts everything back as it was.
+- **Add instructions** lets them steer Claude first (for example, "keep it under two lines" or "use a plainer tone") before
+  they click Suggest metadata, or before running it again.
+Using a suggestion only fills the form. Nothing is saved until they choose **Save**, so they can read it, edit it or ignore it. (Section 4 explains what those fields are for; don't repeat it here.)
 
 Then the **Write** tab, where the post's text goes, with a live preview beside it. The text is written in
 **Markdown**, which is easy: plain text with a few simple symbols. Say that in a sentence, show a heading and a bit of
