@@ -79,8 +79,14 @@ Then, one step at a time:
 2. **Let this computer talk to GitHub.** `gh --version`. If GitHub's command-line tool isn't installed, install it
    the lightest way that already works for them:
    - **Mac with Homebrew already installed** (`brew --version` prints a version): offer `brew install gh`, one command.
-   - **Mac without Homebrew:** have them download the macOS installer (a `.pkg`) from https://cli.github.com and
-     double-click it (it may ask for their Mac password), like installing Node in setup. **Never install Homebrew for
+   - **Mac without Homebrew:** you fetch the installer for them from GitHub's own release page, so they don't hunt for
+     the right file (cli.github.com only shows a bare program in a `.zip`, which is harder to install). Say what you're
+     about to download and from where (GitHub's official `cli/cli` releases), then, one command at a time:
+     `curl -s https://api.github.com/repos/cli/cli/releases/latest | grep -o 'https://[^"]*macOS_universal\.pkg' | head -1`
+     prints the address; then `curl -L -o ~/Downloads/gh-installer.pkg <that address>` and `open ~/Downloads/gh-installer.pkg`.
+     The installer opens; they click **Continue** and **Install**, and enter their Mac password if asked. Then check
+     `gh --version`. If the commands fail, send them to https://github.com/cli/cli/releases/latest, **Assets**, to download
+     the file ending `macOS_universal.pkg` (not the `.zip` files) and double-click it. **Never install Homebrew for
      them**: it's a large developer install that needs more setup afterwards, which is more than this step is worth.
    - **Windows:** `winget install --id GitHub.cli` (or the installer from https://cli.github.com). Then they run `gh auth login` themselves in the Claude Code prompt
    by typing `!` before the command (it asks questions and opens a browser; choose GitHub.com, HTTPS, and sign in
