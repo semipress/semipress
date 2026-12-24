@@ -79,15 +79,19 @@ Then, one step at a time:
 2. **Let this computer talk to GitHub.** `gh --version`. If GitHub's command-line tool isn't installed, install it
    the lightest way that already works for them:
    - **Mac with Homebrew already installed** (`brew --version` prints a version): offer `brew install gh`, one command.
-   - **Mac without Homebrew:** you fetch the installer for them from GitHub's own release page, so they don't hunt for
-     the right file (cli.github.com only shows a bare program in a `.zip`, which is harder to install). Say what you're
-     about to download and from where (GitHub's official `cli/cli` releases), then, one command at a time:
-     `curl -s https://api.github.com/repos/cli/cli/releases/latest | grep -o 'https://[^"]*macOS_universal\.pkg' | head -1`
-     prints the address; then `curl -L -o ~/Downloads/gh-installer.pkg <that address>` and `open ~/Downloads/gh-installer.pkg`.
-     The installer opens; they click **Continue** and **Install**, and enter their Mac password if asked. Then check
-     `gh --version`. If the commands fail, send them to https://github.com/cli/cli/releases/latest, **Assets**, to download
-     the file ending `macOS_universal.pkg` (not the `.zip` files) and double-click it. **Never install Homebrew for
-     them**: it's a large developer install that needs more setup afterwards, which is more than this step is worth.
+   - **Mac without Homebrew:** don't use an installer. GitHub's `.pkg` installer is **unsigned, so macOS blocks it** with a
+     warning, and the writer must never be told to override that. Instead, fetch GitHub's own signed program (the `.zip`
+     release) with Terminal commands: downloads made this way aren't blocked, and nothing needs a password. Say what you're
+     about to download and from where (GitHub's official `cli/cli` releases), then one command at a time:
+     1. `uname -m` (`arm64` on newer Macs, `x86_64` on older ones; the file below is `arm64` or `amd64` to match).
+     2. `curl -s https://api.github.com/repos/cli/cli/releases/latest | grep -o 'https://[^"]*macOS_arm64\.zip' | head -1`
+        prints the address (use `macOS_amd64\.zip` for `x86_64`).
+     3. `curl -L -o /tmp/gh.zip <that address>`, then `mkdir -p ~/bin /tmp/gh-unzipped`, `unzip -q -o /tmp/gh.zip -d /tmp/gh-unzipped`,
+        `cp /tmp/gh-unzipped/*/bin/gh ~/bin/gh`, and check `~/bin/gh --version`.
+     This puts `gh` in the writer's `~/bin` folder, which isn't on the command path, so **use `~/bin/gh` instead of `gh` in the
+     commands below** (`!~/bin/gh auth login`, `~/bin/gh auth status`, `~/bin/gh repo create ...`). Signing in lets it set up Git
+     to find it by that path, so the Studio's Push works later. Never install Homebrew for them: it's a large developer
+     install that needs more setup afterwards, which is more than this step is worth.
    - **Windows:** `winget install --id GitHub.cli` (or the installer from https://cli.github.com). Then they run `gh auth login` themselves in the Claude Code prompt
    by typing `!` before the command (it asks questions and opens a browser; choose GitHub.com, HTTPS, and sign in
    with the browser). Check with `gh auth status`. If you can't tell which answers to pick, ask what the screen says.
