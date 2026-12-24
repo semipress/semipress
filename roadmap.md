@@ -333,6 +333,14 @@ Copy for the newsletter, renaming and removing posts, pages and series (one
   row; once comments exist they go with it (cascade). The publish preview
   should say how many.
 
+- **Run the Studio on a server for collaborators (idea, not scheduled).** Today the Studio only answers to
+  `localhost` (a safety check in `studio/lib/auth.ts`), so serving it to others means editing that check,
+  which a writer would have to maintain through updates. Decided 2026-12-24 to leave it as an unsupported,
+  documented route (`docs/guide/the-studio.md`, *If you want to collaborate with others in the Studio*) and
+  **not** promise a hosted Studio. If it's wanted later: a documented "allowed hosts" setting, meant only for use
+  behind a login or private network, with a warning in the docs, instead of a code edit. Per-post authors and
+  roles (core, planned) are the in-product answer to several people writing.
+
 ### From idea to promotion
 
 The goal for the Studio is to cover the whole path, from idea through

@@ -30,15 +30,15 @@ Your readers see a live site on the internet. Writing happens on your computer.
 2. **Leave one computer on and reach it with a remote-desktop app.** Simple, but that computer has to stay on.
 3. **Write a draft anywhere** (any editor, on any device) as Markdown, and move it into your content folder later.
 
-**If you want to collaborate with others in the Studio.** You're free to run the Studio on a server you control so that others can use it, and Claude Code can help you set that up. Semipress doesn't ship or support this, so go in knowing what it takes:
+**If you want to collaborate with others in the Studio,** you can run it on a server you control, with Claude Code's help. Semipress doesn't ship or support this, so ask Claude Code for the steps: "I'd like several people to use my Semipress Studio from a server. What would that involve, and what are the risks?" Per-post authors and roles are on the roadmap for Semipress itself.
+
+### For developers: what running it on a server involves
 
 - **Put a login in front of it, or a private network.** The Studio has no sign-in of its own, and it can change your files and publish your site. Never leave it open to the internet. A common way is a private network between your team's computers, or a proxy that asks for a login before anything reaches the Studio.
 - **Expect a small code change.** The Studio only answers to `localhost` today, as a safety check, so serving it from a server address means changing that check. Claude Code can make the change, but it's yours to maintain and to keep safe when you update Semipress.
 - **The server holds your secret key.** Publishing from there needs your secret database key on that server, so only people you'd trust with it should have access.
 - **Claude's helpers need their own setup.** The diagram and search-text helpers use Claude Code on a computer signed in to a Claude plan, so on a server that needs a signed-in Claude Code, and the usage counts against that plan.
 - **Keep the files in Git.** Everyone's changes land in the same content folder on that server, so keep it in a Git repository and push to GitHub regularly.
-
-Ask Claude Code: "I'd like several people to use my Semipress Studio from a server. What would that involve, and what are the risks?" It will read your setup and take you through it. Roles and several authors are on the roadmap for Semipress itself, starting with an author for each post.
 
 ## The top bar
 

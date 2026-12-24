@@ -47,10 +47,10 @@ Use Substack as the reference, since that's what they know:
   internet can reach an editor that can change their files and site; and Claude helps on their own plan. **Don't promise a
   hosted Studio**, and don't describe one as coming. If they want to write from somewhere else, read *Why the Studio runs on your
   computer* in `docs/guide/the-studio.md` with them (a second computer with the same content folder through a private GitHub repository
-  is the practical way today). Don't suggest exposing the Studio to the internet without a login. If they want to **collaborate with others** in the
-  Studio, say they can run it on a server they control, with Claude Code's help, that it's not supported or shipped, and read
-  *If you want to collaborate with others in the Studio* in the same guide page with them (a login or private network in front,
-  a small change to the `localhost`-only check, their secret key on that server).
+  is the practical way today). Don't suggest exposing the Studio to the internet without a login. Then ask one short question, once: **"Do you plan to work on your publication with other people in the Studio?"** If no, move on. If
+  yes, or they ask how, say it's possible: they can run the Studio on a server they control, with your help, but it isn't a supported
+  setup. **Don't list the details unprompted.** Offer to go through the steps and risks, and only if they say yes read *For developers:
+  what running it on a server involves* in `docs/guide/the-studio.md` with them.
 - **Three separate parts.** (1) The software, in `semipress/`: the site's code and the Studio.
   (2) Your writing, in `content/`. (3) Your own database on Supabase, a published copy of your writing.
   **Update site** copies your writing into the database, and the site reads from the database. So the
