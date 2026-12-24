@@ -79,7 +79,9 @@ offers, in whatever way suits them:
 - **Undo** puts everything back as it was.
 - **Add instructions** lets them steer Claude first (for example, "keep it under two lines" or "use a plainer tone") before
   they click Suggest metadata, or before running it again.
-Using a suggestion only fills the form. Nothing is saved until they choose **Save**, so they can read it, edit it or ignore it. (Section 4 explains what those fields are for; don't repeat it here.)
+Using a suggestion only fills the form. Nothing is saved until they choose **Save**, so they can read it, edit it or ignore it.
+
+Once they've tried it, say in a few sentences what the fields are for: the search description and topics help search engines; the summary and the last two fields ("questions this answers" and FAQ) are for AI tools, not readers, and don't appear on the post page. Every post is also available as plain Markdown at `/p/<slug>.md` and the site has `/llms.txt`, so AI tools can read it. (Say it neutrally; it's their choice what to keep.) This is the only place the tour covers it.
 
 Then the **Write** tab, where the post's text goes, with a live preview beside it. The text is written in
 **Markdown**, which is easy: plain text with a few simple symbols. Say that in a sentence, show a heading and a bit of
@@ -140,23 +142,15 @@ made keep their look until refined.
 Explain: nothing is changed until they click Save diagram; the diagram is a file in their folder
 with its Git history; publishing turns it into a picture. To change one later, put the cursor on its
 `::diagram` line: the button becomes **Refine diagram**. If generating fails, check Claude Code is
-installed and signed in and that Chromium was installed (setup stage 2). There's also a link at
-the bottom of the window to copy the prompt for Claude Design if they prefer to draw it there.
+installed and signed in and that Chromium was installed (setup stage 2). There's also a link under **Save** (**Edit details**) to copy the prompt for Claude Design if they prefer to draw it there.
 
-## 4. Search and AI metadata
-They already tried **Suggest metadata** in part 2; build on that, don't ask them to do it again. Explain what the
-fields are for: the search description and topics help search engines; the summary and the last two
-fields ("questions this answers" and FAQ) are for AI tools, not readers, and don't appear on the post page. Every post is also
-available as plain Markdown at `/p/<slug>.md` and the site has `/llms.txt`, so AI tools can
-read it. (Say it neutrally; it's their choice what to keep.)
-
-## 5. Update site, then look
+## 4. Update site, then look
 Click **Update site**: it shows what will change, asks, then sends it. Open the post at
 http://localhost:3000 to see the diagram, image and formatting as readers will. Explain
 that "Update site" sends changes to their Supabase and commits them to their folder's Git
 history, and that nothing is on the internet for anyone else yet.
 
-## 6. Copy for the newsletter
+## 5. Copy for the newsletter
 Open the post's **Copy for newsletter**. **Full post** copies the whole post as clean
 formatting to paste into a new post in Substack's editor (title and subtitle have their
 own Copy buttons); **Teaser** is a short blurb with the summary, a diagram and a link. Read
@@ -164,7 +158,7 @@ the dialog's warnings to them. It needs the **Site address** (Site tab) to build
 link back to the post: if they don't have one yet, show the dialog and explain that it
 will work properly once the site is online; don't set a made-up address.
 
-## 7. The newsletter signup (how it works today)
+## 6. The newsletter signup (how it works today)
 Semipress doesn't send newsletters or keep a subscriber list yet: the newsletter stays on
 Substack. The site's signup box (on the home page and under every post) takes an email
 and sends the reader to the writer's Substack signup page with it filled in, so they finish
@@ -174,7 +168,7 @@ Studio; with none set, the box is hidden. Offer the alternative in one sentence:
 they can paste Substack's own embed code into a page or post, but that form can't be
 styled to match the site. Don't push either; ask which they prefer and help set it.
 
-## 8. What it can't do yet, and what's coming
+## 7. What it can't do yet, and what's coming
 Say this plainly, as a list: no comments, no paid subscriptions or memberships, no
 sending newsletters from Semipress, one author, and the site only runs on their computer
 until they put it online (that needs a hosting account such as Netlify; a later step, not today). In
@@ -186,7 +180,7 @@ a separate repository of their own (installed with `semi extension add`) and lea
 GitHub and work there, taking updates by merging from the original, because edits made straight in
 the downloaded folder will make `semi update` stop.
 
-## 9. Updates
+## 8. Updates
 Semipress keeps getting updates, and they choose when to take them. To hear about them:
 on https://github.com/semipress/semipress click **Watch**, then **Custom**, tick
 **Releases** (needs a free GitHub account), or follow
