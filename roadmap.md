@@ -326,6 +326,16 @@ Copy for the newsletter, renaming and removing posts, pages and series (one
   **import a Google Doc** into a post (see
   `docs/guide/writing-workflow.md`).
 
+- **Draft status for pages (decided 2026-12-24 to leave for now).** Posts have a Status (draft or
+  published), but pages don't: anything in `pages/` goes live at the next Update site. That matters
+  for the privacy policy and terms, which site preparation moves into `pages/` so the writer can edit
+  them in the Studio while they still hold template text. Today it is handled with warnings: the
+  skill says plainly the pages publish at the next update, `semi publish` warns about any
+  `[FILL IN: ...]` blank or leftover "Template: read it..." line, and the deploy skill checks the dry
+  run before the site goes online. Wanted later: a `status` field on pages (`draft | published`),
+  a Status control in the Studio's page form, sync that skips draft pages (and removes a page that
+  becomes a draft), and `semi init` putting the templates in `pages/` as drafts instead of in
+  `drafts/legal/`, so no file move is needed.
 - **Rewrite site.yml links when a page is renamed.** Renaming a page leaves
   nav and footer links on the old address, which redirects; the Studio could
   update them in the same commit.
