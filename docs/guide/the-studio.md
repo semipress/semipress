@@ -12,44 +12,25 @@ npm run semi -- studio --content-dir ~/my-publication
 
 Use `--port <number>` for a port other than 4000, or `--no-open` to print the link without opening the browser. Stop it with Ctrl+C, or ask Claude to "stop the Studio".
 
-## Using the Studio from another computer
+## Why the Studio runs on your computer
 
-Today the Studio runs only on the computer that has your writing. You can't open it from a
-phone, a borrowed laptop or any other browser. This is deliberate, not an oversight. The Studio can
-change your files, publish to your site using your secret database key, and run Claude on your own
-plan. So it sits behind a private link that works only on your computer, and nothing on the
-internet can reach it. A Studio you could open from anywhere needs real sign-in and a safe place to keep
-those keys, and we haven't built that yet.
+The Studio is meant to live on your computer, and it isn't available on the internet. That's a design choice, and it follows from what Semipress is for: your writing and your site belong to you, not to a platform.
 
-**What is planned.** A hosted Studio is something we expect to build, not something that's scheduled.
-The Studio is already written to talk to your files through a small, defined set of messages, so that a
-hosted version can answer the same messages behind a sign-in. Until then, your writing is yours and
-stays on your computer.
+- **Your writing stays yours.** The Studio edits ordinary files in a folder on your computer. There's no account to sign into, no company holding your drafts, and nothing to export if you ever stop.
+- **Your keys stay with you.** Publishing needs your secret database key. Your site never has it, and because the Studio runs on your own computer, no server ever does either. A Studio on the internet would have to keep that key on a server, which is the kind of risk Semipress is built to avoid.
+- **Nothing on the internet can reach it.** An editor that can change your files and your site is a high-value target. Running it only on your computer, behind a private link, removes a whole class of attacks and the need for a sign-in, passwords and accounts.
+- **Claude works on your own plan.** The diagram and search-text helpers run Claude Code on your computer, using your own Claude plan, with no separate key and no usage billed to someone else.
+- **It stays simple and free to run.** There's no second server to host, pay for or keep updated, and no database for the Studio itself.
 
-**If you want it sooner.** Your writing is plain files, so the practical options today are:
+Your readers see a live site on the internet. Writing happens on your computer.
 
-1. **Keep your content folder on GitHub (a private repository)**, which the site-preparation step offers as a
-   backup, and set Semipress up on a second computer with the same content folder. Write on either one;
-   `Push` on one and `git pull` on the other keep them in step. This works now, but it's by hand and
-   isn't a guided step yet, and two computers editing the same post at once cause a conflict you'd
-   have to resolve.
-2. **Leave one computer on and reach it remotely** with a remote-desktop app. Simple, but that computer
-   has to stay on, and you're using its screen.
-3. **Run the Studio on a server you manage** (a small always-on machine with a login in front of it).
-   This is for people comfortable with servers, and it's not supported: the Studio has no sign-in of its
-   own, so don't put it on the internet without one in front.
+**If you need to write from somewhere else.** Your writing is plain files, so you can take it with you without changing any of this:
 
-**What a hosted Studio needs**, in short, for anyone building toward it:
-- **No second database.** The Studio doesn't use Supabase: it edits your Markdown files and publishes them
-  through the same `semi` command. So there's no separate schema or Supabase project, and the site's database
-  stays as it is.
-- **A place for the files that isn't your laptop**, usually a Git repository the hosted Studio saves to.
-- **A server that stays running** (not the kind of host that only runs short requests): it keeps a copy
-  of your files, runs Git, and renders diagrams with a headless browser. That's a separate host from your site.
-- **Sign-in and HTTPS**, since this app can change your site.
-- **Your secret database key on that server**, to publish. Your site never has it today.
-- **A different way to run Claude**: today the diagram and metadata helpers use Claude Code on your own
-  computer and your own plan, so they wouldn't work on a server without an API key.
+1. **Keep your content folder in a private GitHub repository** (the site-preparation step offers this as a backup), and set Semipress up on a second computer with the same folder. Write on either one: **Push** on one and `git pull` on the other keep them in step. This works now, but it's by hand and isn't a guided step yet, and two computers editing the same post at once cause a conflict you'd have to resolve.
+2. **Leave one computer on and reach it with a remote-desktop app.** Simple, but that computer has to stay on.
+3. **Write a draft anywhere** (any editor, on any device) as Markdown, and move it into your content folder later.
+
+Please don't expose the Studio to the internet yourself: it has no sign-in of its own, and it can change your files and publish.
 
 ## The top bar
 

@@ -42,14 +42,12 @@ Use Substack as the reference, since that's what they know:
 - **The Studio is your dashboard, and it lives on your computer.** It's the equivalent of the Substack
   dashboard: where you write, edit and publish. You use it in your web browser, but it isn't a website
   on the internet. It runs on your computer and its address (`localhost`) can only be reached from
-  this computer, with a private link that changes each time you start it. A Studio you can open
-  from any computer isn't available yet. **Say why, in a sentence:** the Studio can change their files, publish
-  using their secret database key and run Claude on their own plan, so it's kept where only they can reach it;
-  opening it from anywhere needs real sign-in and a safe place for those keys, which isn't built. **Say what
-  happens next:** a hosted Studio is expected later but isn't scheduled. If they want it sooner, don't improvise:
-  point them to *Using the Studio from another computer* in `docs/guide/the-studio.md` (a second computer using
-  the same content folder through a private GitHub repository is the practical way today) and read that section
-  with them. Don't promise a date.
+  this computer, with a private link that changes each time you start it. The Studio is not something you can open from any computer. **Say why, in plain words, and don't apologise for it:** it's a choice, not a gap. Their writing is files on their computer
+  with no account in between; publishing uses their secret database key, which no server then has to hold; nothing on the
+  internet can reach an editor that can change their files and site; and Claude helps on their own plan. **Don't promise a
+  hosted Studio**, and don't describe one as coming. If they want to write from somewhere else, read *Why the Studio runs on your
+  computer* in `docs/guide/the-studio.md` with them (a second computer with the same content folder through a private GitHub repository
+  is the practical way today). Don't suggest exposing the Studio to the internet.
 - **Three separate parts.** (1) The software, in `semipress/`: the site's code and the Studio.
   (2) Your writing, in `content/`. (3) Your own database on Supabase, a published copy of your writing.
   **Update site** copies your writing into the database, and the site reads from the database. So the
