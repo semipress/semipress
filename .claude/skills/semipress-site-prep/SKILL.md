@@ -99,6 +99,11 @@ Then, one step at a time:
 `git remote add origin <address>` then `git push -u origin HEAD` from `content/`. A browser sign-in window may open, or
 GitHub may ask for a token, which is harder for a first-timer, so recommend `gh`.)
 
+**Only if they say they already use Google Drive:** say, in one sentence and without walking through Drive's screens
+(they change): "If you already use Google Drive, you can also back up just the `content/` folder there as an extra copy.
+Don't sync the whole publication folder, because it contains your secret keys, and don't edit the same folder from two
+computers through Drive; use GitHub for that." Don't bring it up otherwise.
+
 ## Finish
 Summarise what's ready and what isn't. Next is putting the site online
 (`semipress/.claude/skills/semipress-deploy/SKILL.md`): offer it, and say it needs an account
