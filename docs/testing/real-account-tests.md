@@ -89,7 +89,7 @@ dashboard tour. It has never run against a real account.
 2. At supabase.com/dashboard/account/tokens choose **Generate new token**, name it
    "Semipress setup". Supabase starts at "No access" (a **Preset** menu: No access, Read-only, Full
    access, above groups that open): set **Resources** to all projects in your organization, then
-   either run it once with the **Full access** preset (shortest expiry), and once more with the careful
+   run it with the **Full access** preset (shortest expiry); optionally once more with the narrow
    set: **Organizations: Read**, **Organization projects: Read and write**, **Project settings: Read**,
    **API keys: Read**, **API key secrets: Read** and **Connection pooling: Read**. Read-only should
    fail with a clear "missing a permission" message. Paste the token after `SUPABASE_ACCESS_TOKEN=` in `cli/.env` yourself.
@@ -106,7 +106,11 @@ dashboard tour. It has never run against a real account.
   holds the public address and key; the access token line is gone from `cli/.env`.
 - Running it again refuses, saying a project is already set.
 - `npm run semi -- doctor --content-dir ../content` is green and `semi migrate` applies cleanly.
-- The message to delete the token on Supabase's page is shown.
+- The message to delete the token on Supabase's page is shown, and when it runs through the setup
+  skill Claude **waits until you've deleted it** before moving on.
+- Through the setup skill: Claude asks nothing about the publication's name or readers' region
+  until Supabase is working (it uses the project name `semipress` and a region from your time zone,
+  and says so), then asks them.
 - Try once with a token missing "API key secrets": the command should say a permission is missing and
   name the ones to switch on (a token's access can't be edited, so make a new one).
 

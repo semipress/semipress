@@ -161,37 +161,43 @@ then creates the project and fills in both settings files, so stage 4 is skipped
 1. Go to https://supabase.com, choose **Start your project**, and sign up.
 2. Run `npm run semi -- env --open` (creates and opens `cli/.env` and `web/.env.local`).
 3. They open https://supabase.com/dashboard/account/tokens, choose **Generate new token**, and name it
-   "Semipress setup". Supabase then asks what the token may do, and **everything starts at No access**, so
-   tell them what to choose:
-   - **Resources:** choose **All projects** in the organization they'll use.
-   - **Permissions:** the screen has a **Preset** menu (No access, Read-only, Full access) above five groups
-     (Project, Database, Application services, Infrastructure and delivery, Account and organization) that
-     open to show each permission. It starts at **No access**. **Read-only is not enough**: creating a project
-     needs write access. Two ways, let them choose:
-     - *Simplest:* the **Full access** preset with the shortest expiry. It's broad (it can write to their
-       database, keys and organization members), so say so, and have them delete the token straight after.
-     - *Careful:* leave **No access** and open the groups to set exactly these (names from Supabase's docs;
-       the group each sits in isn't confirmed, so ask what they see): **Organizations: Read**,
-       **Organization projects: Read and write**, **Project settings: Read**, **API keys: Read**,
-       **API key secrets: Read**, **Connection pooling: Read**. Then **Review access**.
+   "Semipress setup". Supabase then asks what the token may do, and **everything starts at No access**.
+   Tell them exactly what to choose:
+   - **Resources:** **All projects** in the organization they'll use.
+   - **Permissions:** the **Preset** menu at the top, set to **Full access**. (Not "Read-only": creating a
+     project needs write access.)
    - **Expiry:** the shortest on offer (a day is plenty).
-   Supabase changes these screens, so ask what they see and match names loosely; never guess a button. If the
-   screen is confusing, a **legacy token** ("Create legacy token", if offered) also works and is as broad as Full
-   access: use it once and delete it straight afterwards (step 6).
+   Then **Review access** and create it. Be upfront: **Full access is broad**, so this token can do anything on
+   their Supabase account. That's why it's used once and **must be deleted straight after** (step 6). Say it now,
+   not only at the end.
+   Supabase changes these screens, so ask what they see and match names loosely; never guess a button. If there's
+   no Full access preset, a **legacy token** ("Create legacy token", if offered) is the same breadth: delete it
+   the same way.
    Then they copy the token and paste it after `SUPABASE_ACCESS_TOKEN=` in `cli/.env`, then save.
    Say why: "This is a password for your whole Supabase account, so you type it into the file
    yourself and I never see it. The next step uses it once and then removes it from the file."
-4. Ask the publication's name (for the project name) and where most of their readers live:
-   the Americas, Europe/Middle East/Africa, or Asia-Pacific (`americas`, `emea`, `apac`).
-5. Run `npm run semi -- supabase create --name "<name>" --region <group>`. It takes one to three
-   minutes and prints no keys. If it says the token is **missing a permission**, it names the ones to
-   switch on: they make a new token with those and paste it in again (a token's access can't be edited). If it says there's more than one organization, ask which, and add
-   `--organization <slug>`. If it says the account is at its project limit, explain that the free plan
-   allows two active projects and let them pause or delete one in Supabase.
-6. Tell them to delete the token on the tokens page (the command removes it from the file, but it still
-   works on Supabase's side until deleted).
-7. Run `npm run semi -- doctor --json` as in stage 4, step 5, and carry on to stage 5. If the command
-   can't be made to work, use the manual steps below.
+4. **Don't ask anything else yet.** The writer has a lot to take in on Supabase's screens; keep it to the
+   token. Use these defaults and say what you chose in one sentence: the project name is **`semipress`** (just
+   a label they can rename in Supabase), and the region comes from their computer's time zone (run `date +%Z`
+   on a Mac, `(Get-TimeZone).Id` on Windows): the Americas time zones give `americas`, Europe, Africa and the
+   Middle East give `emea`, Asia and Australia/Pacific give `apac`. If you can't tell, use `americas`.
+5. Run `npm run semi -- supabase create --name "semipress" --region <group>`. It takes one to three
+   minutes and prints no keys. If it says the token is **missing a permission**, they make a new token with
+   the Full access preset and paste it in again (a token's access can't be edited). If it says there's more
+   than one organization, ask which, and add `--organization <slug>`. If it says the account is at its
+   project limit, explain that the free plan allows two active projects and let them pause or delete one in
+   Supabase.
+6. **Have them delete the token now.** The command removes it from the file, but it still works on Supabase's
+   side until they delete it. On the tokens page (https://supabase.com/dashboard/account/tokens), they delete
+   "Semipress setup", and tell you when it's gone. Don't move on until they have.
+7. Run `npm run semi -- doctor --json` as in stage 4, step 5. Once Supabase is working, **now** ask the two
+   questions that were left out: where most of their readers live (the Americas, Europe/Middle East/Africa or
+   Asia-Pacific), and the publication's name (you'll need it in stage 6 anyway). If their readers live in a
+   different region than you chose, say that the database's region can't be changed later, that the project is
+   still empty, and offer to redo it: they delete the project in Supabase, clear `SUPABASE_URL`,
+   `SUPABASE_SERVICE_ROLE_KEY` and `SUPABASE_DB_URL` in `cli/.env`, and you run step 5 again with a new token
+   and the right region. It's their call; a slightly farther region only adds a fraction of a second.
+   Then carry on to stage 5. If the command can't be made to work, use the manual steps below.
 
 **Manual steps** (if the fast path fails or they prefer it). Walk through one screen at a time,
 asking them to tell you when each is done:

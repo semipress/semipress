@@ -77,11 +77,10 @@ Cmd+Shift+. in Finder to see them. Nothing is wrong if you can't.)
 site. It's your account and your project; Semipress doesn't host anything for you.
 Claude can create the project for you if you make one access token and paste it into a
 file yourself. When you make it, Supabase asks what the token may do and starts at
-"No access", so Claude tells you what to pick: either the **Full access** preset with a
-short expiry (simplest, but broad, so you delete the token afterwards), or only the few
-permissions it needs (Organizations, Organization projects, Project settings, API keys,
-API key secrets and Connection pooling). "Read-only" isn't enough, because creating a
-project needs write access.
+"No access", so Claude tells you what to pick: the **Full access** preset, with the shortest expiry.
+That is broad (the token can do anything on your Supabase account), so it's used once and
+**you must delete it as soon as your project exists**; Claude asks you to and waits.
+"Read-only" isn't enough, because creating a project needs write access.
 It uses the token once and you then delete it. Or you can make the
 project by hand in Supabase with Claude telling you what to click.
 
