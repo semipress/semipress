@@ -32,11 +32,12 @@ test("nav links resolve without 404ing", async ({ page }) => {
   }
 });
 
-test("renders the subscribe form", async ({ page }) => {
+test("renders the Subscribe button", async ({ page }) => {
   await page.goto("/");
-  const form = page.locator("form[method='get'][action^='https://']");
-  await expect(form).toBeVisible();
-  await expect(form.locator("input[type='email'][name='email']")).toBeVisible();
+  const button = page.locator("main a[href^='https://']", { hasText: "Subscribe" });
+  await expect(button).toBeVisible();
+  await expect(button).toHaveAttribute("target", "_blank");
+  await expect(page.locator("input[type='email']")).toHaveCount(0);
 });
 
 test("marks the current page's nav link as active", async ({ page }) => {

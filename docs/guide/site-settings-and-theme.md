@@ -17,7 +17,7 @@ Your site's settings live in one file, `site.yml`, in your content folder. You c
 | `footer` | A copyright name and a list of links. The year is added for you. |
 | `description` | What search engines and link previews show for your home page. |
 | `author` | The name shown as the author of your posts. |
-| `subscribe_url` | Where the signup box sends readers. With none, the box is hidden. |
+| `subscribe_url` | Where the Subscribe button sends readers: your newsletter's own signup page. With none, the button is hidden. |
 | `site_url` | Your site's public address, for example `https://yourname.com`. Used for links in newsletter copies and your sitemap. |
 | `previous_site_url` | Where your writing lived before. See [Links to a previous site](publishing-and-addresses.md#links-to-a-previous-site). |
 | `redirects` | Old addresses you want to send somewhere on purpose. See [Your own redirects list](publishing-and-addresses.md#your-own-redirects-list). |

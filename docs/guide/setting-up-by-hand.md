@@ -38,7 +38,7 @@ nav:
   - label: About
     href: /about
 creator_bio: I write about what I build.  # optional, Markdown
-subscribe_url: https://yourname.substack.com/subscribe   # optional: shows a subscribe box
+subscribe_url: https://yourname.substack.com/subscribe   # optional: shows a Subscribe button
 ```
 
 ```text

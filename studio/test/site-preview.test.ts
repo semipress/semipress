@@ -35,3 +35,9 @@ test("highlight CSS targets only the focused field", () => {
   assert.match(highlightCss("hero.headline"), /^\[data-field="hero\.headline"\]\{outline/);
   assert.match(highlightCss(`x"]{}*{color:red`), /^\[data-field="xcolorred"\]/);
 });
+
+test("the preview's subscribe box is a button, like the site's, with no email field", () => {
+  const html = sitePreviewHtml(DATA, "<p>Me</p>", 2026);
+  assert.match(html, /data-field="subscribe_url"[^>]*>[^]*?Subscribe/);
+  assert.doesNotMatch(html, /you@example\.com/);
+});

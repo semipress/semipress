@@ -5,7 +5,7 @@ their own domain, with their posts and their old links coming along. You'll need
 Semipress set up first: see [Getting started](getting-started.md).
 
 **Your newsletter doesn't have to move.** Today you keep sending it from Substack (or
-another provider), and your site hands readers to its signup. Your subscribers and your
+another provider), and your site's Subscribe button sends readers to its signup. Your subscribers and your
 sending stay where they are. Sending newsletters from your own site is planned, not
 built.
 
@@ -136,7 +136,7 @@ written down, and those screens change. Claude is told to ask what you see.
 ## Your newsletter after the move
 
 You still send it from Substack (or another provider). Emails Substack sends after the
-switch link to your Substack address. Your site has a signup box that hands readers to
+switch link to your Substack address. Your site has a Subscribe button that sends readers to
 your newsletter's signup, and the Studio's **Copy for newsletter** prepares a post to
 paste into Substack's editor.
 

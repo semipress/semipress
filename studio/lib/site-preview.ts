@@ -66,7 +66,7 @@ export function sitePreviewHtml(data: Record<string, unknown>, creatorBioHtml: s
       : "",
     `</div>`,
     subscribe
-      ? `<div data-field="subscribe_url" class="mx-auto mt-4 flex max-w-md gap-3"><span class="w-full rounded-md border border-muted/30 bg-paper px-4 py-2 text-left text-sm text-muted">you@example.com</span><span class="shrink-0 rounded-md bg-ink px-5 py-2 text-sm font-semibold text-paper">Subscribe</span></div>`
+      ? `<div data-field="subscribe_url" class="mx-auto mt-4 flex max-w-md justify-center"><span class="shrink-0 rounded-md bg-ink px-6 py-2 text-sm font-semibold text-paper">Subscribe</span></div>`
       : "",
     `<div class="mt-8 border-t border-muted/20 pt-6">`,
     `<p class="font-serif text-xl font-semibold">A post title</p>`,

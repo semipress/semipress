@@ -90,7 +90,7 @@ Have them open the address and check, together:
 - The home page shows their publication name and posts.
 - A post opens and its pictures load.
 - `/feed`, `/llms.txt` and `/sitemap.xml` on the same address each load something.
-- The subscribe box shows only if a **Subscribe URL** is set in the Studio's Site tab.
+- The Subscribe button shows only if a **Subscribe URL** is set in the Studio's Site tab.
 If posts are missing, `doctor` and **Update site** in the Studio check the database side; nothing
 is wrong with the host if the database has them locally but not live (the site shows changes
 within about five minutes).

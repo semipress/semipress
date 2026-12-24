@@ -123,3 +123,11 @@ test("creates the diagrams folder and a diagram style guide the Studio can read"
   const site = parseSiteYml(await fs.readFile(path.join(dir, "site.yml"), "utf8"), "site.yml");
   assert.equal(site.images, undefined);
 });
+
+test("the privacy template doesn't promise that the signup page has the email filled in", async () => {
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), "init-privacy-"));
+  await initContentFolder({ dir: path.join(dir, "c"), name: "Quiet", byline: "Sam", git: false } as never);
+  const text = await fs.readFile(path.join(dir, "c", "drafts", "legal", "privacy.md"), "utf8");
+  assert.doesNotMatch(text, /filled in|you typed/i);
+  assert.match(text, /subscribe button/i);
+});

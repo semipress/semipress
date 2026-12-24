@@ -31,8 +31,8 @@ publication, and the parts that haven't been tried on real accounts yet are list
   list in `site.yml` handles any other old address, and addresses the site doesn't have go to
   your previous site. `semi check-site` shows what a visitor will see before you switch a domain.
 - **Your own site.** Posts, pages, series and topic pages; a feed, `llms.txt`, a sitemap and
-  search descriptions; a signup box that hands readers to the newsletter provider you already
-  use; fonts and colours set without touching code. Search crawlers are allowed and the main AI
+  search descriptions; a Subscribe button that opens the signup page of the newsletter provider you
+  already use; fonts and colours set without touching code. Search crawlers are allowed and the main AI
   training crawlers are blocked.
 - **Put it online** on Netlify, Railway or Vercel, guided by Claude (more hosts are documented
   for technical writers: Cloudflare and any Node host).

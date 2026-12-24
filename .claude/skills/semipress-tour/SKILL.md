@@ -174,15 +174,13 @@ work without it. Then:
 
 ## 6. The newsletter signup (how it works today)
 Semipress doesn't send newsletters or keep a subscriber list yet: the newsletter stays with their provider (Substack, Beehiiv,
-Ghost, Mailchimp, another). The site's signup box (on the home page and under every post) takes an email and sends the
-reader to the writer's signup page with it filled in, so they finish there. To turn it on, they paste their provider's
-signup address into **Site, Newsletter, Subscribe URL** in the Studio; with none set, the box is hidden. Ask for **their** address
-(a Substack one looks like `https://yourname.substack.com/subscribe`; others differ), and don't invent one.
-
-The box works with any provider whose signup page accepts the reader's email in the address (`?email=...`). That's **tested with
-Substack**. For another provider, test it together: add `?email=test@example.com` to their signup address in a browser and see
-whether the email appears filled in. If it does, great. If it doesn't, the box still sends readers to the right page; they'll just
-type their email again there. Say that plainly.
+Ghost, Mailchimp, another). The site has a **Subscribe button** (on the home page and under every post) that opens the writer's own
+signup page in a new tab, where the reader enters their email and finishes signing up. It's a button, not an email box, on purpose:
+providers differ in whether they'd fill in an email passed along, and the site never handles a reader's email. When Semipress can
+send newsletters itself, the button becomes a real signup box. To turn it on, they paste their provider's signup address into
+**Site, Newsletter, Subscribe URL** in the Studio; with none set, the button is hidden. Ask for **their** address (a Substack one
+looks like `https://yourname.substack.com/subscribe`; a Beehiiv one is their publication's subscribe page; others differ), and don't
+invent one. Have them click the button on their site to check it opens the right page.
 
 Offer the alternative in one sentence: instead, they can paste their provider's own embed code into a page or post (if it gives
 one), but that form can't be styled to match the site. Don't push either; ask which they prefer and help set it.

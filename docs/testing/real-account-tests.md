@@ -304,7 +304,7 @@ without `&&`, and the folder path with spaces.
 
 - The update skill says what's new, asks first, and updates safely (including any migration
   before the new site code).
-- The tour reaches diagrams, suggested search text, Copy for the newsletter and the signup box,
+- The tour reaches diagrams, suggested search text, Copy for the newsletter and the Subscribe button,
   and says plainly what doesn't exist yet. **Make diagram** and **Suggest metadata** need Claude
   Code installed on the PATH: check them in both the Claude app and terminal set-ups.
 - Site preparation imports everything, drafts the privacy policy and terms from your answers

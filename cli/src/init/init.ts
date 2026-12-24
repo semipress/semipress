@@ -142,7 +142,7 @@ Today, the site does not ask readers for an account, and the site itself does no
 
 ## Newsletter signups
 
-The subscribe form on this site opens the newsletter provider's own signup page in a new tab, with the email you typed filled in, and you complete your signup there. The provider collects and stores your email address, and its own privacy policy applies to that information. [FILL IN: the name of your newsletter provider, for example Substack.] This site does not receive or store the email address you type into the form.
+The subscribe button on this site opens the newsletter provider's own signup page in a new tab, and you enter your email address and complete your signup there. The provider collects and stores your email address, and its own privacy policy applies to that information. [FILL IN: the name of your newsletter provider, for example Substack.] This site does not receive or store the email address you give the provider.
 
 ## Links and embedded videos
 

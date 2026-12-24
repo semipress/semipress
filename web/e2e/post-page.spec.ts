@@ -26,10 +26,9 @@ test("renders a published post with header, TOC, body, and nav", async ({ page }
   await expect(page.locator("figure.diagram img").first()).toBeVisible();
 });
 
-test("footer uses the native subscribe form, not the Substack iframe", async ({ page }) => {
+test("footer has the Subscribe button, not the Substack iframe", async ({ page }) => {
   await page.goto(`/p/${fx.postSlug}`);
-  const form = page.locator("footer form[method='get'][action^='https://']");
-  await expect(form).toBeVisible();
+  await expect(page.locator("footer a[href^='https://']", { hasText: "Subscribe" })).toBeVisible();
   await expect(page.locator("iframe")).toHaveCount(0);
 });
 
@@ -67,8 +66,8 @@ test("Share is centered below the last paragraph and above the footer divider", 
   expect(Math.abs(share.x + share.width / 2 - (article.x + article.width / 2))).toBeLessThan(2);
 });
 
-test("the subscribe form has no container box or heading text", async ({ page }) => {
+test("the Subscribe button has no container box or heading text", async ({ page }) => {
   await page.goto(`/p/${fx.postSlug}`);
   await expect(page.getByText("Subscribe to get")).toHaveCount(0);
-  await expect(page.locator("footer form")).toBeVisible();
+  await expect(page.locator("footer a", { hasText: "Subscribe" })).toBeVisible();
 });

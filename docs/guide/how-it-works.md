@@ -35,7 +35,7 @@ Publishing never changes your files. It copies, in this order: your series, your
 
 | Address | What it shows |
 | --- | --- |
-| `/` | Your headline, publication description and bio, the signup box and your 20 most recent posts |
+| `/` | Your headline, publication description and bio, the Subscribe button and your 20 most recent posts |
 | `/p/<address>` | A post: title, reading time, a contents list and series list, the text (diagrams open larger; prompt blocks have a copy button), and links to the previous and next post |
 | `/series/<address>` | A series: its title, a short description and its posts in order |
 | `/<address>` | A page, for example `/about`. An address your site doesn't have shows a "not found" page, or goes to your previous site (see [Links to a previous site](publishing-and-addresses.md#links-to-a-previous-site)) |
@@ -46,6 +46,6 @@ Changes you publish show up within about five minutes.
 
 **Footer.** Optional. You can set a copyright name and a list of links. The year is added for you. With neither, no footer shows. Privacy and terms pages are ordinary pages: write them, then link them from the footer. `semi init` puts starter templates in `drafts/legal/` for you to review.
 
-**Signup box.** If you've set a **Subscribe URL** (for example `https://yourname.substack.com/subscribe`), a signup box appears on the home page and under every post. It sends the reader to that page, with their email filled in, in a new tab, and they finish signing up there. Any newsletter provider whose signup page accepts an email in its address works the same way. Nothing is sent from your site.
+**Subscribe button.** If you've set a **Subscribe URL** (for example `https://yourname.substack.com/subscribe` or your Beehiiv signup page), a Subscribe button appears on the home page and under every post. It opens that page in a new tab, and readers enter their email and finish signing up there. It works with any newsletter provider, and your site never sees or stores a reader's email. When Semipress can send newsletters itself, the button will become a signup box on your own site.
 
 **Look.** Fonts and colours come from your theme (see [Site settings and theme](site-settings-and-theme.md#theme)). With no theme, sensible defaults apply.
