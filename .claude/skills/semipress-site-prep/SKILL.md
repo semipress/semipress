@@ -94,10 +94,26 @@ Then, one step at a time:
 6. **Explain Push.** From now on, **Push** in the Studio's top bar sends new saved changes to that repository,
    when they choose. Semipress never pushes on its own. **Update site** is a different thing: it publishes to the site.
 
-(If they'd rather not install anything: they can create an empty **private** repository on github.com by hand
-(**New repository**, a name, **Private**, and **no** README or other files), give you its address, and you run
-`git remote add origin <address>` then `git push -u origin HEAD` from `content/`. A browser sign-in window may open, or
-GitHub may ask for a token, which is harder for a first-timer, so recommend `gh`.)
+**If `gh auth status` already says they're signed in, skip step 2.** Prefer the `gh` route above: it needs no token. Use the
+by-hand route below only if they don't want to install anything, or if `gh` can't be made to work. Don't tell them "a sign-in
+window will open": a plain `git push` on a Mac has no browser sign-in, so GitHub asks for a username and a token instead.
+
+**By hand, with a token** (the writer types the token into Terminal themselves; never into this chat, and you never see it):
+1. They create an empty **private** repository on github.com (**New repository**, a name, **Private**, and **no** README or
+   other files) and give you its address.
+2. You run `git remote add origin <address>` from `content/`.
+3. **Make a token** (explain: "GitHub doesn't accept your normal password for this. It uses a token, a password made only for
+   uploading, which you can delete any time"). They go to https://github.com/settings/personal-access-tokens/new and:
+   - **Token name:** for example "<publication> backup". **Expiration:** their choice, for example 1 year.
+   - **Repository access:** **Only select repositories**, then pick the new repository.
+   - **Permissions:** under **Repository permissions**, **Contents** set to **Read and write**.
+   - **Generate token**, and copy it. Remind them not to paste it in the chat.
+4. **Send the backup from Terminal** (a Mac's Terminal or Windows PowerShell; tell them how to open it). They paste
+   `cd "<full path to content>"` on one line, press Return, then `git push -u origin HEAD`. When it asks for **Username** they type their
+   GitHub username; for **Password** they paste the token (nothing shows while pasting; that's normal). On a Mac the keychain
+   remembers it, so later pushes just work. They should see lines ending "branch 'main' set up to track 'origin/main'".
+5. Check it as in step 5 above, and tell them to delete the token on github.com (Settings, Developer settings) if they ever stop using it.
+Say it plainly: this route is longer than the `gh` one, which is why `gh` is recommended.
 
 **Only if they say they already use Google Drive:** say, in one sentence and without walking through Drive's screens
 (they change): "If you already use Google Drive, you can also back up just the `content/` folder there as an extra copy.
