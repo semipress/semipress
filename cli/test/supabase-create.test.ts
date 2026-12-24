@@ -122,3 +122,15 @@ test("the API client sends the token as a Bearer header and reports Supabase's o
   const bad = client("t", (async () => new Response(JSON.stringify({ message: "Nope" }), { status: 403 })) as unknown as typeof fetch);
   await assert.rejects(bad.organizations(), (e: Error) => e instanceof SupabaseApiError && e.message === "Nope");
 });
+
+test("a token without enough permissions is explained, naming the permissions to switch on", async () => {
+  const root = await setup("SUPABASE_ACCESS_TOKEN=t\n");
+  const denied = () => { throw new SupabaseApiError(403, "Your token doesn't have the required permission"); };
+  const run = (over: Parameters<typeof fakeApi>[0]) => createProject({ help: false, name: "N", region: "emea" }, deps(root, fakeApi(over).api, []));
+  for (const over of [{ organizations: denied }, { apiKeys: denied }, { pooler: denied }, { project: denied }]) {
+    await assert.rejects(run(over as Parameters<typeof fakeApi>[0]), /permission/);
+  }
+  await assert.rejects(run({ organizations: denied } as Parameters<typeof fakeApi>[0]), /Organization projects.*Read and write.*API key secrets/s);
+  // a refused project creation may be the account's limit or the token: say both
+  await assert.rejects(run({ createProject: denied } as Parameters<typeof fakeApi>[0]), /two active projects.*Organization projects/s);
+});

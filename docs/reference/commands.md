@@ -257,8 +257,12 @@ Usage:
 
 Before you run it: sign in at supabase.com, open
 https://supabase.com/dashboard/account/tokens, choose Generate new token, name it
-"Semipress setup", and paste it after SUPABASE_ACCESS_TOKEN= in cli/.env (run
-`semi env` first if that file doesn't exist yet).
+"Semipress setup", and give it the access below (Supabase starts every permission at
+"No access"). Paste it after SUPABASE_ACCESS_TOKEN= in cli/.env (run `semi env` first
+if that file doesn't exist yet).
+
+Access to give the token: Resources, all projects in the organization you'll use.
+Permissions, Organizations: Read. Organization projects: Read and write. Project settings: Read. API keys: Read. API key secrets: Read. Connection pooling: Read. Leave the rest at "No access".
 
 It then creates the project with a database password it makes itself, waits until the
 project is ready (a couple of minutes), and writes your three private settings into

@@ -160,14 +160,25 @@ then creates the project and fills in both settings files, so stage 4 is skipped
 
 1. Go to https://supabase.com, choose **Start your project**, and sign up.
 2. Run `npm run semi -- env --open` (creates and opens `cli/.env` and `web/.env.local`).
-3. They open https://supabase.com/dashboard/account/tokens, choose **Generate new token**, name it
-   "Semipress setup", copy it, and paste it after `SUPABASE_ACCESS_TOKEN=` in `cli/.env`, then save.
+3. They open https://supabase.com/dashboard/account/tokens, choose **Generate new token**, and name it
+   "Semipress setup". Supabase then asks what the token may do, and **everything starts at No access**, so
+   tell them what to choose:
+   - **Resources:** choose **All projects** in the organization they'll use.
+   - **Permissions:** Supabase starts every one at **No access**. Set exactly these and leave the rest:
+     **Organizations: Read**, **Organization projects: Read and write**, **Project settings: Read**,
+     **API keys: Read**, **API key secrets: Read**, **Connection pooling: Read**.
+   - **Expiry:** the shortest on offer (a day is plenty).
+   Supabase changes these screens, so ask what they see and match names loosely; never guess a button. If the
+   screen is confusing, a **legacy token** ("Create legacy token") also works: it can do everything on their
+   account, so it's only for this one use, and they delete it straight afterwards (step 6).
+   Then they copy the token and paste it after `SUPABASE_ACCESS_TOKEN=` in `cli/.env`, then save.
    Say why: "This is a password for your whole Supabase account, so you type it into the file
    yourself and I never see it. The next step uses it once and then removes it from the file."
 4. Ask the publication's name (for the project name) and where most of their readers live:
    the Americas, Europe/Middle East/Africa, or Asia-Pacific (`americas`, `emea`, `apac`).
 5. Run `npm run semi -- supabase create --name "<name>" --region <group>`. It takes one to three
-   minutes and prints no keys. If it says there's more than one organization, ask which, and add
+   minutes and prints no keys. If it says the token is **missing a permission**, it names the ones to
+   switch on: they make a new token with those and paste it in again (a token's access can't be edited). If it says there's more than one organization, ask which, and add
    `--organization <slug>`. If it says the account is at its project limit, explain that the free plan
    allows two active projects and let them pause or delete one in Supabase.
 6. Tell them to delete the token on the tokens page (the command removes it from the file, but it still

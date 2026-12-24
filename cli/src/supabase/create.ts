@@ -11,6 +11,10 @@ import { repoRoot } from "../extensions/paths.js";
 import { client, SupabaseApiError, type Api, type ApiKey, type Pooler } from "./api.js";
 import { readEnvValue, removeEnvKey, setEnvValue } from "./env-edit.js";
 
+// What the token needs, in the words of Supabase's own token screen (their docs, December 2026).
+export const TOKEN_PERMISSIONS =
+  "Organizations: Read. Organization projects: Read and write. Project settings: Read. API keys: Read. API key secrets: Read. Connection pooling: Read";
+
 export const CREATE_HELP = `semi supabase create — make your Supabase project and fill in your settings files
 
 Usage:
@@ -19,8 +23,12 @@ Usage:
 
 Before you run it: sign in at supabase.com, open
 https://supabase.com/dashboard/account/tokens, choose Generate new token, name it
-"Semipress setup", and paste it after SUPABASE_ACCESS_TOKEN= in cli/.env (run
-\`semi env\` first if that file doesn't exist yet).
+"Semipress setup", and give it the access below (Supabase starts every permission at
+"No access"). Paste it after SUPABASE_ACCESS_TOKEN= in cli/.env (run \`semi env\` first
+if that file doesn't exist yet).
+
+Access to give the token: Resources, all projects in the organization you'll use.
+Permissions, ${TOKEN_PERMISSIONS}. Leave the rest at "No access".
 
 It then creates the project with a database password it makes itself, waits until the
 project is ready (a couple of minutes), and writes your three private settings into
@@ -94,6 +102,21 @@ async function waitFor<T>(what: string, attempts: number, every: number, deps: D
   throw new NetworkError(`Supabase is still setting up your project (${what}). Wait a few minutes, then check the project in your Supabase dashboard.`);
 }
 
+function permissionError(what: string, serverMessage: string): ConfigError {
+  return new ConfigError(
+    `Supabase wouldn't let the token ${what} ("${serverMessage}"). The token is missing a permission. Make a new one at https://supabase.com/dashboard/account/tokens with Resources set to all projects in your organization and these permissions: ${TOKEN_PERMISSIONS}. Everything else can stay at "No access". Then paste it into cli/.env and run this again.`,
+  );
+}
+
+async function guarded<T>(what: string, fn: () => Promise<T>): Promise<T> {
+  try {
+    return await fn();
+  } catch (err) {
+    if (err instanceof SupabaseApiError && err.status === 403) throw permissionError(what, err.message);
+    throw err;
+  }
+}
+
 export async function createProject(flags: CreateFlags, deps: Deps): Promise<void> {
   if (!flags.name) throw new UsageError("Missing --name <project name>.");
   if (!flags.region || !REGIONS.includes(flags.region)) throw new UsageError(`--region must be one of: ${REGIONS.join(", ")}.`);
@@ -115,7 +138,7 @@ export async function createProject(flags: CreateFlags, deps: Deps): Promise<voi
   const { api, log } = deps;
   let orgs;
   try {
-    orgs = await api.organizations();
+    orgs = await guarded("list your organizations", () => api.organizations());
   } catch (err) {
     if (err instanceof SupabaseApiError && err.status === 401) throw new ConfigError("Supabase didn't accept the access token. Make a new one at https://supabase.com/dashboard/account/tokens and paste it into cli/.env.");
     throw err;
@@ -133,18 +156,18 @@ export async function createProject(flags: CreateFlags, deps: Deps): Promise<voi
     project = await api.createProject({ name: flags.name, organization_slug: org.slug, db_pass: password, region_selection: { type: "smartGroup", code: flags.region } });
   } catch (err) {
     if (err instanceof SupabaseApiError && (err.status === 402 || err.status === 403)) {
-      throw new ConfigError(`Supabase wouldn't create the project: "${err.message}". On the free plan an account can have two active projects; pause or delete one in the Supabase dashboard, or check for an unpaid invoice, then run this again.`);
+      throw new ConfigError(`Supabase wouldn't create the project: "${err.message}". Two usual causes: on the free plan an account can have two active projects (pause or delete one in the Supabase dashboard, or check for an unpaid invoice), or the token lacks the Organization projects permission set to Read and write (make a new token at https://supabase.com/dashboard/account/tokens with: ${TOKEN_PERMISSIONS}). Then run this again.`);
     }
     throw err;
   }
   log("Waiting for it to be ready (usually one to three minutes)...");
-  await waitFor("it isn't active yet", 60, 5_000, deps, async () => ((await api.project(project.ref)).status === "ACTIVE_HEALTHY" ? true : undefined));
+  await waitFor("it isn't active yet", 60, 5_000, deps, async () => ((await guarded("read the new project", () => api.project(project.ref))).status === "ACTIVE_HEALTHY" ? true : undefined));
   const keys = await waitFor("the keys aren't ready yet", 24, 5_000, deps, async () => {
-    const k = pickKeys(await api.apiKeys(project.ref));
+    const k = pickKeys(await guarded("read the project's keys", () => api.apiKeys(project.ref)));
     return k.publishable && k.secret ? (k as { publishable: string; secret: string }) : undefined;
   });
   const pooler = await waitFor("the connection address isn't ready yet", 24, 5_000, deps, async () => {
-    const list = await api.pooler(project.ref);
+    const list = await guarded("read the project's connection address", () => api.pooler(project.ref));
     return list.length ? list : undefined;
   });
   const dbUrl = sessionConnectionString(pooler, password)!;

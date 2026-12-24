@@ -137,7 +137,7 @@ text editor.
 
 Makes the writer's Supabase project through the Management API and fills in `cli/.env` and
 `web/.env.local`. Needs `SUPABASE_ACCESS_TOKEN=` in `cli/.env`, typed by the writer from
-https://supabase.com/dashboard/account/tokens. Prints no key or password; removes the token
+https://supabase.com/dashboard/account/tokens, made with these permissions (Supabase starts all at "No access"): Organizations Read, Organization projects Read and write, Project settings Read, API keys Read, API key secrets Read, Connection pooling Read, resources all projects. A 403 is reported as a missing permission. Prints no key or password; removes the token
 from the file at the end; refuses if `cli/.env` already names a project.
 
 ### `semi host-vars <netlify|railway> [--site <name>] [--service <name>]`

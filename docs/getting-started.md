@@ -76,7 +76,10 @@ Cmd+Shift+. in Finder to see them. Nothing is wrong if you can't.)
 **3. Your database.** You sign up at Supabase, which stores the published copy of your
 site. It's your account and your project; Semipress doesn't host anything for you.
 Claude can create the project for you if you make one access token and paste it into a
-file yourself. It uses the token once and you then delete it. Or you can make the
+file yourself. When you make it, Supabase asks what the token may do and starts every
+permission at "No access", so Claude tells you which to switch on (Organizations,
+Organization projects, Project settings, API keys, API key secrets and Connection pooling).
+It uses the token once and you then delete it. Or you can make the
 project by hand in Supabase with Claude telling you what to click.
 
 **4. Your keys, typed by you.** Semipress has two settings files, one for the publisher

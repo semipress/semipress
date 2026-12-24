@@ -87,7 +87,12 @@ dashboard tour. It has never run against a real account.
 1. In a new empty folder, run the setup (test 1, but let Claude offer the automatic route), or
    from an existing checkout run `npm run semi -- env` first.
 2. At supabase.com/dashboard/account/tokens choose **Generate new token**, name it
-   "Semipress setup", and paste it after `SUPABASE_ACCESS_TOKEN=` in `cli/.env` yourself.
+   "Semipress setup". Supabase starts every permission at "No access": set **Resources** to all
+   projects in your organization, and **Organizations: Read**, **Organization projects: Read and
+   write**, **Project settings: Read**, **API keys: Read**, **API key secrets: Read** and
+   **Connection pooling: Read**. Paste the token after `SUPABASE_ACCESS_TOKEN=` in `cli/.env` yourself.
+   *These names come from Supabase's documentation and were never tried; note any that differ,
+   and which one (if any) the command asks for that isn't listed.*
 3. Run `npm run semi -- supabase create --name "semipress-test" --region apac`
    (pick the region nearest you: `americas`, `emea` or `apac`).
 
@@ -100,6 +105,8 @@ dashboard tour. It has never run against a real account.
 - Running it again refuses, saying a project is already set.
 - `npm run semi -- doctor --content-dir ../content` is green and `semi migrate` applies cleanly.
 - The message to delete the token on Supabase's page is shown.
+- Try once with a token missing "API key secrets": the command should say a permission is missing and
+  name the ones to switch on (a token's access can't be edited, so make a new one).
 
 **Clean up:** delete the access token and, if throwaway, the project on Supabase.
 
