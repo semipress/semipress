@@ -163,9 +163,12 @@ then creates the project and fills in both settings files, so stage 4 is skipped
 3. They open https://supabase.com/dashboard/account/tokens, choose **Generate new token**, and name it
    "Semipress setup". Supabase then asks what the token may do, and **everything starts at No access**.
    Tell them exactly what to choose:
-   - **Resource access:** choose **Organization** (then their organization), **not Project**. A Project token
+   - **Resource access:** choose **Organization**, and then **select their organization in the list** (it isn't
+     chosen for them: with none selected the token can't see anything and setup stops with a permission error),
+     **not Project**. A Project token
      has to name an existing project, and theirs doesn't exist yet: Semipress is about to create it. (If they
-     picked Project, they'll be asked to choose a project and can't continue: have them go back.)
+     picked Project, they'll be asked to choose a project and can't continue: have them go back. If setup later says
+     the token can't look up their organization, the usual cause is that none was selected: make a new token.)
    - **Permissions:** the **Preset** menu at the top, set to **Full access**. (Not "Read-only": creating a
      project needs write access.)
    - **Expiry:** the shortest on offer (a day is plenty).

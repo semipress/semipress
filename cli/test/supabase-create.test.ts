@@ -134,3 +134,12 @@ test("a token without enough permissions is explained, naming the permissions to
   // a refused project creation may be the account's limit or the token: say both
   await assert.rejects(run({ createProject: denied } as Parameters<typeof fakeApi>[0]), /two active projects.*Organization projects/s);
 });
+
+test("when the token can't list organizations, the error also says to select the organization", async () => {
+  const root = await setup("SUPABASE_ACCESS_TOKEN=t\n");
+  const denied = () => { throw new SupabaseApiError(403, "forbidden"); };
+  await assert.rejects(
+    createProject({ help: false, name: "N", region: "emea" }, deps(root, fakeApi({ organizations: denied } as Parameters<typeof fakeApi>[0]).api, [])),
+    /select your organization/i,
+  );
+});

@@ -27,8 +27,8 @@ https://supabase.com/dashboard/account/tokens, choose Generate new token, name i
 "No access"). Paste it after SUPABASE_ACCESS_TOKEN= in cli/.env (run \`semi env\` first
 if that file doesn't exist yet).
 
-Access to give the token: Resource access, Organization (your organization; not Project,
-which needs a project that already exists).
+Access to give the token: Resource access, Organization, and then select your organization in the list (not
+Project, which needs a project that already exists).
 Permissions, the "Full access" preset (broad, so delete the token afterwards). If you
 want a narrower token: ${TOKEN_PERMISSIONS}. "Read-only" isn't enough: creating a
 project needs write access.
@@ -105,17 +105,17 @@ async function waitFor<T>(what: string, attempts: number, every: number, deps: D
   throw new NetworkError(`Supabase is still setting up your project (${what}). Wait a few minutes, then check the project in your Supabase dashboard.`);
 }
 
-function permissionError(what: string, serverMessage: string): ConfigError {
+function permissionError(what: string, serverMessage: string, extra = ""): ConfigError {
   return new ConfigError(
-    `Supabase wouldn't let the token ${what} ("${serverMessage}"). The token is missing a permission. Make a new one at https://supabase.com/dashboard/account/tokens with Resource access set to Organization (not Project, which needs a project that already exists) and the "Full access" preset ("Read-only" isn't enough), and delete it afterwards. A narrower token needs these permissions: ${TOKEN_PERMISSIONS}. Then paste it into cli/.env and run this again.`,
+    `Supabase wouldn't let the token ${what} ("${serverMessage}"). The token is missing a permission.${extra} Make a new one at https://supabase.com/dashboard/account/tokens with Resource access set to Organization, with your organization selected in the list (not Project, which needs a project that already exists) and the "Full access" preset ("Read-only" isn't enough), and delete it afterwards. A narrower token needs these permissions: ${TOKEN_PERMISSIONS}. Then paste it into cli/.env and run this again.`,
   );
 }
 
-async function guarded<T>(what: string, fn: () => Promise<T>): Promise<T> {
+async function guarded<T>(what: string, fn: () => Promise<T>, extra = ""): Promise<T> {
   try {
     return await fn();
   } catch (err) {
-    if (err instanceof SupabaseApiError && err.status === 403) throw permissionError(what, err.message);
+    if (err instanceof SupabaseApiError && err.status === 403) throw permissionError(what, err.message, extra);
     throw err;
   }
 }
@@ -141,7 +141,7 @@ export async function createProject(flags: CreateFlags, deps: Deps): Promise<voi
   const { api, log } = deps;
   let orgs;
   try {
-    orgs = await guarded("list your organizations", () => api.organizations());
+    orgs = await guarded("list your organizations", () => api.organizations(), " The most common cause: on the token screen, after choosing Organization under Resource access, you also have to select your organization (tick it in the list). A token with no organization selected can't see any.");
   } catch (err) {
     if (err instanceof SupabaseApiError && err.status === 401) throw new ConfigError("Supabase didn't accept the access token. Make a new one at https://supabase.com/dashboard/account/tokens and paste it into cli/.env.");
     throw err;
