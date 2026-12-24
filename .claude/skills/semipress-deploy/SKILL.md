@@ -137,7 +137,7 @@ Be honest about the edges:
   their posts also exist on Substack, and the real address will be their own domain. Their own
   domain, and keeping readers' old Substack links working, is the `semipress-domain` skill
   (`semipress/.claude/skills/semipress-domain/SKILL.md`): offer it once the site works.
-- Leave **Site address** in the Studio's Site tab empty until they have the real domain.
+- Leave **Site address** in the Studio's Site tab empty until they have the real domain. (If they already typed their planned domain there for the newsletter copy during the tour, that's fine as long as it's the one they'll really use; check it with them.)
 - Nothing is sent to subscribers from the site. The newsletter stays on their provider.
 
 ## Finish

@@ -160,9 +160,17 @@ Open the post's **Copy for newsletter**. **Full post** copies the whole post as 
 formatting to paste into a new post in their newsletter provider's editor (title and subtitle have their
 own Copy buttons). The paste has been **checked with Substack's editor**; other editors, such as Beehiiv's, may handle some
 formatting differently, so if theirs isn't Substack, have them paste it and look together, and say what changed; **Teaser** is a short blurb with the summary, a diagram and a link. Read
-the dialog's warnings to them. It needs the **Site address** (Site tab) to build the
-link back to the post: if they don't have one yet, show the dialog and explain that it
-will work properly once the site is online; don't set a made-up address.
+the dialog's warnings to them.
+
+**The Copy body button is grayed out until a Site address is set** (Site tab, General). The email's links (to the post, its
+pictures and diagrams) have to point to their real site, so the Studio won't copy a body with nowhere to link. Tell them
+this **before** they look for the button, so a grayed-out button doesn't look like a bug. The title and subtitle Copy buttons
+work without it. Then:
+- If they **already know the domain they'll use** (for example `https://yourname.com`), they can type it into **Site address**
+  and Save now; the button comes alive. It's only a setting: it doesn't connect the domain, and they can change it any time.
+  Remind them, in a sentence, that it should be the address they'll really use.
+- If they **don't have a domain yet**, don't make one up and don't use `localhost`. Show them the dialog as it is, say the
+  button comes alive once they set a Site address (usually when the site goes online), and move on.
 
 ## 6. The newsletter signup (how it works today)
 Semipress doesn't send newsletters or keep a subscriber list yet: the newsletter stays with their provider (Substack, Beehiiv,

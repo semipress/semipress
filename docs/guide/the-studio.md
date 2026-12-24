@@ -86,6 +86,8 @@ Changing a series' address renames its file, remembers the old address, and upda
 
 The **Copy for newsletter** button in the post editor copies an email version of the saved post, ready to paste into a new post in your newsletter's editor (checked with Substack's; other editors may differ).
 
+**Copy body is grayed out until you set a Site address** (Site tab, General). The email's links to your post, pictures and diagrams must point at your real site, so the Studio won't copy a body with nowhere to link. Enter the address you'll use, such as `https://yourname.com`, and Save; the button works straight away. The dialog says so too. The title and subtitle Copy buttons work either way.
+
 - **Full post** (the default) is the whole text, ending with "Read this on <your site title>". The title and subtitle have their own Copy buttons, for the editor's separate boxes.
 - **Teaser** is a short blurb for mentioning the post inside another issue: the summary, a diagram you pick (the first by default) and a "Read the full post →" link, with no title or subtitle.
 
