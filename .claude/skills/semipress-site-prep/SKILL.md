@@ -76,9 +76,13 @@ second computer later). Say what it is in plain words: "GitHub will hold a priva
 that only you can see. Nothing is published, and Semipress only sends changes when you press **Push** in the Studio."
 Then, one step at a time:
 1. **A GitHub account.** If they don't have one: https://github.com, **Sign up** (free). They do this themselves.
-2. **Let this computer talk to GitHub.** `gh --version`. If GitHub's command-line tool isn't installed, have them
-   install it from https://cli.github.com (macOS or Windows installer; on Windows, `winget install --id GitHub.cli`
-   also works), like installing Node in setup. Then they run `gh auth login` themselves in the Claude Code prompt
+2. **Let this computer talk to GitHub.** `gh --version`. If GitHub's command-line tool isn't installed, install it
+   the lightest way that already works for them:
+   - **Mac with Homebrew already installed** (`brew --version` prints a version): offer `brew install gh`, one command.
+   - **Mac without Homebrew:** have them download the macOS installer (a `.pkg`) from https://cli.github.com and
+     double-click it (it may ask for their Mac password), like installing Node in setup. **Never install Homebrew for
+     them**: it's a large developer install that needs more setup afterwards, which is more than this step is worth.
+   - **Windows:** `winget install --id GitHub.cli` (or the installer from https://cli.github.com). Then they run `gh auth login` themselves in the Claude Code prompt
    by typing `!` before the command (it asks questions and opens a browser; choose GitHub.com, HTTPS, and sign in
    with the browser). Check with `gh auth status`. If you can't tell which answers to pick, ask what the screen says.
 3. **Check the folder first.** From `content/`: `git status --short` should print nothing (if it lists files, ask
