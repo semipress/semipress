@@ -357,7 +357,8 @@ stage 8. (If they come back later and you're resuming, ask before trying stage 7
    - **Start the Studio** (where they write, at http://localhost:4000): `npm run semi -- studio --content-dir ../content`
    - They each take over that terminal window while running, so use **two windows**, one for each.
    - **Stop either one:** click its window and press **Ctrl+C** (Control and C together, on a Mac too).
-   - **Stop both at once from any window:** `npm run semi -- stop`
+   - **Stop both at once from any window:** `npm run semi -- stop` (two dashes, a space, then `stop`: if they type
+     `npm run semi --stop`, npm warns "Unknown cli config" and stops nothing)
    - To get to the right folder first: `cd` into the folder named after their publication, then into `semipress`
      (a Mac example: `cd ~/"The Quiet Desk"/semipress`; Windows: `cd "$HOME\The Quiet Desk\semipress"`).
    Then have them **try it once with you watching**: stop with `npm run semi -- stop`, start the Studio in a

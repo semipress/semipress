@@ -146,6 +146,9 @@ Mac: `cd ~/"The Quiet Desk"/semipress`; on Windows: `cd "$HOME\The Quiet Desk\se
 | Stop one | Click its window and press **Ctrl+C** (also on a Mac) | |
 | Stop both | `npm run semi -- stop` in any window | |
 
+Type the two dashes, a space, then the word: `npm run semi -- stop`, not `npm run semi --stop`. Without that
+space, npm says "Unknown cli config" and shows a list of commands instead of stopping anything.
+
 Each one keeps its terminal window busy while it runs, so use **two windows**. Stopping loses
 nothing: your writing is saved in files, and the site shows what you last updated.
 
