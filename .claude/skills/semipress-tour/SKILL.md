@@ -18,6 +18,11 @@ read `.env` files, never write or rewrite their words. When you make something f
 Say plainly what each AI feature does and that it uses their own Claude plan.
 
 ## Before you start
+0. **Know their platform.** The post they imported in setup came from somewhere (Substack, Beehiiv, WordPress, Ghost, another
+   site, or the sample post). Use that platform's name wherever this tour says "their platform" or "their newsletter provider".
+   If it was the sample post, or the link wasn't from the place their newsletter runs, ask once: "Where do you write and send
+   your newsletter today?" Never assume Substack. Substack is the one this tour's examples and the newsletter paste were
+   checked against; say so where it matters (parts 5 and 6).
 1. Make sure the site and the Studio are running (stage 8 of setup started them). If
    not, start them from the home folder: from `semipress/` (one command at a time; Windows PowerShell
    may not accept `&&`): site with `npm run dev -w @semipress/web` (background), Studio with
@@ -33,14 +38,14 @@ does, on any computer (the site uses port 3000, the Studio 4000). Tell the write
 
 ## 1. Why Semipress is built the way it is
 Before showing anything, say this in your own plain words (a few sentences, not a lecture).
-Use Substack as the reference, since that's what they know:
+Use their platform as the reference, since that's what they know (the examples below say Substack; swap in theirs):
 
-- **Your writing is files on your computer.** On Substack, your posts live on Substack's servers
-  and you reach them through their dashboard. In Semipress your posts are ordinary text files in the
+- **Your writing is files on your computer.** On Substack (or their platform), your posts live on the platform's servers
+  and you reach them through its dashboard. In Semipress your posts are ordinary text files in the
   `content/` folder of the home folder, with their own Git history. That's what "you own your writing"
   means here: nothing can take it away, and you can open it in any editor.
-- **The Studio is your dashboard, and it lives on your computer.** It's the equivalent of the Substack
-  dashboard: where you write, edit and publish. You use it in your web browser, but it isn't a website
+- **The Studio is your dashboard, and it lives on your computer.** It's the equivalent of your platform's
+  dashboard (Substack's, Beehiiv's, WordPress's): where you write, edit and publish. You use it in your web browser, but it isn't a website
   on the internet. It runs on your computer and its address (`localhost`) can only be reached from
   this computer, with a private link that changes each time you start it. The Studio is not something you can open from any computer. **Say why, in plain words, and don't apologise for it:** it's a choice, not a gap. Their writing is files on their computer
   with no account in between; publishing uses their secret database key, which no server then has to hold; nothing on the
@@ -152,21 +157,27 @@ history, and that nothing is on the internet for anyone else yet.
 
 ## 5. Copy for the newsletter
 Open the post's **Copy for newsletter**. **Full post** copies the whole post as clean
-formatting to paste into a new post in Substack's editor (title and subtitle have their
-own Copy buttons); **Teaser** is a short blurb with the summary, a diagram and a link. Read
+formatting to paste into a new post in their newsletter provider's editor (title and subtitle have their
+own Copy buttons). The paste has been **checked with Substack's editor**; other editors, such as Beehiiv's, may handle some
+formatting differently, so if theirs isn't Substack, have them paste it and look together, and say what changed; **Teaser** is a short blurb with the summary, a diagram and a link. Read
 the dialog's warnings to them. It needs the **Site address** (Site tab) to build the
 link back to the post: if they don't have one yet, show the dialog and explain that it
 will work properly once the site is online; don't set a made-up address.
 
 ## 6. The newsletter signup (how it works today)
-Semipress doesn't send newsletters or keep a subscriber list yet: the newsletter stays on
-Substack. The site's signup box (on the home page and under every post) takes an email
-and sends the reader to the writer's Substack signup page with it filled in, so they finish
-there. To turn it on, they paste their Substack signup address (for example
-`https://yourname.substack.com/subscribe`) into **Site, Newsletter, Subscribe URL** in the
-Studio; with none set, the box is hidden. Offer the alternative in one sentence: instead,
-they can paste Substack's own embed code into a page or post, but that form can't be
-styled to match the site. Don't push either; ask which they prefer and help set it.
+Semipress doesn't send newsletters or keep a subscriber list yet: the newsletter stays with their provider (Substack, Beehiiv,
+Ghost, Mailchimp, another). The site's signup box (on the home page and under every post) takes an email and sends the
+reader to the writer's signup page with it filled in, so they finish there. To turn it on, they paste their provider's
+signup address into **Site, Newsletter, Subscribe URL** in the Studio; with none set, the box is hidden. Ask for **their** address
+(a Substack one looks like `https://yourname.substack.com/subscribe`; others differ), and don't invent one.
+
+The box works with any provider whose signup page accepts the reader's email in the address (`?email=...`). That's **tested with
+Substack**. For another provider, test it together: add `?email=test@example.com` to their signup address in a browser and see
+whether the email appears filled in. If it does, great. If it doesn't, the box still sends readers to the right page; they'll just
+type their email again there. Say that plainly.
+
+Offer the alternative in one sentence: instead, they can paste their provider's own embed code into a page or post (if it gives
+one), but that form can't be styled to match the site. Don't push either; ask which they prefer and help set it.
 
 ## 7. What it can't do yet, and what's coming
 Say this plainly, as a list: no comments, no paid subscriptions or memberships, no
