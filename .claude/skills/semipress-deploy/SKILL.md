@@ -41,6 +41,7 @@ Skip what's already done. Check from `semipress/` (read-only):
 - `npm run semi -- doctor --content-dir ../content` must be all green before starting. If the
   site doesn't work on their computer, fix that first.
 - Their site published at least once (the posts show at http://localhost:3000).
+- **Their privacy policy and terms are finished.** If they have them (`content/pages/privacy.md`, `terms.md`), `npm run semi -- publish --content-dir ../content --dry-run` warns about any `[FILL IN: ...]` blank or leftover "Template: read it..." line. Those pages go live with the site, so have them finish the page in the Studio (Pages) before going online.
 - Suggest they read Supabase's current rules for projects that sit unused: a paused project
   would stop the live site working until it's restarted.
 

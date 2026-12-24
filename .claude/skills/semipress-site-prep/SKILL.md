@@ -1,6 +1,6 @@
 ---
 name: semipress-site-prep
-description: Use when the writer wants to get their Semipress site ready to go live: import all their existing posts, put in their own privacy policy and terms, write their About page, set the site's look, and back up their writing. Triggers include "get my site ready", "import all my posts", "privacy policy", "terms of service", and the second option offered at the end of setup.
+description: Use when the writer wants to get their Semipress site ready to go live: make the site look like theirs, put in their own privacy policy and terms, write their About page, import all their existing posts, and back up their writing. Triggers include "get my site ready", "import all my posts", "privacy policy", "terms of service", and the second option offered at the end of setup.
 ---
 
 # Getting the site ready
@@ -9,14 +9,66 @@ The writer has Semipress running with a first post. This gets the site into the 
 they'd want before putting it online. **It doesn't put it online** (that's the deploy skill) **or connect a domain.**
 Do the parts in this order, one at a time, and let them skip or come back to any.
 
+**The Studio first.** The point of Semipress is that the writer works in the Studio, not in a terminal. For everything
+below that the Studio can do (the look, editing a page, writing the About page, changing the footer), **tell them where to
+click and let them do it themselves**; open the Studio for them if it isn't running (`npm run semi -- studio --content-dir ../content` starts it and opens it in their browser). You do only what the Studio can't: running the import, the GitHub backup, and the small bits of plumbing noted
+below. Close each part by saying where in the Studio they'll come back to it, and that they only need you for things like
+bringing over an archive, putting the site online, a custom domain or an update.
+
 ## How to behave
 Same rules as the setup skill: plain words, one step at a time, no secrets in chat, never
 read `.env` files, and **never write or rewrite their words**: the About page, their
 bio and any edits to a policy are theirs to say. You format, fix links, move files and run
 commands.
 
-## 1. Bring over all their posts
-**Use the `semipress-migrate` skill for this step** (`semipress/.claude/skills/semipress-migrate/SKILL.md`): it also keeps links between posts, handles paid posts and drafts from Substack's export, and writes a report. The short version is below, for a writer who only wants the free posts.
+## 1. Make the site look like theirs
+This is the part most writers care about most, so give it the time. **They do it in the Studio**; you point and explain.
+Open the Studio's **Site** tab (it has a live preview beside the settings). Walk through, one area at a time,
+and let them try things and see the preview change:
+- **Name and headline:** the publication name, the homepage headline and sub-headline, their bio.
+- **Look:** **Theme** (fonts, text and background colours, the accent; the Studio warns if text is hard to read), then the **logo,
+  icon and favicon** (the picture files go in `content/assets/`; offer to copy a file there for them, since that's a
+  file move the Studio can't do).
+- **Menu and footer:** the links in the header and footer.
+- **Subscribe URL:** their newsletter provider's signup page (the tour explains it).
+Leave **Site address** empty unless they already have the domain they'll use. Then **Update site** (top bar), and look at
+http://localhost:3000 together. Remind them they can come back to the Site tab any time, with no help from you.
+
+## 2. Their own privacy policy and terms
+Explain why, plainly: while readers were on a platform such as Substack, that platform's policies covered them. On
+their own site, readers deal with the writer's site, so the writer needs their own. Semipress put **templates** in
+`content/drafts/legal/` (`privacy.md` and `terms.md`). They are a starting point, **not legal advice**; say that, and that
+they should have them reviewed by someone qualified, especially before taking payments or if readers are in the EU, UK or
+California.
+
+**Ask only two questions**, because they're the only blanks in the templates:
+1. **Which newsletter provider do you use?** (Substack, Beehiiv, Ghost, Mailchimp, or none yet.) It goes in the "Newsletter
+   signups" section, where the template says the provider collects the reader's email.
+2. **What email address should readers use to contact you?** It goes in the "Contact" section of both pages.
+
+Then you do the plumbing, and **they** do the reviewing:
+1. Fill the two blanks (`[FILL IN: ...]`) with exactly what they told you. Don't guess, and make no other edit.
+2. Move both files into their pages, so they appear in the Studio (a file move the Studio can't do; say what and why):
+   `git -C ../content mv drafts/legal/privacy.md pages/privacy.md`, likewise `terms.md` (`git mv` keeps the history and works the same
+   on a Mac and on Windows; the content folder is a Git repository from `semi init`).
+3. Add the two links to the footer for them in `site.yml` (a small plumbing edit): "Privacy policy" (`/privacy`) and "Terms of service"
+   (`/terms`), so they show under the **Footer** in the Studio's Site tab.
+4. Then **send them to the Studio** to read and edit: **Pages**, **Privacy policy** and **Terms of service**. Tell them each page opens
+   with a line starting "Template: read it...": they read the page, change anything that doesn't match how their site works, and
+   **delete that line when they're happy** (publishing warns while it's still there). Offer to talk through any sentence in plain words,
+   but they make the edits. Have them check the "Last updated" date.
+5. They press **Update site**. **These pages are published the next time they update the site**, so say plainly that nothing is
+   online yet, but that they must finish reviewing before the site goes online. Remind them to update the pages whenever the site
+   starts collecting more (accounts, comments, analytics).
+
+## 3. About page
+`content/pages/about.md` has placeholder text, and the menu already links to it. **They write it, in the Studio:** **Pages**,
+**About**. Don't draft it. Offer to talk through what readers would want to know (who they are, what they write about, why
+someone should subscribe), and say you can help format it or fix a link afterwards. If they ask you to "make it sound better",
+help only with formatting, spelling and structure they ask for; never add claims or wording of your own.
+
+## 4. Bring over all their posts (if they want to)
+This isn't needed to try the Studio or put the site online, so offer it and let them skip or do it later. **Use the `semipress-migrate` skill for this step** (`semipress/.claude/skills/semipress-migrate/SKILL.md`): it also keeps links between posts, handles paid posts and drafts from Substack's export, and writes a report. The short version is below, for a writer who only wants the free posts.
 
 Explain what happens first: it reads their public Substack archive, imports each **free**
 post as Markdown with its pictures, and skips paid posts (can't be read), podcast episodes,
@@ -32,39 +84,6 @@ videos uploaded straight to Substack don't come across; the summary counts them.
    Uploading many pictures can take a few minutes.
 5. Old posts keep their Substack addresses (`/p/<slug>`) so links keep working once the site has
    the same domain; that comes at the go-live step, not now.
-
-## 2. Their own privacy policy and terms
-Explain why, plainly: while readers were on Substack, Substack's policies covered them. On
-their own site, readers deal with the writer's site, so the writer needs their own.
-Semipress put **templates** in `content/drafts/legal/` (`privacy.md` and `terms.md`). They are a
-starting point, **not legal advice**; say that, and that they should have them reviewed by
-someone qualified, especially before taking payments or if readers are in the EU, UK or California.
-
-1. Read each template with them in plain terms. Ask whether each statement is true for
-   their site; if not, they say what to change and you make only that edit.
-2. Fill every `[FILL IN: ...]` blank with what they tell you (contact email; the newsletter
-   provider's name). Don't guess. Publishing warns about any blank left.
-3. When they're satisfied (or have had it reviewed), remove the "Template: read it..." line
-   (publishing warns if it's still there) and move the file for them (they can't do this in the
-   Studio): `git -C ../content mv drafts/legal/privacy.md pages/privacy.md`, likewise terms (`git mv` works the same on a Mac and on Windows, and keeps the file's history; the content folder is a Git repository from `semi init`).
-   Say what you're moving and why. Check the "Last updated" date.
-4. Link them in the footer: Studio, **Site**, **Footer**, add "Privacy policy" (`/privacy`) and
-   "Terms of service" (`/terms`).
-5. `semi publish --dry-run`, then publish. Remind them to update the pages whenever the site
-   starts collecting more (accounts, comments, analytics).
-
-## 3. About page
-`content/pages/about.md` has placeholder text. **They write it.** Open it in the Studio, offer to
-discuss what readers would want to know, and format what they write, but don't draft it. It's
-linked from the menu already.
-
-## 4. The look of the site
-In the Studio's **Site** tab, with the live preview: publication name, homepage headline and
-sub-headline, creator bio, menu and footer links, logo, icon and favicon (the picture files
-go in `content/assets/`; you can copy a file there for them), and the colours and fonts
-under **Theme** (the Studio warns if text is hard to read). They choose; you help with files and
-explain options. Set the **Subscribe URL** to their Substack signup page (the tour explains it).
-Leave **Site address** empty until they have one. Save, **Update site**, look at http://localhost:3000.
 
 ## 5. Back up their writing
 Their posts live in `content/`, with a Git history **on this computer only**. If the computer
@@ -138,6 +157,5 @@ computers through Drive; use GitHub for that." Don't bring it up otherwise.
 Summarise what's ready and what isn't. Next is putting the site online
 (`semipress/.claude/skills/semipress-deploy/SKILL.md`): offer it, and say it needs an account
 with a hosting company (it helps them choose between Netlify, Railway and Vercel; they should read
-the host's current terms for businesses and paid publications before relying on a free plan). A custom domain comes after that and isn't
-covered yet. Don't start deploying unless they say yes. Offer the tour
+the host's current terms for businesses and paid publications before relying on a free plan). A custom domain comes after that (`semipress/.claude/skills/semipress-domain/SKILL.md`). Don't start deploying unless they say yes. Offer the tour
 (`semipress/.claude/skills/semipress-tour/SKILL.md`) if they haven't seen it.

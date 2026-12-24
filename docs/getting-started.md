@@ -120,8 +120,10 @@ words:
 
 - **"Show me what Semipress can do."** A hands-on tour using your own post, including
   what it can't do yet.
-- **"Get my site ready."** Bring over all your posts, put in your own privacy policy and
-  terms, write your About page, set the look, and back up your writing.
+- **"Get my site ready."** Make the site look like yours (in the Studio), put in your own
+  privacy policy and terms (you review and edit them in the Studio), write your About page in the
+  Studio, bring over your older posts if you want, and back up your writing to a private GitHub
+  repository.
 - **"Put my site online."** See the next section.
 - **"Start the site and the Studio"** and **"Stop the site and the Studio."** You can
   also do both yourself, see below.

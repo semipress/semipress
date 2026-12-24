@@ -346,8 +346,10 @@ stage 8. (If they come back later and you're resuming, ask before trying stage 7
    step that comes after these: **Put the site online** (on Netlify, Railway or Vercel), in
    `semipress/.claude/skills/semipress-deploy/SKILL.md`. Mention it, but don't start it unless they ask.
    A custom domain comes after that: `semipress/.claude/skills/semipress-domain/SKILL.md` (and `semipress-migrate` for moving a Substack archive), if they ask.
-4. Remind them: next time, open Claude Code in this same folder, and ask to
-   "start the site and the Studio" or "publish my changes".
+4. Remind them: the **Studio is where they work**: writing, editing pages, changing the site's look and settings, **Update site** and **Push**
+   are all buttons there, so they don't need Claude Code for those. They come back to Claude Code for the things the Studio can't do:
+   bringing over an archive, putting the site online, a custom domain, updating Semipress, or if something breaks. Next time, open Claude Code
+   in this same folder, and ask to "start the site and the Studio" if they're not running (or run the two commands in step 5 below).
 5. **Teach them to start and stop the site and the Studio themselves**, so they don't depend on you for it.
    Say it in plain words, then show the commands. Both run in the `semipress` folder, in a terminal window
    (a terminal is the text window where you type commands: Terminal on a Mac, PowerShell on Windows; in an
