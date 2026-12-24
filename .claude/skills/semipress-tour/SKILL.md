@@ -68,14 +68,20 @@ private token that changes each time it starts, so only that link can open it.
 Check they've followed it ("does that make sense so far?") before moving on.
 
 ## 2. The Studio
-Show, in this order: the **Posts** list (drafts first); the post's **Details** form
-(title, search description, status, series) and **Write**, which is where the post's text goes,
-written in **Markdown** (plain text with simple symbols: `#` for a heading, `**bold**`, `*italic*`,
-`[a link](address)`), with a live preview beside it; then **Save** (or Cmd+S). Be honest: the Studio edits
-the Markdown text with a preview; it isn't a Word-style editor yet. Many writers write in Google Docs or
-Claude and bring it in: they can ask you to bring a document in, and you only format,
-never rewrite. Mention **Pages**, **Series** and **Site** (name, menu, footer, fonts and
-colours) as tabs they'll use later.
+Show the **Posts** list (drafts first) and open the post they just imported. Don't go through the **Details**
+form field by field: title, status, search description and the rest explain themselves. Point at one thing instead:
+the **Suggest metadata** button at the top of Details. **Have them click it on this post**: Claude reads the post and
+drafts the search description, summary, topics and the other search and AI fields, filling the form only. Nothing is saved
+until they choose **Save**, so they can read what it wrote, change it or ignore it. Then they can leave the form and keep
+what they like. (Section 4 explains what those fields are for; don't repeat it here.)
+
+Then the **Write** tab, where the post's text goes, with a live preview beside it. The text is written in
+**Markdown**, which is easy: plain text with a few simple symbols. Say that in a sentence, show a heading and a bit of
+bold in their own post, and tell them that if they ever want help learning Markdown, they can ask you. Be honest that the
+Studio edits Markdown with a preview and isn't a Word-style editor yet. Many writers write in Google Docs or Claude and bring
+it in: they can ask you to bring a document in, and you only format, never rewrite. **Save** (or Cmd+S) saves the file.
+
+Mention **Pages**, **Series** and **Site** (name, menu, footer, fonts and colours) as tabs they'll use later.
 
 ## 3. Diagrams (the showpiece)
 Claude Code on their own machine, using their own Claude plan, draws a diagram of a paragraph in
@@ -132,9 +138,9 @@ installed and signed in and that Chromium was installed (setup stage 2). There's
 the bottom of the window to copy the prompt for Claude Design if they prefer to draw it there.
 
 ## 4. Search and AI metadata
-Click **Suggest metadata**: Claude drafts the search description, summary, "questions this
-answers", FAQ and topics from the post, filling the form only; nothing is saved until they
-Save. Explain that the last two are for AI tools, not readers: every post is also
+They already tried **Suggest metadata** in part 2; build on that, don't ask them to do it again. Explain what the
+fields are for: the search description and topics help search engines; the summary and the last two
+fields ("questions this answers" and FAQ) are for AI tools, not readers, and don't appear on the post page. Every post is also
 available as plain Markdown at `/p/<slug>.md` and the site has `/llms.txt`, so AI tools can
 read it. (Say it neutrally; it's their choice what to keep.)
 
