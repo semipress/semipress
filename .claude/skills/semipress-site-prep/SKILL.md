@@ -68,14 +68,10 @@ Leave **Site address** empty until they have one. Save, **Update site**, look at
 
 ## 5. Back up their writing
 Their posts live in `content/`, with a Git history **on this computer only**. If the computer
-were lost, so would the writing. Say that, then walk them through both backups, one at a time. They can
-skip either ("I'll do it later"); note it and move on, without pushing.
+were lost, so would the writing. Say that, then walk them through a private copy on GitHub. They can
+skip it ("I'll do it later"); note it and move on, without pushing.
 
-**5a. A copy on a drive.** *Mac:* Time Machine (System Settings, General, Time Machine; it needs an external
-drive, or a network drive). *Windows:* File History (Settings, then Update & Security, Backup) on an external
-drive. Don't set it up for them; tell them where it is and let them do it, or say they'll do it later.
-
-**5b. A private copy on GitHub** (so the writing survives losing the computer, and so they can work from a
+**A private copy on GitHub** (so the writing survives losing the computer, and so they can work from a
 second computer later). Say what it is in plain words: "GitHub will hold a private copy of your writing folder
 that only you can see. Nothing is published, and Semipress only sends changes when you press **Push** in the Studio."
 Then, one step at a time:
