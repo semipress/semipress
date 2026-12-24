@@ -270,7 +270,7 @@ export function DiagramDialog({
         </div>
         <div className={`grid min-h-0 flex-1 grid-cols-[320px_1fr] gap-6 px-6 py-4 ${shown ? "grid-rows-[minmax(0,1fr)] overflow-hidden" : "overflow-y-auto"}`}>
           <div className={shown ? "flex min-h-0 flex-col" : ""}>
-            <div className={`space-y-4 text-sm ${shown ? "min-h-0 flex-1 overflow-y-auto pr-2" : ""}`}>
+            <div className={`text-sm ${shown ? "min-h-0 flex-1 space-y-3 overflow-y-auto pr-2" : "space-y-4"}`}>
               {available === false && (
                 <p role="alert" className="text-red-700">
                   Claude Code isn&apos;t installed: no <code>claude</code> command was found. Install it to make diagrams, or use Open in Claude
@@ -281,8 +281,14 @@ export function DiagramDialog({
                 <>
                   <div>
                     <p className={HEADING}>Selected text</p>
-                    <p className="mt-2 line-clamp-4 whitespace-pre-wrap border-l-2 border-accent/40 pl-3 text-muted">{selection.trim()}</p>
+                    <p className={`mt-2 ${shown ? "line-clamp-1" : "line-clamp-4"} whitespace-pre-wrap border-l-2 border-accent/40 pl-3 text-muted`}>{selection.trim()}</p>
                   </div>
+                  {shown ? (
+                    // The format is fixed once there is a version, so one line is enough and keeps the column short.
+                    <p className="text-sm text-muted">
+                      <span className={HEADING}>Format</span> <span className="ml-1 text-ink">{FORMATS.find((f) => f.value === format)?.label}</span>
+                    </p>
+                  ) : (
                   <fieldset className="space-y-2">
                     <legend className={`${HEADING} mb-2`}>Format</legend>
                     {FORMATS.map((f) => (
@@ -299,11 +305,12 @@ export function DiagramDialog({
                       </label>
                     ))}
                   </fieldset>
+                  )}
                   <label className="block">
                     <span className={LABEL}>
                       Instructions <span className="font-normal text-muted">(optional)</span>
                     </span>
-                    <textarea value={instructions} onChange={(e) => setInstructions(e.target.value)} rows={3} className={`${input} mt-1`} placeholder="For example: show this as three steps, left to right" />
+                    <textarea value={instructions} onChange={(e) => setInstructions(e.target.value)} rows={shown ? 2 : 3} className={`${input} mt-1`} placeholder="For example: show this as three steps, left to right" />
                   </label>
                 </>
               )}
@@ -318,7 +325,7 @@ export function DiagramDialog({
               ) : (
                 <label className="block">
                   <span className={LABEL}>What to change</span>
-                  <textarea value={change} onChange={(e) => setChange(e.target.value)} rows={3} className={`${input} mt-1`} placeholder="For example: make it flow top-down" />
+                  <textarea value={change} onChange={(e) => setChange(e.target.value)} rows={2} className={`${input} mt-1`} placeholder="For example: make it flow top-down" />
                   <button
                     onClick={() => generate(shown)}
                     disabled={busy !== null || !shown || !change.trim() || available === false}
@@ -339,8 +346,19 @@ export function DiagramDialog({
               )}
               {!shown && errorMessage}
               {shown && (
-                <div className="space-y-3 border-t pt-4">
-                  <p className={HEADING}>Save</p>
+                <details className="group border-t pt-3">
+                  {/* Closed by default: the four fields below would make this column taller than a laptop window, and Claude fills them in already. */}
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-2 py-1">
+                    <span className="min-w-0">
+                      <span className={HEADING}>Save</span>
+                      <span className="mt-0.5 block truncate text-xs text-muted">
+                        {refining ? target.src : `diagrams/${topic || "<folder>"}/${name || "<name>"}.html`}
+                      </span>
+                    </span>
+                    <span className="shrink-0 text-xs text-accent group-open:hidden">Edit details</span>
+                    <span className="hidden shrink-0 text-xs text-accent group-open:inline">Hide</span>
+                  </summary>
+                  <div className="mt-3 space-y-3">
                   <label className="block">
                     <span className={LABEL}>Folder</span>
                     <input list="diagram-topics" value={topic} onChange={(e) => setTopic(e.target.value)} disabled={refining} className={`${input} mt-1`} />
@@ -368,11 +386,15 @@ export function DiagramDialog({
                       ? `Saving overwrites ${target.src} and updates its alt text and caption in the post.`
                       : `Saving writes diagrams/${topic || "<folder>"}/${name || "<name>"}.html and adds a ::diagram line after the selected paragraph. Save the post afterwards as usual.`}
                   </p>
-                </div>
-              )}
-              <button onClick={copyForClaudeDesign} className="-mx-2 rounded-md px-2 py-1 text-left text-xs text-muted hover:bg-ink/[0.05] hover:text-ink">
+                  <button onClick={copyForClaudeDesign} className="rounded-md py-1 text-left text-xs text-muted hover:bg-ink/[0.05] hover:text-ink">
                 {copied ? "Copied the prompt" : "Open in Claude Design (copy the prompt and style brief)"}
               </button>
+                  </div>
+                </details>
+              )}
+              {!shown && (<button onClick={copyForClaudeDesign} className="-mx-2 rounded-md px-2 py-1 text-left text-xs text-muted hover:bg-ink/[0.05] hover:text-ink">
+                {copied ? "Copied the prompt" : "Open in Claude Design (copy the prompt and style brief)"}
+              </button>)}
             </div>
             {shown && (
               <div className="space-y-2 border-t pt-3 pr-2">
