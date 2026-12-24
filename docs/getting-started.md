@@ -91,7 +91,9 @@ and one for the website. Claude opens them and tells you exactly which value goe
 where. **You paste the keys in yourself. Claude never asks for them in the chat, never
 reads those files, and only checks them with a command that names a setting and never
 shows its value.** If you paste a key into the chat by mistake, Claude will tell you
-not to, and carry on.
+not to, and carry on. Once you've saved the two files (Cmd+S on a Mac, Ctrl+S on Windows)
+you can close them: the settings stay saved on your computer, and nothing is lost by
+closing.
 
 **5. The database tables.** One command creates Semipress's tables in your project.
 

@@ -178,7 +178,9 @@ then creates the project and fills in both settings files, so stage 4 is skipped
    Supabase changes these screens, so ask what they see and match names loosely; never guess a button. If there's
    no Full access preset, a **legacy token** ("Create legacy token", if offered) is the same breadth: delete it
    the same way.
-   Then they copy the token and paste it after `SUPABASE_ACCESS_TOKEN=` in `cli/.env`, then save.
+   Then they copy the token and paste it after `SUPABASE_ACCESS_TOKEN=` in `cli/.env`, then save (Cmd+S on a Mac,
+   Ctrl+S on Windows). **Tell them they can close both text files after saving.** The files stay on their
+   computer exactly as saved; nothing is lost by closing them, and you don't need them left open.
    Say why: "This is a password for your whole Supabase account, so you type it into the file
    yourself and I never see it. The next step uses it once and then removes it from the file."
 4. **Don't ask anything else yet.** The writer has a lot to take in on Supabase's screens; keep it to the
@@ -192,7 +194,9 @@ then creates the project and fills in both settings files, so stage 4 is skipped
    than one organization, ask which, and add `--organization <slug>`. If it says the account is at its
    project limit, explain that the free plan allows two active projects and let them pause or delete one in
    Supabase.
-6. **Have them delete the token now.** The command removes it from the file, but it still works on Supabase's
+6. **Tell them the two text files are done with** (they can close them if still open: the project's settings
+   are saved in them, and the access token is already gone from `cli/.env`). Then **have them delete the token
+   now.** The command removes it from the file, but it still works on Supabase's
    side until they delete it. On the tokens page (https://supabase.com/dashboard/account/tokens), they delete
    "Semipress setup", and tell you when it's gone. Don't move on until they have.
 7. Run `npm run semi -- doctor --json` as in stage 4, step 5. Once Supabase is working, **now** ask the two
@@ -261,7 +265,9 @@ the access it needs keeps your secret key away from the website."
      - `NEXT_PUBLIC_SUPABASE_URL`: the same project URL.
      - `NEXT_PUBLIC_SUPABASE_ANON_KEY`: the **publishable** key (starts
        `sb_publishable_`; older projects call it `anon`). This one is safe to show.
-4. They save both files (Cmd+S) and tell you.
+4. They save both files (Cmd+S on a Mac, Ctrl+S on Windows) and tell you. **Tell them it's fine to close both
+   text files now**: the settings are saved in them and stay on the computer; closing doesn't undo anything.
+   (If a "do you want to save?" box appears, they choose Save.)
 5. Run `npm run semi -- doctor --json` and read it. Explain any failing check and
    its `fix` in plain words; they fix the file, save, and you run it again.
    Repeat until Node, Git, credentials, site credentials, database and Supabase
