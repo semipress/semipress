@@ -87,12 +87,14 @@ dashboard tour. It has never run against a real account.
 1. In a new empty folder, run the setup (test 1, but let Claude offer the automatic route), or
    from an existing checkout run `npm run semi -- env` first.
 2. At supabase.com/dashboard/account/tokens choose **Generate new token**, name it
-   "Semipress setup". Supabase starts every permission at "No access": set **Resources** to all
-   projects in your organization, and **Organizations: Read**, **Organization projects: Read and
-   write**, **Project settings: Read**, **API keys: Read**, **API key secrets: Read** and
-   **Connection pooling: Read**. Paste the token after `SUPABASE_ACCESS_TOKEN=` in `cli/.env` yourself.
-   *These names come from Supabase's documentation and were never tried; note any that differ,
-   and which one (if any) the command asks for that isn't listed.*
+   "Semipress setup". Supabase starts at "No access" (a **Preset** menu: No access, Read-only, Full
+   access, above groups that open): set **Resources** to all projects in your organization, then
+   either run it once with the **Full access** preset (shortest expiry), and once more with the careful
+   set: **Organizations: Read**, **Organization projects: Read and write**, **Project settings: Read**,
+   **API keys: Read**, **API key secrets: Read** and **Connection pooling: Read**. Read-only should
+   fail with a clear "missing a permission" message. Paste the token after `SUPABASE_ACCESS_TOKEN=` in `cli/.env` yourself.
+   *These names come from Supabase's documentation and were never tried; note which group each
+   one sits in, any that differ, and which one (if any) the command asks for that isn't listed.*
 3. Run `npm run semi -- supabase create --name "semipress-test" --region apac`
    (pick the region nearest you: `americas`, `emea` or `apac`).
 

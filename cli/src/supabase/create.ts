@@ -28,7 +28,8 @@ https://supabase.com/dashboard/account/tokens, choose Generate new token, name i
 if that file doesn't exist yet).
 
 Access to give the token: Resources, all projects in the organization you'll use.
-Permissions, ${TOKEN_PERMISSIONS}. Leave the rest at "No access".
+Permissions, either the "Full access" preset (broad, so delete the token afterwards) or
+these: ${TOKEN_PERMISSIONS}. "Read-only" isn't enough: creating a project needs write access.
 
 It then creates the project with a database password it makes itself, waits until the
 project is ready (a couple of minutes), and writes your three private settings into
@@ -104,7 +105,7 @@ async function waitFor<T>(what: string, attempts: number, every: number, deps: D
 
 function permissionError(what: string, serverMessage: string): ConfigError {
   return new ConfigError(
-    `Supabase wouldn't let the token ${what} ("${serverMessage}"). The token is missing a permission. Make a new one at https://supabase.com/dashboard/account/tokens with Resources set to all projects in your organization and these permissions: ${TOKEN_PERMISSIONS}. Everything else can stay at "No access". Then paste it into cli/.env and run this again.`,
+    `Supabase wouldn't let the token ${what} ("${serverMessage}"). The token is missing a permission. Make a new one at https://supabase.com/dashboard/account/tokens with Resources set to all projects in your organization and these permissions: ${TOKEN_PERMISSIONS}. Everything else can stay at "No access" (or choose the "Full access" preset and delete the token afterwards; "Read-only" isn't enough). Then paste it into cli/.env and run this again.`,
   );
 }
 

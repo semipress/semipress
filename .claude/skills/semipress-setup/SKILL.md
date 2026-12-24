@@ -164,13 +164,20 @@ then creates the project and fills in both settings files, so stage 4 is skipped
    "Semipress setup". Supabase then asks what the token may do, and **everything starts at No access**, so
    tell them what to choose:
    - **Resources:** choose **All projects** in the organization they'll use.
-   - **Permissions:** Supabase starts every one at **No access**. Set exactly these and leave the rest:
-     **Organizations: Read**, **Organization projects: Read and write**, **Project settings: Read**,
-     **API keys: Read**, **API key secrets: Read**, **Connection pooling: Read**.
+   - **Permissions:** the screen has a **Preset** menu (No access, Read-only, Full access) above five groups
+     (Project, Database, Application services, Infrastructure and delivery, Account and organization) that
+     open to show each permission. It starts at **No access**. **Read-only is not enough**: creating a project
+     needs write access. Two ways, let them choose:
+     - *Simplest:* the **Full access** preset with the shortest expiry. It's broad (it can write to their
+       database, keys and organization members), so say so, and have them delete the token straight after.
+     - *Careful:* leave **No access** and open the groups to set exactly these (names from Supabase's docs;
+       the group each sits in isn't confirmed, so ask what they see): **Organizations: Read**,
+       **Organization projects: Read and write**, **Project settings: Read**, **API keys: Read**,
+       **API key secrets: Read**, **Connection pooling: Read**. Then **Review access**.
    - **Expiry:** the shortest on offer (a day is plenty).
    Supabase changes these screens, so ask what they see and match names loosely; never guess a button. If the
-   screen is confusing, a **legacy token** ("Create legacy token") also works: it can do everything on their
-   account, so it's only for this one use, and they delete it straight afterwards (step 6).
+   screen is confusing, a **legacy token** ("Create legacy token", if offered) also works and is as broad as Full
+   access: use it once and delete it straight afterwards (step 6).
    Then they copy the token and paste it after `SUPABASE_ACCESS_TOKEN=` in `cli/.env`, then save.
    Say why: "This is a password for your whole Supabase account, so you type it into the file
    yourself and I never see it. The next step uses it once and then removes it from the file."

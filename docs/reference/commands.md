@@ -262,7 +262,8 @@ https://supabase.com/dashboard/account/tokens, choose Generate new token, name i
 if that file doesn't exist yet).
 
 Access to give the token: Resources, all projects in the organization you'll use.
-Permissions, Organizations: Read. Organization projects: Read and write. Project settings: Read. API keys: Read. API key secrets: Read. Connection pooling: Read. Leave the rest at "No access".
+Permissions, either the "Full access" preset (broad, so delete the token afterwards) or
+these: Organizations: Read. Organization projects: Read and write. Project settings: Read. API keys: Read. API key secrets: Read. Connection pooling: Read. "Read-only" isn't enough: creating a project needs write access.
 
 It then creates the project with a database password it makes itself, waits until the
 project is ready (a couple of minutes), and writes your three private settings into
