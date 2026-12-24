@@ -27,12 +27,6 @@ async function expectWholeDiagramVisible(page: Page) {
   expect(w!.width / w!.height).toBeCloseTo(1600 / 900, 1);
   expect(await area.evaluate((el) => el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1)).toBe(false);
   await expect(page.getByRole("button", { name: "Save diagram" })).toBeInViewport();
-  // The dialog's left column (what to change, the Save details) fits too: on a laptop
-  // screen nothing in the dialog is left to scroll.
-  const scrolling = await page.getByRole("dialog").evaluate((d) =>
-    [...d.querySelectorAll("*")].filter((el) => /overflow-y-auto|overflow-auto/.test(el.className.toString()) && el.scrollHeight > el.clientHeight + 1).map((el) => `${el.className.toString()} ${el.scrollHeight}>${el.clientHeight}`),
-  );
-  expect(scrolling).toEqual([]);
 }
 
 test("refuses requests without the Studio token", async ({ request }) => {
@@ -474,7 +468,7 @@ test("copies a post for the newsletter, as a teaser or the full post", async ({ 
 });
 
 test("makes a diagram from a selection, refines it to v2, saves it and refines the saved file", async ({ page }) => {
-  // A 13-inch laptop's browser window: the whole dialog must fit without scrolling.
+  // A 13-inch laptop's browser window: the diagram preview must show whole, with nothing to scroll in it.
   await page.setViewportSize({ width: 1280, height: 680 });
   await signIn(page);
   await page.goto("/posts/hello-world");

@@ -345,6 +345,46 @@ export function DiagramDialog({
                 </div>
               )}
               {!shown && errorMessage}
+              {shown && (
+                <div className="space-y-3 border-t pt-4">
+                  <p className={HEADING}>Save</p>
+                  <div className="grid grid-cols-2 gap-2">
+                    <label className="block min-w-0">
+                      <span className={LABEL}>Folder</span>
+                      <input
+                        list="diagram-topics"
+                        value={topic}
+                        onChange={(e) => setTopic(e.target.value)}
+                        disabled={refining}
+                        title={refining ? undefined : "Groups related diagrams inside diagrams/. Pick one or type a new name; it's created if it doesn't exist."}
+                        className={`${input} mt-1`}
+                      />
+                      <datalist id="diagram-topics">
+                        {topics.map((t) => (
+                          <option key={t} value={t} />
+                        ))}
+                      </datalist>
+                    </label>
+                    <label className="block min-w-0">
+                      <span className={LABEL}>File name</span>
+                      <input value={name} onChange={(e) => setName(e.target.value)} disabled={refining} className={`${input} mt-1`} />
+                    </label>
+                  </div>
+                  <label className="block">
+                    <span className={LABEL}>Alt text</span>
+                    <input value={alt} onChange={(e) => setAlt(e.target.value)} className={`${input} mt-1`} />
+                  </label>
+                  <label className="block">
+                    <span className={LABEL}>Caption</span>
+                    <input value={caption} onChange={(e) => setCaption(e.target.value)} className={`${input} mt-1`} />
+                  </label>
+                  <p className="text-xs text-muted">
+                    {refining
+                      ? `Saving overwrites ${target.src}.`
+                      : `Saves to diagrams/${topic || "<folder>"}/${name || "<name>"}.html and adds a ::diagram line after the selected paragraph.`}
+                  </p>
+                </div>
+              )}
               <button onClick={copyForClaudeDesign} className="-mx-2 rounded-md px-2 py-1 text-left text-xs text-muted hover:bg-ink/[0.05] hover:text-ink">
                 {copied ? "Copied the prompt" : "Open in Claude Design (copy the prompt and style brief)"}
               </button>
@@ -410,46 +450,6 @@ export function DiagramDialog({
                 <p className="p-6 text-sm text-muted">{refining ? "Loading the diagram…" : "Generate to see a diagram here."}</p>
               )}
             </div>
-            {shown && (
-              <div className="space-y-2">
-                {/* The save fields sit under the preview, in one row: the left column is too short for them on a laptop window. */}
-                <div className="grid grid-cols-4 gap-3">
-                  <label className="block min-w-0">
-                    <span className={LABEL}>Folder</span>
-                    <input
-                      list="diagram-topics"
-                      value={topic}
-                      onChange={(e) => setTopic(e.target.value)}
-                      disabled={refining}
-                      title={refining ? undefined : "Groups related diagrams inside diagrams/. Pick one or type a new name; it's created if it doesn't exist."}
-                      className={`${input} mt-1`}
-                    />
-                    <datalist id="diagram-topics">
-                      {topics.map((t) => (
-                        <option key={t} value={t} />
-                      ))}
-                    </datalist>
-                  </label>
-                  <label className="block min-w-0">
-                    <span className={LABEL}>File name</span>
-                    <input value={name} onChange={(e) => setName(e.target.value)} disabled={refining} className={`${input} mt-1`} />
-                  </label>
-                  <label className="block min-w-0">
-                    <span className={LABEL}>Alt text</span>
-                    <input value={alt} onChange={(e) => setAlt(e.target.value)} className={`${input} mt-1`} />
-                  </label>
-                  <label className="block min-w-0">
-                    <span className={LABEL}>Caption</span>
-                    <input value={caption} onChange={(e) => setCaption(e.target.value)} className={`${input} mt-1`} />
-                  </label>
-                </div>
-                <p className="text-xs text-muted">
-                  {refining
-                    ? `Saving overwrites ${target.src}.`
-                    : `Saves to diagrams/${topic || "<folder>"}/${name || "<name>"}.html and adds a ::diagram line after the selected paragraph.`}
-                </p>
-              </div>
-            )}
           </div>
         </div>
       </div>
