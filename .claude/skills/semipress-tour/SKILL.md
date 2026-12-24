@@ -147,7 +147,7 @@ made keep their look until refined.
 Explain: nothing is changed until they click Save diagram; the diagram is a file in their folder
 with its Git history; publishing turns it into a picture. To change one later, put the cursor on its
 `::diagram` line: the button becomes **Refine diagram**. If generating fails, check Claude Code is
-installed and signed in and that Chromium was installed (setup stage 2). There's also a link under **Save** (**Edit details**) to copy the prompt for Claude Design if they prefer to draw it there.
+installed and signed in and that Chromium was installed (setup stage 2). There's also a link at the bottom of the left column to copy the prompt for Claude Design if they prefer to draw it there. The save fields (folder, file name, alt text, caption) are in a row under the preview.
 
 ## 4. Update site, then look
 Click **Update site**: it shows what will change, asks, then sends it. Open the post at
