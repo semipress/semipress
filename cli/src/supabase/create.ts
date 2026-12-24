@@ -27,7 +27,8 @@ https://supabase.com/dashboard/account/tokens, choose Generate new token, name i
 "No access"). Paste it after SUPABASE_ACCESS_TOKEN= in cli/.env (run \`semi env\` first
 if that file doesn't exist yet).
 
-Access to give the token: Resources, all projects in the organization you'll use.
+Access to give the token: Resource access, Organization (your organization; not Project,
+which needs a project that already exists).
 Permissions, the "Full access" preset (broad, so delete the token afterwards). If you
 want a narrower token: ${TOKEN_PERMISSIONS}. "Read-only" isn't enough: creating a
 project needs write access.
@@ -106,7 +107,7 @@ async function waitFor<T>(what: string, attempts: number, every: number, deps: D
 
 function permissionError(what: string, serverMessage: string): ConfigError {
   return new ConfigError(
-    `Supabase wouldn't let the token ${what} ("${serverMessage}"). The token is missing a permission. Make a new one at https://supabase.com/dashboard/account/tokens with Resources set to all projects in your organization and the "Full access" preset ("Read-only" isn't enough), and delete it afterwards. A narrower token needs these permissions: ${TOKEN_PERMISSIONS}. Then paste it into cli/.env and run this again.`,
+    `Supabase wouldn't let the token ${what} ("${serverMessage}"). The token is missing a permission. Make a new one at https://supabase.com/dashboard/account/tokens with Resource access set to Organization (not Project, which needs a project that already exists) and the "Full access" preset ("Read-only" isn't enough), and delete it afterwards. A narrower token needs these permissions: ${TOKEN_PERMISSIONS}. Then paste it into cli/.env and run this again.`,
   );
 }
 

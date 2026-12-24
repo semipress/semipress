@@ -88,7 +88,7 @@ dashboard tour. It has never run against a real account.
    from an existing checkout run `npm run semi -- env` first.
 2. At supabase.com/dashboard/account/tokens choose **Generate new token**, name it
    "Semipress setup". Supabase starts at "No access" (a **Preset** menu: No access, Read-only, Full
-   access, above groups that open): set **Resources** to all projects in your organization, then
+   access, above groups that open): set **Resource access** to **Organization** (not Project), then
    run it with the **Full access** preset (shortest expiry); optionally once more with the narrow
    set: **Organizations: Read**, **Organization projects: Read and write**, **Project settings: Read**,
    **API keys: Read**, **API key secrets: Read** and **Connection pooling: Read**. Read-only should

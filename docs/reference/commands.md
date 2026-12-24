@@ -261,7 +261,8 @@ https://supabase.com/dashboard/account/tokens, choose Generate new token, name i
 "No access"). Paste it after SUPABASE_ACCESS_TOKEN= in cli/.env (run `semi env` first
 if that file doesn't exist yet).
 
-Access to give the token: Resources, all projects in the organization you'll use.
+Access to give the token: Resource access, Organization (your organization; not Project,
+which needs a project that already exists).
 Permissions, the "Full access" preset (broad, so delete the token afterwards). If you
 want a narrower token: Organizations: Read. Organization projects: Read and write. Project settings: Read. API keys: Read. API key secrets: Read. Connection pooling: Read. "Read-only" isn't enough: creating a
 project needs write access.
