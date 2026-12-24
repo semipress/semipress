@@ -506,7 +506,6 @@ test("makes a diagram from a selection, refines it to v2, saves it and refines t
   await expect(frame.locator("body")).toContainText("First draft");
   await dialog.getByRole("tab", { name: "v2" }).click();
 
-  await dialog.getByText("Edit details").click();
   await dialog.getByLabel("Folder").fill("demo");
   await dialog.getByRole("button", { name: "Save diagram" }).click();
   await expect(dialog).toBeHidden();
