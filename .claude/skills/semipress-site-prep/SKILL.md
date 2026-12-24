@@ -46,13 +46,13 @@ and you'll choose it in the Studio."
    a licence that allows use on a website, which is their responsibility; don't fetch fonts from random sites.
 2. **You fetch the files**, after saying what and from where: Fontsource's copy of Google's open fonts, served by jsDelivr.
    The font's id is its name in lowercase with hyphens (`Playfair Display` is `playfair-display`). From `semipress/`:
-   - Make the folder: `mkdir -p ../content/assets/fonts` (on Windows PowerShell: `New-Item -ItemType Directory -Force ../content/assets/fonts`).
-   - Regular, bold and italic, one command each (on Windows use `curl.exe`):
+   - Make the folder: `mkdir -p ../content/assets/fonts` (in Windows PowerShell use `New-Item -ItemType Directory -Force ../content/assets/fonts` instead: `mkdir -p` is not reliable there).
+   - Regular, bold and italic, one command each (in Windows PowerShell write `curl.exe`, not `curl`: plain `curl` there is a different command that doesn't take these options; the options after it are the same):
      `curl -fL -o ../content/assets/fonts/<id>-400.woff2 https://cdn.jsdelivr.net/fontsource/fonts/<id>@latest/latin-400-normal.woff2`
      then the same with `latin-700-normal` (bold) and `latin-400-italic` (italic, if they use it; skip it if that file isn't found).
    - **If the font has a variable version**, one file covers every weight, so try it first:
      `curl -fL -o ../content/assets/fonts/<id>.woff2 "https://cdn.jsdelivr.net/fontsource/fonts/<id>:vf@latest/latin-wght-normal.woff2"`.
-     If it says not found, use the three files above. Check each file arrived (`ls -l ../content/assets/fonts`; none should be tiny or empty).
+     If it says not found, use the three files above. Check each file arrived (`ls -l ../content/assets/fonts`, or `Get-ChildItem ../content/assets/fonts` in Windows PowerShell, where `ls -l` isn't valid; none should be tiny or empty).
    - These are the **latin** letters: right for English and most European languages. For Cyrillic, Greek, Vietnamese or accented Latin
      beyond that, replace `latin` in the file names with `cyrillic`, `greek`, `vietnamese` or `latin-ext` (ask which they write in).
    - If a download fails (a name typo is most likely), check the exact name at https://fontsource.org/fonts; or they can download the font from
