@@ -126,9 +126,24 @@ const stages = [
         <div class="shotcard wide"><img src="/shots/site-settings.png" alt="The Studio's Site tab: settings on the left and a live preview of the site's home page on the right" loading="lazy" /></div>
         <p class="caption">Site settings with a live preview. Fonts, colours, menu and footer change without touching code.</p>
         <div class="chips">
-          <span>Series and pages</span><span>Signup box</span><span>Feed and sitemap</span><span>Redirects</span><span>Your own domain</span><span>Extensions you turn on</span><span>Extensions Claude builds for you</span><span>Open source (MIT)</span>
+          <span>Series and pages</span><span>Signup box</span><span>Feed and sitemap</span><span>Redirects</span><span>Your own domain</span><span>Extensions you turn on</span><span>Extensions Claude builds for you</span><span>AI training crawlers blocked</span><span>Open source (MIT)</span>
         </div>
         <p class="more">Coming as extensions: comments, testimonials, sponsorships, paid video and newsletters sent from your own site. <a href="/docs/guide/using-extensions/">How extensions work</a></p>
+      </section>
+
+      <section id="control">
+        <h2>Your writing, your rules</h2>
+        <p class="big">Set up to keep AI training crawlers out, with search engines still welcome.</p>
+        <div class="pair">
+          <div class="card">
+            <h5>On from day one, with nothing to configure</h5>
+            <p>Every Semipress site's <code>robots.txt</code> asks the crawlers that collect text to train AI models to stay away: <b>GPTBot</b> (OpenAI), <b>ClaudeBot</b> (Anthropic), <b>Google-Extended</b> (Google's AI training) and <b>CCBot</b> (Common Crawl). Google Search and other search engines can still find and index you.</p>
+          </div>
+          <div class="card">
+            <h5>What it is, plainly</h5>
+            <p><code>robots.txt</code> is the standard way a site tells crawlers what it allows, and reputable crawlers follow it. It's a request, not a lock: it can't stop a crawler that ignores the rules. Tools that fetch a page because a reader asked, such as an assistant answering a question, aren't training crawlers and can still read your posts.</p>
+          </div>
+        </div>
       </section>
 
       <section id="moving">
@@ -188,7 +203,7 @@ const stages = [
           <div><h4>What does it cost?</h4><p>Semipress is free and open source. You pay for your own services, and the database and hosting both have free plans.</p></div>
           <div><h4>What happens to my paid subscribers?</h4><p>Your subscriber list and payments stay with your newsletter provider. Semipress doesn't handle either yet.</p></div>
           <div><h4>What if I stop using it?</h4><p>Your writing is plain files on your computer. Open them in any editor and take them anywhere.</p></div>
-          <div><h4>Will AI companies train on my writing?</h4><p>Your site blocks the main AI training crawlers by default, and still lets search engines in.</p></div>
+          <div><h4>Will AI companies train on my writing?</h4><p>Every Semipress site asks the main AI training crawlers (GPTBot, ClaudeBot, Google-Extended and CCBot) to stay away, and still lets search engines in. It works through <code>robots.txt</code>, which reputable crawlers follow; it cannot stop one that ignores it.</p></div>
         </div>
       </section>
 
@@ -349,6 +364,7 @@ const stages = [
       .more { margin:16px 0 0; font-size:15px; color:var(--body); }
       .pair { display:flex; flex-wrap:wrap; gap:32px; } .card { flex:1 1 380px; min-width:0; border:1px solid rgba(26,26,26,.12); border-radius:12px; background:#fff; padding:24px; }
       .card p { margin:0; font-size:15px; line-height:1.9; }
+      .card code { background:rgba(26,26,26,.07); border-radius:4px; padding:1px 5px; font-size:13px; }
       .prompt { border:1px solid rgba(26,26,26,.2); border-radius:8px; background:rgba(26,26,26,.03); padding:20px 22px; }
       .prompt p { margin:0 0 16px; font-size:15px; line-height:1.65; color:var(--ink); }
       .copy { font:inherit; font-size:14px; font-weight:500; color:#fff; background:var(--accent); border:0; border-radius:6px; padding:8px 16px; cursor:pointer; } .copy:hover { background:#004556; }
