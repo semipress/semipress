@@ -1,0 +1,126 @@
+---
+// How setting up and running Semipress works, for someone deciding whether to start.
+import Marketing from "../layouts/Marketing.astro";
+import SectionHead from "../components/SectionHead.astro";
+
+const chat = [
+  ["you", "Set up Semipress"],
+  ["claude", "Let’s do it. First I’ll check your computer has the two tools your site needs. One is missing, so I’ll install it. Say yes if your computer asks for permission."],
+  ["you", "Done. What’s next?"],
+  ["claude", "Your database. I’ve opened a settings file for you. Paste your key there, not in this chat. I never need to see it."],
+  ["you", "Saved it"],
+  ["claude", "It works. What’s your publication called?"],
+];
+const says = [
+  ["Set up Semipress", "Copy the first message from the button on this page. Claude takes it from there, until your site and Studio are running on your computer."],
+  ["Show me what Semipress can do", "A hands-on tour using your own post, including what it can’t do yet."],
+  ["Get my site ready", "Helps with your colours and fonts, your privacy policy and terms, your About page and a private backup."],
+  ["Move my Substack over", "Brings your posts across, keeps the links between them, and tells you what didn’t make it."],
+  ["Put my site online", "Asks two questions, helps you pick a host, and walks you through it."],
+  ["Use my own domain", "Points your address at your new site and checks it’s the one answering."],
+  ["Update Semipress", "Tells you what’s new, asks first, then updates. Your writing and settings aren’t touched."],
+];
+const learn = [
+  ["Working with a coding agent", "Ask for an outcome, check what it plans, approve it, and tell it when something looks wrong."],
+  ["Local and live", "Why a site can run on your computer without anyone else seeing it, and what putting it online changes."],
+  ["Files, database, hosting", "What each one does, and how your words get from one to the next."],
+  ["Keys and secrets", "What they unlock, and why they never go in a chat."],
+  ["History and backups", "How to keep earlier versions of your work, and a copy somewhere safe."],
+  ["Updates", "How to see what’s new before you say yes to it."],
+];
+const hosts = [
+  ["Netlify", "Free plan", "No GitHub account needed. The free plan has a monthly allowance, and your site pauses if it runs out."],
+  ["Railway", "About $5 a month", "Always on, with no allowance to run out. No GitHub account needed."],
+  ["Vercel", "Free for non-commercial sites", "Simple to use. You need a GitHub account, and a paid plan if your site earns money."],
+];
+const promises = [
+  ["Your keys", "You paste them into a file yourself. Claude never asks for them in the chat and never reads the file."],
+  ["Your words", "Skills handle formatting and setup. They never rewrite what you’ve written."],
+  ["Your go-ahead", "Nothing goes online until you say so, and Claude says what it’s about to do before it does it."],
+  ["Your way out", "Your posts are plain text files in a folder. Take them anywhere, any time."],
+];
+---
+<Marketing
+  title="How Semipress works: you talk, Claude sets it up"
+  description="Semipress comes with skills that Claude Code follows with you, one step at a time, in plain language. See what you say, what happens and what stays in your hands."
+  current="how"
+>
+  <section class="hero how">
+    <div class="wrap">
+      <div class="intro">
+        <h1>You talk. Claude sets it up.</h1>
+        <p class="lead">Semipress comes with skills: written instructions that Claude Code follows with you, one step at a time, in plain language. You make the decisions. Claude does the technical part.</p>
+        <div class="actions">
+          <a class="btn" href="/docs/getting-started/" data-setup>Set it up with Claude</a>
+          <a class="btn quiet" href="/docs/">Read the documentation</a>
+        </div>
+      </div>
+      <div class="chat">
+        <p>What setting up looks like (an example)</p>
+        <ol>{chat.map(([who, text]) => <li class={who}>{text}</li>)}</ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="fits" class="teal">
+    <div class="wrap">
+      <SectionHead title="One place to write. One way out.">The originals stay on your computer. Everything online is a copy that you chose to send.</SectionHead>
+      <div class="place">
+        <h3>On your computer</h3>
+        <ul>
+          <li><strong>Your files</strong>Posts, pages, images and visuals in an ordinary folder</li>
+          <li><strong>The Studio</strong>Where you write, in your browser</li>
+          <li class="gold"><strong>Claude Code</strong>Sets up, updates and helps when you ask</li>
+        </ul>
+      </div>
+      <p class="down"><svg aria-hidden="true" width="30" height="46" viewBox="0 0 30 46" fill="none" stroke="#ffc24b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3v38M4 30l11 11 11-11" /></svg><span><strong>You press Update site.</strong> A copy goes up. Nothing ever comes back down to change your files.</span></p>
+      <div class="place rise">
+        <h3>Online, in your own accounts</h3>
+        <ul>
+          <li><strong>Your database</strong>The published copy, in Supabase</li>
+          <li><strong>Your site</strong>What readers visit, on Netlify, Railway or Vercel</li>
+          <li><strong>Your newsletter</strong>Copied in one click, ready to paste into Substack, Beehiiv or another</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <SectionHead title="Seven things you can say.">Each one starts a skill that’s already built in. Your own words work too: there are no commands to memorise.</SectionHead>
+      <ul class="says">{says.map(([say, what]) => <li><span class="say rise"><b>“{say}”</b></span><p>{what}</p></li>)}</ul>
+    </div>
+  </section>
+
+  <section id="learn" class="teal">
+    <div class="wrap">
+      <SectionHead title="You’ll learn more than Semipress.">You don’t need to know how to code. But as you set up your site, put it online and keep it updated, you’ll work with the same tools and ideas developers use every day.</SectionHead>
+      <ul class="points">{learn.map(([name, what]) => <li class="rise"><h3>{name}</h3>{what}</li>)}</ul>
+      <p class="close">The next thing you want to build will feel a lot less mysterious.</p>
+    </div>
+  </section>
+
+  <section id="hosts" class="aqua">
+    <div class="wrap">
+      <SectionHead title="Go online when you’re ready.">Say “put my site online” and Claude helps you choose one of three hosts. Prices can change, so check the host’s own page.</SectionHead>
+      <ul class="hosts">{hosts.map(([name, price, what]) => <li class="rise"><h3>{name}</h3><b>{price}</b>{what}</li>)}</ul>
+    </div>
+  </section>
+
+  <section id="promises">
+    <div class="wrap">
+      <SectionHead title="What stays in your hands.">If a screen doesn’t match what Claude says, tell it what you see. The skills are written to ask, not guess.</SectionHead>
+      <ul class="points" style="--min:240px">{promises.map(([name, what]) => <li class="rise"><h3>{name}</h3>{what}</li>)}</ul>
+    </div>
+  </section>
+
+  <section class="gold">
+    <div class="wrap">
+      <h2>It starts with one message.</h2>
+      <div class="actions">
+        <a class="btn" href="/docs/getting-started/" data-setup>Set it up with Claude</a>
+        <a class="btn quiet" href="/docs/">Read the documentation</a>
+      </div>
+    </div>
+  </section>
+</Marketing>

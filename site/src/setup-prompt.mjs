@@ -1,0 +1,3 @@
+// The message a writer pastes into Claude Code. It must match the README's
+// (test/landing.test.mjs checks it).
+export const prompt = `I'm a writer, not a developer, and I want to set up Semipress, an open-source publishing tool, on my computer. This folder is empty and is where everything will live. Download Semipress from https://github.com/semipress/semipress.git into a folder called \`semipress\` here (if Git isn't installed, tell me how to install it). Then read \`semipress/.claude/skills/semipress-setup/SKILL.md\` and follow it with me, one step at a time, in plain language. Never ask me to type or paste a password or key into this chat: I'll put those in a file myself.`;
