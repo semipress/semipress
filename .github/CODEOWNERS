@@ -1,0 +1,48 @@
+# Who GitHub asks to review a pull request that touches these paths.
+# The areas listed here are the ones where a mistake costs the most: they read or
+# write files on a writer's computer, handle keys and the database, run other
+# programs, or are what the setup agent follows. Everything else is reviewed too,
+# but these are flagged automatically.
+
+# The Studio: it can write files, run Git and publish, and its login and request checks live here
+/studio/middleware.ts        @arpitc0707
+/studio/next.config.ts       @arpitc0707
+/studio/app/api/             @arpitc0707
+/studio/lib/auth.ts          @arpitc0707
+/studio/lib/git.ts           @arpitc0707
+/studio/lib/claude.ts        @arpitc0707
+/studio/lib/child-env.ts     @arpitc0707
+/studio/lib/extension-files.ts @arpitc0707
+/studio/components/ExtensionPanel.tsx @arpitc0707
+
+# Turning writing into published content: diagram rendering, sync to the database, image and file paths, importing from the web
+/cli/src/diagrams/           @arpitc0707
+/cli/src/sync/               @arpitc0707
+/cli/src/content/real-path.ts @arpitc0707
+/cli/src/content/post-images.ts @arpitc0707
+/cli/src/import/             @arpitc0707
+/cli/src/db.ts               @arpitc0707
+/cli/src/studio-command.ts   @arpitc0707
+
+# The database and updating it
+/supabase/migrations/        @arpitc0707
+/cli/src/migrate/            @arpitc0707
+/cli/src/update/             @arpitc0707
+
+# Extensions and email: code that runs with the site's access, and mail the site sends
+/cli/src/extensions/         @arpitc0707
+/packages/extension-api/     @arpitc0707
+/packages/mail/              @arpitc0707
+/extensions.json             @arpitc0707
+
+# What the setup agent follows (including the safety rules that keep it away from keys)
+/.claude/                    @arpitc0707
+/setup/                      @arpitc0707
+/CLAUDE.md                   @arpitc0707
+
+# How the project is built, tested, released and licensed; dependencies
+/.github/                    @arpitc0707
+/package.json                @arpitc0707
+/package-lock.json           @arpitc0707
+/LICENSE                     @arpitc0707
+/SECURITY.md                 @arpitc0707

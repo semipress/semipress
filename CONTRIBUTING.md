@@ -45,3 +45,9 @@ message. Pull requests with unsigned commits can't be merged. To fix one, run
 - Keep commits focused and use conventional prefixes (`fix(cli):`, `feat(web):`,
   `docs:`).
 - Don't commit content, secrets or `.env` files.
+- In the pull request, say what it changes, why, and how you tried it, in your own
+  words (the template asks). Say what you're unsure about too; that's welcome, and
+  we'll look at it first. A pull request that touches the places where a mistake costs
+  the most (the Studio's file handling and login, diagram rendering, the sync, the
+  database, extensions, the setup agent's instructions; the list is in
+  [.github/CODEOWNERS](.github/CODEOWNERS)) gets a closer look and may take longer.

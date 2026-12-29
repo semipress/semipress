@@ -1,6 +1,18 @@
-## What this changes and why
+## What does this change?
 
-<!-- One or two sentences. Link the issue if there is one. -->
+<!-- In your own words, in a sentence or two. -->
+
+## Why?
+
+<!-- What problem does it solve, and for whom? Link the issue if there is one. -->
+
+## How did you try it?
+
+<!-- What you ran or clicked, and what you saw. Tests count, and so does "I used it and it worked". -->
+
+## Anything you're not sure about?
+
+<!-- It's fine to say. Say it here and we'll look at that part first. -->
 
 ## Checklist
 
