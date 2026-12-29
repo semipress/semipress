@@ -47,16 +47,17 @@ If a command fails, read the message to them; don't improvise around it.
 
 ## 2. Create the project on Vercel
 They do this on vercel.com; you guide one screen at a time and ask what they see. **Vercel's screens change, and
-button labels differ (the last one is "Deploy" or "Create Project")**; match by meaning. The thing to get across first: **Vercel
-creates the project and the first build from one setup screen, so the settings and the two values must be filled in on that screen
-before the last button.** If they press it too early, the first build fails and they must hunt for the settings afterwards.
+button labels differ**; match by meaning. The thing to get across first: **the setup screen has a "Create Project" button, and
+the settings and the two values must be filled in on that screen before they press it.** Creating the project is a separate step
+from deploying: **after "Create Project", a "Deploy" button appears**, and only then does the first build start. If they press Create
+Project too early, they have to hunt for the settings afterwards.
 
 **2a. Start the project.**
 1. Go to https://vercel.com/new (or **Add New**, then **Project**). New to Vercel: choose **Continue with GitHub** and the free Hobby plan.
 2. If it asks for access to GitHub, choose **Only select repositories** and pick the repository you just made.
-3. Click **Import** next to it. This opens the **setup screen** (often headed "New Project"). **Don't press the last button yet.**
+3. Click **Import** next to it. This opens the **setup screen** (often headed "New Project"). **Don't press Create Project yet.**
 
-**2b. Fill in the setup screen, top to bottom, before the last button.**
+**2b. Fill in the setup screen, top to bottom, before Create Project.**
 1. **Project name:** the suggestion is fine.
 2. **Framework Preset:** Next.js (it's usually picked already).
 3. **Root Directory:** click **Edit**, choose **`web`**. If there's an option to include files outside that folder, **leave it on**: the site's
@@ -70,10 +71,10 @@ before the last button.** If they press it too early, the first build fails and 
    - `NEXT_PUBLIC_SUPABASE_ANON_KEY`: the **publishable** key (starts `sb_publishable_`).
    **Warn plainly: do not add the database address, the database password or the secret key (`sb_secret_...`) anywhere in Vercel.**
    If they ever did, those need replacing in Supabase. They paste the values into Vercel, never into the chat; you never see them.
-6. Now press the last button (**Deploy** or **Create Project**).
+6. Now press **Create Project**. This only creates the project. Vercel then shows a **Deploy** button: press it to start the first build.
 
 **2c. What happens next, so they aren't left guessing.**
-1. A page shows the **build log** scrolling. The first build takes **one to three minutes**. They can watch it or wait.
+1. After **Deploy**, a page shows the **build log** scrolling. The first build takes **one to three minutes**. They can watch it or wait.
 2. When it succeeds, Vercel shows a success page with a preview picture of the site. Click **Continue to Dashboard**.
 3. On the project's **Overview** page, the address is under **Domains**, ending **`.vercel.app`**. Click it to open the site, and give the
    address to you so you can run the shared check.
