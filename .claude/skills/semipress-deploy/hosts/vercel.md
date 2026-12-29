@@ -46,29 +46,49 @@ original. Check `git remote -v` and `git status -sb` (it should say `main...upst
 If a command fails, read the message to them; don't improvise around it.
 
 ## 2. Create the project on Vercel
-They do this on vercel.com, you guide:
-1. **Add New**, then **Project**, and **import** the repository they just made (Vercel asks to
-   connect to GitHub; they should allow access to that one repository).
-2. Before pressing Deploy, set:
-   - **Framework Preset**: Next.js.
-   - **Root Directory**: `web`. The "Include files outside the root directory" option must be
-     **on**, because the site's code uses shared packages above `web/`.
-   - **Environment Variables**, exactly these two (they copy the values themselves from
-     Supabase, as in setup stage 4; you never see them):
-     - `NEXT_PUBLIC_SUPABASE_URL`: the project web address (`https://....supabase.co`).
-     - `NEXT_PUBLIC_SUPABASE_ANON_KEY`: the **publishable** key (starts `sb_publishable_`).
-   Don't set `SEMIPRESS_OUTPUT`; Vercel builds the site its own way.
-   **Warn plainly: do not add the database address, the database password or the secret key
-   anywhere in Vercel.** If they ever did, those need replacing in Supabase.
-3. **Deploy**. It takes a minute or two.
+They do this on vercel.com; you guide one screen at a time and ask what they see. **Vercel's screens change, and
+button labels differ (the last one is "Deploy" or "Create Project")**; match by meaning. The thing to get across first: **Vercel
+creates the project and the first build from one setup screen, so the settings and the two values must be filled in on that screen
+before the last button.** If they press it too early, the first build fails and they must hunt for the settings afterwards.
 
-If the build fails, read the log **with** them. Likely causes: Root Directory not set to `web`,
-the include-outside-root option off, a mistyped variable name, a key copied with a space, or
-the database unreachable (a paused Supabase project makes the build fail by design, which
-leaves the previous version live). Fix one thing at a time, then **Redeploy** from the Vercel
-project's Deployments tab.
+**2a. Start the project.**
+1. Go to https://vercel.com/new (or **Add New**, then **Project**). New to Vercel: choose **Continue with GitHub** and the free Hobby plan.
+2. If it asks for access to GitHub, choose **Only select repositories** and pick the repository you just made.
+3. Click **Import** next to it. This opens the **setup screen** (often headed "New Project"). **Don't press the last button yet.**
+
+**2b. Fill in the setup screen, top to bottom, before the last button.**
+1. **Project name:** the suggestion is fine.
+2. **Framework Preset:** Next.js (it's usually picked already).
+3. **Root Directory:** click **Edit**, choose **`web`**. If there's an option to include files outside that folder, **leave it on**: the site's
+   code uses shared packages above `web/`.
+4. **Build and output settings:** leave as they are. Don't set `SEMIPRESS_OUTPUT`; Vercel builds the site its own way.
+5. **Environment Variables:** open this section **now**, on this screen. For each of the two below, type the **name**, paste the **value**
+   (they copy it themselves from Supabase, as in setup stage 4: the project web address from the **Connect** button, the publishable key from
+   Project Settings, API Keys), and click **Add**. Each variable offers a choice of environments: **leave the default (Production and
+   Preview)**; Development isn't needed. Check for stray spaces, and that both names are listed before moving on.
+   - `NEXT_PUBLIC_SUPABASE_URL`: the project web address (`https://....supabase.co`).
+   - `NEXT_PUBLIC_SUPABASE_ANON_KEY`: the **publishable** key (starts `sb_publishable_`).
+   **Warn plainly: do not add the database address, the database password or the secret key (`sb_secret_...`) anywhere in Vercel.**
+   If they ever did, those need replacing in Supabase. They paste the values into Vercel, never into the chat; you never see them.
+6. Now press the last button (**Deploy** or **Create Project**).
+
+**2c. What happens next, so they aren't left guessing.**
+1. A page shows the **build log** scrolling. The first build takes **one to three minutes**. They can watch it or wait.
+2. When it succeeds, Vercel shows a success page with a preview picture of the site. Click **Continue to Dashboard**.
+3. On the project's **Overview** page, the address is under **Domains**, ending **`.vercel.app`**. Click it to open the site, and give the
+   address to you so you can run the shared check.
+4. If the address asks them to log in to Vercel, that's Vercel's deployment protection: ask what they see, then it's under the project's
+   **Settings**, **Deployment Protection**. A production address should open for anyone.
+5. If the build fails, read the log **with** them. Likely causes: Root Directory not set to `web`, the include-outside-root option off, a
+   mistyped variable name, a key copied with a space, or the database unreachable (a paused Supabase project makes the build fail by design,
+   which leaves any previous version live). Fix one thing at a time (project **Settings** for the root directory and **Environment
+   Variables** for the values), then **Redeploy** from the **Deployments** tab. Variables added after a build only take effect on the next one.
 
 Then run the shared "Check the live site" step, using their `.vercel.app` address.
+
+**After that, how it behaves:** Vercel rebuilds the site by itself every time something is pushed to the repository's main branch (see
+"Updating later"). Writing and settings changes don't need a rebuild: **Update site** in the Studio reaches the live site within about five
+minutes. The free Hobby plan is for non-commercial sites only.
 
 ## Updating later
 - Writing and settings: **Update site** in the Studio. No redeploy.
