@@ -30,3 +30,9 @@ for (const [url, html] of pages) {
 }
 if (problems.length) { console.error(problems.join("\n")); console.error(`${problems.length} broken link(s)`); process.exit(1); }
 console.log(`Checked ${pages.size} pages: no broken internal links.`);
+
+// Scroll movement: browsers ignore `animation: … view()`, which a CSS minifier can produce by folding
+// animation-timeline into the shorthand. Then nothing moves, and nothing else looks wrong.
+const css = fs.readdirSync(path.join(dist, "_astro")).filter((f) => f.endsWith(".css")).map((f) => fs.readFileSync(path.join(dist, "_astro", f), "utf8")).join("\n");
+if (/animation:[^;}]*(view\(|scroll\(|\s--)/.test(css) || !/animation-timeline:\s*view\(/.test(css)) { console.error("The built CSS has lost its scroll movement: animation-timeline must stay a separate property (see build.cssMinify in astro.config.mjs)."); process.exit(1); }
+console.log("The scroll movement survived the build.");

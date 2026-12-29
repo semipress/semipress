@@ -4,6 +4,9 @@ import starlight from "@astrojs/starlight";
 // semipress.ink: the landing page at / and the docs under /docs.
 export default defineConfig({
   site: "https://semipress.ink",
+  // Off: the minifier folds animation-timeline into the animation shorthand, which browsers ignore, so
+  // the landing page's scroll movement never runs. npm run check-links checks the result.
+  vite: { build: { cssMinify: false } },
   integrations: [
     starlight({
       title: "Semipress",

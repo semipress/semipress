@@ -2,6 +2,7 @@
 // The landing page at semipress.ink. Noindex until launch (see layouts/Marketing.astro).
 import Marketing from "../layouts/Marketing.astro";
 import SectionHead from "../components/SectionHead.astro";
+import MakeDiagram from "../components/MakeDiagram.astro";
 
 const before = [
   "Write in a doc",
@@ -109,7 +110,7 @@ const questions = [
             <p>Select a passage and ask for a diagram. It arrives in your colours and fonts, right where you’re writing. Keep it, change it or throw it away.</p>
             <p class="old">Open a design tool, export, download, upload</p>
           </div>
-          <div class="pic warm rise"><img src="/shots/diagram.webp" alt="A post in the Studio with a three-step diagram in the publication’s own colours" width="1390" height="827" loading="lazy" /></div>
+          <MakeDiagram />
         </div>
         <div class="row">
           <div class="text">

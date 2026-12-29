@@ -24,6 +24,15 @@ test("the setup guide offers the prompt for both the Claude app and a terminal",
   assert.match(dialog, /data-view="terminal"/);
 });
 
+test("the Create section shows how a diagram is made: words selected, Make diagram, then the diagram", () => {
+  const landing = pages["the landing page"];
+  const steps = read("../src/components/MakeDiagram.astro");
+  assert.match(landing, /<MakeDiagram \/>/);
+  assert.match(steps, /role="img" aria-label="[^"]+"/);
+  const [button, words, diagram] = ["Make diagram</b>", "mark-line", "diagram-box"].map((s) => steps.indexOf(s));
+  assert.ok(button > 0 && words > 0 && diagram > Math.max(button, words));
+});
+
 test("the pages stay unlisted until launch", () => {
   assert.match(layout, /noindex, nofollow/);
 });

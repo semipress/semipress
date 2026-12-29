@@ -72,6 +72,7 @@ h2 { font-size: clamp(38px, 5vw, 64px); line-height: 1.03; letter-spacing: -0.02
 .hero .local { margin-top: 28px; font-size: clamp(16px, 1.5vw, 18px); line-height: 1.5; color: var(--on-dark); text-wrap: pretty; }
 .hero .local strong { font-weight: 600; color: #fff; }
 .stage { position: relative; margin-top: clamp(28px, 3vw, 40px); padding: 92px 0 clamp(20px, 2vw, 28px); }
+.ghosts { position: absolute; inset: 0; } /* so the cards sit in the same place whether or not it moves */
 .ghost { position: absolute; height: 150px; border: 2px dashed #6d8790; border-radius: 12px; background: #14282f; padding: 12px; color: #b4c5ca; font-size: clamp(11.5px, 1.1vw, 14px); font-weight: 500; white-space: nowrap; }
 .ghost i { display: block; height: 7px; margin-top: 10px; border-radius: 4px; background: #38525b; width: 84%; }
 .ghost i:last-child { width: 66%; }
@@ -90,7 +91,7 @@ h2 { font-size: clamp(38px, 5vw, 64px); line-height: 1.03; letter-spacing: -0.02
 .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr)); gap: 24px; }
 .panel { position: relative; border-radius: 24px; padding: clamp(24px, 3.4vw, 44px); }
 .panel h3 { font-size: 24px; }
-.before { overflow: hidden; background: #e1e6e6; color: #4b5a5f; }
+.before { overflow: hidden; overflow: clip; background: #e1e6e6; color: #4b5a5f; }
 .before svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .before h3 { position: relative; margin-bottom: 24px; }
 .before ol { position: relative; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 18px 14px; }
@@ -114,6 +115,27 @@ h2 { font-size: clamp(38px, 5vw, 64px); line-height: 1.03; letter-spacing: -0.02
 .row .pic img { width: 102%; max-width: none; height: auto; border-radius: 14px 0 0 0; box-shadow: 0 20px 50px rgba(11, 26, 32, .22); }
 .row .pic.whole { padding: clamp(20px, 3vw, 38px); }
 .row .pic.whole img { width: 100%; border-radius: 12px; }
+/* How a diagram is made: words selected, Make diagram pressed, diagram drawn */
+.make { container-type: inline-size; color: var(--ink); }
+.make-write, .make-result { border-radius: 14px; background: #fff; box-shadow: 0 14px 34px rgba(11, 26, 32, .16); }
+.make-write { padding-bottom: 20px; }
+.make-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; border-bottom: 1px solid #e1e6e6; padding: 10px 12px 10px 20px; font-size: 14px; font-weight: 600; }
+.make-button { border-radius: 8px; background: var(--teal); color: #fff; padding: 9px 16px; font-weight: 600; box-shadow: 0 0 0 4px var(--aqua); }
+.row .make-write p { margin: 6px 0 0; padding: 0 20px; font: 14px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.row .make-write .make-heading { margin-bottom: 10px; color: #5b696e; }
+.mark-line { background: linear-gradient(#a9d8df, #a9d8df) 0 0 / 100% 100% no-repeat; padding: 2px 4px; margin-left: -4px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.make-wait { display: flex; align-items: center; justify-content: center; gap: 14px; padding: 14px 0; font-size: 16px; font-weight: 600; line-height: 1.35; }
+.make-wait svg { flex: none; }
+.make-result { padding: 20px; }
+.row .make-result p { margin: 0 0 14px; font-size: 15px; font-weight: 700; color: var(--ink); }
+.make-result ol { display: flex; gap: 30px; }
+.diagram-box { position: relative; flex: 1 1 0; min-width: 0; border: 2px solid var(--teal); border-radius: 10px; background: #e7f1f4; padding: 14px 8px; text-align: center; font-size: 13px; line-height: 1.4; color: var(--body); }
+.diagram-box strong { display: block; margin-bottom: 4px; font-size: 17px; line-height: 1.2; color: var(--ink); }
+.diagram-box + .diagram-box::before { content: ""; position: absolute; right: calc(100% + 7px); top: 50%; width: 20px; height: 12px; margin-top: -6px; background: #5b696e; clip-path: polygon(0 42%, 55% 42%, 55% 0, 100% 50%, 55% 100%, 55% 58%, 0 58%); }
+@container (max-width: 430px) {
+  .make-result ol { flex-direction: column; }
+  .diagram-box + .diagram-box::before { right: auto; left: 50%; top: -21px; margin: 0 0 0 -10px; transform: rotate(90deg); }
+}
 .row .kicker { font: 700 20px var(--display); color: var(--teal); }
 .row h3 { margin-top: 10px; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.06; text-wrap: balance; }
 .row .text p:not(.kicker) { margin-top: 18px; font-size: 18px; color: var(--body); text-wrap: pretty; }
@@ -278,6 +300,18 @@ dialog .foot { font-size: 14px; }
     /* Cards and pictures settle into place. */
     .rise { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 85%; }
     @keyframes rise { from { opacity: .25; transform: translateY(56px); } }
+    /* The diagram: the words are selected, the button is pressed, then the boxes appear. */
+    .make { view-timeline: --make; }
+    .make :is(.mark-line, .make-button, .make-wait, .diagram-box) { animation: linear both; animation-timeline: --make; }
+    .make .mark-line { animation-name: select; animation-range: cover 24% cover 32%; }
+    @keyframes select { from { background-size: 0 100%; } }
+    .make .make-button { animation-name: press; animation-range: cover 32% cover 40%; }
+    @keyframes press { from { box-shadow: 0 0 0 0 var(--aqua); } 50% { transform: scale(.93); box-shadow: 0 0 0 8px var(--aqua); } }
+    .make .make-wait { animation-name: appear; animation-range: cover 38% cover 43%; }
+    .make .diagram-box { animation-name: appear; animation-range: cover 42% cover 47%; }
+    .make .diagram-box:nth-child(2) { animation-range: cover 45% cover 50%; }
+    .make .diagram-box:nth-child(3) { animation-range: cover 48% cover 53%; }
+    @keyframes appear { from { opacity: 0; transform: translateY(14px); } }
     /* The eight old steps straighten up as they arrive. */
     .before li { animation: settle linear both; animation-timeline: view(); animation-range: entry 0% cover 30%; }
     @keyframes settle { from { transform: translateY(40px) rotate(calc(var(--tilt) * 6)); } }

@@ -1,0 +1,21 @@
+---
+// How a diagram is made in the Studio, drawn in HTML so it stays sharp and readable on phones:
+// select a passage, press Make diagram, and Claude draws it. The words match the Studio pictures.
+const lines = ["Write three lines about yesterday.", "Pick the one thing that matters today.", "Close the notebook before the world gets in."];
+const boxes = [["Look back", "Three lines about yesterday"], ["Choose", "The one thing that matters"], ["Close", "Before the world gets in"]];
+---
+<div class="pic warm whole rise make" role="img" aria-label="Three lines of a post are selected in the Studio and Make diagram is pressed. A minute or two later, the three lines are a diagram with three steps: look back, choose and close.">
+  <div class="make-write" aria-hidden="true">
+    <div class="make-bar"><span>Write</span><b class="make-button">Make diagram</b></div>
+    <p class="make-heading">## What I do with it</p>
+    {lines.map((line) => <p class="make-line"><span class="mark-line">- {line}</span></p>)}
+  </div>
+  <div class="make-wait" aria-hidden="true">
+    <svg width="24" height="40" viewBox="0 0 24 40" fill="none" stroke="#0b1a20" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v34M3 27l9 9 9-9" /></svg>
+    <span>Claude draws it in a minute or two</span>
+  </div>
+  <div class="make-result" aria-hidden="true">
+    <p>One quiet hour</p>
+    <ol>{boxes.map(([name, what]) => <li class="diagram-box"><strong>{name}</strong>{what}</li>)}</ol>
+  </div>
+</div>
