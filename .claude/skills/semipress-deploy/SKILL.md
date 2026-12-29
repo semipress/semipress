@@ -37,7 +37,10 @@ Say this first, briefly:
 ## Where are we?
 Skip what's already done. Check from `semipress/` (read-only):
 - Ask whether the site is already online, and where. If it is, go to "Updating later" in that
-  host's file.
+  host's file, **unless they say they want it on another host as well, or instead** (trying a second host, moving, or testing):
+  then carry on with the new host's file. Say that the first site stays up and untouched, that both read the same database (so nothing
+  conflicts, and **Update site** reaches both), and that they can delete the old one afterwards on its own host. A leftover link
+  to the first host in the folder (such as a `.netlify/` folder) doesn't get in the way.
 - `npm run semi -- doctor --content-dir ../content` must be all green before starting. If the
   site doesn't work on their computer, fix that first.
 - Their site published at least once (the posts show at http://localhost:3000).
