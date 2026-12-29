@@ -17,7 +17,7 @@ or their keys.
    `git diff --stat 'HEAD..@{u}' -- supabase/migrations extensions.json` (from `semipress/`; keep the quotes, Windows PowerShell reads a bare `@{u}` as something else). New
    files under `supabase/migrations` mean the database will be changed too; say so and say what
    it means (their tables get a new addition; their writing is never touched). If you can't tell,
-   say that plainly. Ask: "Want me to update now?"
+   say that plainly. Also check for the writer's own changes to Semipress's files (read-only): `git status --short --untracked-files=no` from `semipress/`. If it lists any, say so **now**, before asking: an update stops when Semipress's own files have been changed, so see "If something is in the way" below before offering it. Ask: "Want me to update now?"
 3. On yes, **stop the site and the Studio first** (the update reinstalls packages, which they
    can break while running). Then `npm run semi -- update`. It updates the files, installs new
    packages if needed, and brings the database up to date. Read the result to them.
