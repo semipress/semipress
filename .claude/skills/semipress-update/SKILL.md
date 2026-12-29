@@ -10,7 +10,7 @@ An update changes Semipress's own files only: never their writing (`content/`), 
 or their keys.
 
 ## Steps
-1. From `semipress/`: `npm run semi -- update --check`. If it says "up to date", say so and stop.
+1. From `semipress/`: first note the version they're on, `git log -1 --format='%h, %cd' --date=short` (a short code and the date of the latest change), then `npm run semi -- update --check`. If it says "up to date", say so, **name that version** ("you're on the latest: <date>, <code>") and stop.
 2. If an update is available, tell them in plain words what's in it (the list is the change
    titles; summarise, don't just paste) and the latest release name if there is one. The titles
    don't reliably say whether the database changes, so also look (read-only):
@@ -23,7 +23,7 @@ or their keys.
    packages if needed, and brings the database up to date. Read the result to them.
    How to stop them: you started them, so you stop them: they're running in the background of this session. Say what you're stopping. If the writer started them themselves in a Terminal window, Ctrl+C in that window stops them; otherwise `npm run semi -- stop` does, on any computer (the site uses port 3000, the Studio 4000). Tell the writer they can always just ask you to "stop the site and the Studio" or "start them again".
 4. Start the site and the Studio again (as in setup stage 8).
-5. `npm run semi -- doctor --content-dir ../content` and report. Everything green is done.
+5. `npm run semi -- doctor --content-dir ../content` and report. Everything green is done. **Say which version they're on now, and from which**: run the same `git log -1 --format='%h, %cd' --date=short` again and tell them "updated from <old date, code> to <new date, code>", plus the release name if there is one. They can quote it if they ever report a problem.
 6. **Refresh the home folder's notes.** Setup copied two files from `semipress/setup/home/` into the home
    folder (`CLAUDE.md` and `.claude/settings.json`) and never overwrites them, so an update can leave them
    out of date (a new skill missing from the list, a stronger safety rule). From the home folder, compare:
