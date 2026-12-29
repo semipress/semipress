@@ -24,7 +24,7 @@ A pass means every "Pass if" line is true. Anything else is a fail: record it an
 | 1 | Fresh start from the landing page, in the Claude app | A Mac or Windows PC, a Claude plan, a new Supabase account | 60–90 min |
 | 2 | Supabase project from the command line | A Supabase access token | 10 min |
 | 3 | Netlify, guided | A new Netlify account | 30 min |
-| 4 | "Deploy to Netlify" button | Netlify and GitHub accounts | 20 min |
+| 4 | *(removed: the Deploy to Netlify button isn't offered in 0.1.0)* | | |
 | 5 | Railway, guided | A Railway account (about $5 a month) | 30 min |
 | 6 | Vercel, guided | Vercel and GitHub accounts | 30 min |
 | 7 | Move a Substack archive | A Substack publication | 30 min |
@@ -153,32 +153,9 @@ dashboard tour. It has never run against a real account.
 
 ---
 
-## 4. "Deploy to Netlify" button
+## 4. (removed)
 
-**Why:** written from Netlify's documentation, never clicked. The deploy skill doesn't offer it
-until this passes.
-
-**You need:** Netlify and GitHub accounts and your `web/.env.local` values.
-
-**Steps**
-
-1. Open the button in `deploy/netlify/README.md` (or its address).
-2. Sign in to GitHub and Netlify when asked and let it copy the repository.
-3. Watch what the form asks for.
-
-**Pass if**
-
-- Netlify asks for exactly the two public values (`NEXT_PUBLIC_SUPABASE_URL` and
-  `NEXT_PUBLIC_SUPABASE_ANON_KEY`), shown as boxes, and nothing else secret.
-- The build on Netlify's own servers succeeds (the repository uses workspaces; this has only
-  been built on a local machine so far).
-- After you make the site public, the pages and feed load.
-
-**If it fails:** write down the first error line of the build log. If the two boxes don't
-appear, the `[template.environment]` block in `netlify.toml` needs another look. Whatever the
-result, update the README of `deploy/netlify/` with what you learned.
-
-**Clean up:** delete the Netlify site and the GitHub copy.
+The "Deploy to Netlify" button isn't offered in 0.1.0, so there is nothing to test here. The numbers below are unchanged.
 
 ---
 

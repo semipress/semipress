@@ -3,8 +3,8 @@
 The free host Semipress recommends for sites that earn money, with a build that needs no change
 to the site's code. **Tested by hand** on a real
 Netlify free account, using Netlify's command line and a build on the tester's own computer.
-Not tested: builds on Netlify's own servers from a GitHub repository, the "Deploy to Netlify"
-button (written, see below), a custom domain, extension pages and sending email. There is no guided skill yet.
+Not tested: builds on Netlify's own servers from a GitHub repository, a custom domain, extension pages and sending email.
+The guided route is the `semipress-deploy` skill (`hosts/netlify.md`).
 
 ## Before you choose it
 
@@ -35,30 +35,13 @@ with `npm run build`; Netlify's Next.js support handles the rest. You add two va
 (see [../README.md](../README.md)): `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
 Do not set `SEMIPRESS_OUTPUT`; Netlify uses its own build.
 
-## The "Deploy to Netlify" button (written from Netlify's docs, never clicked)
+## Why there is no "Deploy to Netlify" button
 
-[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/semipress/semipress)
-
-What Netlify's docs say it does: it copies this whole repository into **your own GitHub
-account** (a copy, not a fork), builds it on Netlify's servers, and asks you for the two
-public values listed under `[template.environment]` in [../../netlify.toml](../../netlify.toml).
-Open `web/.env.local` on your computer and copy those two values across. Never paste the
-secret key, the database address or the database password.
-
-What we don't know, because it needs a real sign-in and a click-through:
-
-- Whether Netlify shows the two boxes when the build folder is `web` (its docs say template
-  settings "can't be used for sites with a different base directory"; ours is set in
-  `netlify.toml`, not in the button's address, so it may be fine).
-- Whether a build on Netlify's own servers works from the repository's workspace layout
-  (we only tested building on our own computer).
-- The copy is separate from the folder on your computer. `semi update` updates your computer's
-  copy, not the one on GitHub, so after an update you would copy the new files across (or
-  deploy from your computer with the command line below). Writing and settings changes are not
-  affected: **Update site** in the Studio reaches the live site either way.
-- A new site starts private (see above): make it public after the first deploy.
-
-The `semipress-deploy` skill doesn't offer the button until someone has tried it end to end.
+Netlify's one-click button copies the Semipress software into the writer's GitHub account and builds
+that copy on Netlify's servers. It doesn't deploy the writer's own setup, it leaves a second copy of the
+software that `semi update` doesn't touch, and it adds a GitHub account to the steps. The guided route
+below deploys from the writer's own computer, with one copy of the software. We decided in December 2026
+not to offer the button in 0.1.0 (see `roadmap.md`).
 
 ## Steps with the command line (what we tested)
 

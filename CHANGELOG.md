@@ -59,7 +59,7 @@ These are written and covered by automated tests, but not yet run end to end on 
 by someone new to Semipress:
 
 - Setup on a real Windows PC.
-- The guided Netlify, Railway and Vercel hosting steps, and the "Deploy to Netlify" button.
+- The guided Netlify, Railway and Vercel hosting steps.
 - Creating the Supabase project from the command line (`semi supabase create`).
 - The domain cutover from Substack and the migrate skill on a real archive.
 

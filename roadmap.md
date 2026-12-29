@@ -109,7 +109,7 @@ and any host that runs Node (tested by hand on Railway), with one build setting,
   to three or four (Vercel, Netlify, Railway).
 - **Netlify** works with no change to the code (`netlify.toml` in the repository; see
   `deploy/netlify/`), tested through its command line. Not tested: builds on Netlify's own
-  servers from GitHub, the "Deploy to Netlify" button, a custom domain. Its free plan pauses
+  servers from GitHub, a custom domain. Its free plan pauses
   every project when the monthly credits run out, and its server region can't be changed
   on the free plan.
 - **Cloudflare on the free plan** is loose, not guaranteed: long posts (about 400 KB) failed
@@ -121,6 +121,13 @@ and any host that runs Node (tested by hand on Railway), with one build setting,
   redeploy and not shared between copies; run one copy, or add a shared cache if a site needs
   more.
 - **A custom domain and cutover** are not guided on any host yet.
+- **A "Deploy to Netlify" button (idea, not offered in 0.1.0; decided 2026-12-29).** It would copy the Semipress
+  software into the writer's own GitHub account and build it on Netlify's servers. Left out because it doesn't
+  deploy the writer's own setup, leaves a second copy of the software that `semi update` doesn't reach, adds a
+  GitHub account to the steps, and was never tested (the two public-value boxes, the build from the workspace
+  layout, the private-by-default site). The guided route deploys from the writer's computer and is the only
+  Netlify route. Revisit if writers ask for automatic redeploys from GitHub; `netlify.toml` keeps its
+  `[template.environment]` block for that.
 
 ## Extension points
 

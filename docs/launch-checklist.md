@@ -43,10 +43,7 @@ migration, a hosting account, environment variables and a terminal.
       (decided 2026-12-19; the plan is kept privately); it doesn't reduce the accounts. The deploy skill has a step for inviting a helper (written from Netlify's and Vercel's docs, unrun). Step cuts, WRITTEN (2026-12-18), **not yet run against
       real accounts**: `semi supabase create` (first real run 2026-12-24: worked, a few seconds, far quicker than the manual route; the token guide was fixed from it, and the reordered questions still need a re-run) makes the Supabase project through its API
       (the writer gives an access token) and fills both settings files; `semi host-vars`
-      sets the host's two public values from the CLI (Netlify, Railway). The "Deploy to Netlify" button is
-      written up in `deploy/netlify/README.md` with `[template.environment]` in `netlify.toml`, **never clicked**:
-      it needs a real Netlify and GitHub sign-in to check the two boxes appear, that
-      Netlify's own build works, and how updates reach the copy. Not doing: moving the database onto the host, or reading from
+      sets the host's two public values from the CLI (Netlify, Railway). The "Deploy to Netlify" button is **not offered in 0.1.0** (decided 2026-12-29: it makes a second copy of the software on GitHub that `semi update` doesn't reach; the guided route is the only Netlify route; see `roadmap.md`). Not doing: moving the database onto the host, or reading from
       files instead of a database
 
 ## Moving from Substack
