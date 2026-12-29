@@ -339,7 +339,17 @@ stage 8. (If they come back later and you're resuming, ask before trying stage 7
 2. Tell them, briefly and warmly, what they now have: their own database, their
    own writing folder (with its history on their computer), their site running
    here, and the Studio.
-3. Offer the **two paths**, plainly, and recommend the first for someone new:
+3. **Recap what they just learned**, under a heading of its own such as "What you just learned". One short line
+   for each idea: its name in bold, then the moment in this setup where they used it.
+   - **Working with a coding agent:** they asked for an outcome, approved each step, and told you what they saw.
+   - **Local and live:** their site runs on this computer, and only they can see it until they put it online.
+   - **Files, database, site:** their post is a file; publishing copied it to the database; the site reads it from there.
+   - **Keys and secrets:** they pasted the keys into files themselves, because a key opens their database.
+   - **Version history:** the first post is saved in their folder's history, so there's an earlier version to go back to.
+
+   If the site has no post at all (the import failed and there's no welcome post), leave out **Files, database, site** and
+   **Version history**. Close with one sentence: these ideas are the same in any project they build with a coding agent.
+4. Offer the **two paths**, plainly, and recommend the first for someone new:
    1. **A tour** (recommended): "Learn what Semipress can do, and can't do yet": the Studio,
       making diagrams, search metadata for AI tools, copying a post into your newsletter,
       how the newsletter signup works, what's coming and how updates work. Follow
@@ -351,11 +361,11 @@ stage 8. (If they come back later and you're resuming, ask before trying stage 7
    step that comes after these: **Put the site online** (on Netlify, Railway or Vercel), in
    `semipress/.claude/skills/semipress-deploy/SKILL.md`. Mention it, but don't start it unless they ask.
    A custom domain comes after that: `semipress/.claude/skills/semipress-domain/SKILL.md` (and `semipress-migrate` for moving a Substack archive), if they ask.
-4. Remind them: the **Studio is where they work**: writing, editing pages, changing the site's look and settings, **Update site** and **Push**
+5. Remind them: the **Studio is where they work**: writing, editing pages, changing the site's look and settings, **Update site** and **Push**
    are all buttons there, so they don't need Claude Code for those. They come back to Claude Code for the things the Studio can't do:
    bringing over an archive, putting the site online, a custom domain, updating Semipress, or if something breaks. Next time, open Claude Code
-   in this same folder, and ask to "start the site and the Studio" if they're not running (or run the two commands in step 5 below).
-5. **Teach them to start and stop the site and the Studio themselves**, so they don't depend on you for it.
+   in this same folder, and ask to "start the site and the Studio" if they're not running (or run the two commands in step 6 below).
+6. **Teach them to start and stop the site and the Studio themselves**, so they don't depend on you for it.
    Say it in plain words, then show the commands. Both run in the `semipress` folder, in a terminal window
    (a terminal is the text window where you type commands: Terminal on a Mac, PowerShell on Windows; in an
    editor like VS Code, the terminal panel; in the Claude app they can open one from their computer's own

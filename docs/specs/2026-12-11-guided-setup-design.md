@@ -32,7 +32,7 @@ The skill is resumable: every session starts with `semi doctor` and continues at
 6. **The publication.** Two questions (publication name, byline name), then `semi init` creates the content folder from a starter (`site.yml`, an About page) and starts a local Git history with no remote.
 7. **First post: import.** The agent asks for the link to one of the writer's own posts (a free one), runs `semi import <url>`, and reports what converted and what was dropped. Fallback if the import fails or looks poor: a placeholder post from `semi init`, so setup never stalls here.
 8. **Publish and look.** `semi publish --dry-run`, then publish, start the site and the Studio, open them. The writer can edit the imported post in the Studio but need not.
-9. **Wrap-up.** `semi doctor --content-dir`, a plain summary, the next stages (deploy, import the rest from Substack, custom domain).
+9. **Wrap-up.** `semi doctor --content-dir`, a plain summary, a short recap of what the writer just learned, the next stages (deploy, import the rest from Substack, custom domain).
 
 ## Rules the skill gives the agent
 

@@ -110,8 +110,11 @@ changed.** This is for your own writing only.
 Studio on your computer. You open them in your browser. The site is what readers will
 see; the Studio is where you edit.
 
-**9. What next.** Claude offers a **tour** of what Semipress can do (and can't yet), and
-a **get-the-site-ready** pass, covered below.
+**9. What next.** Claude recaps what you just learned (working with a coding agent, what
+runs on your computer and what's online, how a post gets from a file to your site, keys,
+and version history), since the same ideas apply to anything else you build this way. Then
+it offers a **tour** of what Semipress can do (and can't yet), and a
+**get-the-site-ready** pass, covered below.
 
 ## After setup: ask for what you want
 
