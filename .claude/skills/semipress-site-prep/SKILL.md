@@ -143,8 +143,7 @@ Then, one step at a time:
    - **Windows:** `winget install --id GitHub.cli` (or the installer from https://cli.github.com). Then they run `gh auth login` themselves in the Claude Code prompt
    by typing `!` before the command (it asks questions and opens a browser; choose GitHub.com, HTTPS, and sign in
    with the browser). Check with `gh auth status`. If you can't tell which answers to pick, ask what the screen says.
-3. **Check the folder first.** From `content/`: `git status --short` should print nothing (if it lists files, ask
-   what they are; don't commit for them). `git log --oneline -1` should show a commit. This folder holds their
+3. **Check the folder first.** From `content/`: `git status --short` should print nothing. If it lists files, ask what they are. If they're only the writer's own posts, pages, diagrams or pictures (importing and publishing don't save them to history; **Update site** in the Studio does), say so and, with their OK, save them: `git add -A`, then `git -c user.name=Semipress -c user.email=semipress@localhost commit -q -m "Save my writing"`. If it lists anything else, don't commit it; ask first. `git log --oneline -1` should show a commit. This folder holds their
    writing and settings only: no keys, since those live in the two settings files in `semipress/`.
 4. **Make and connect the private repository.** Ask what to call it (suggest `<publication>-content`, lowercase)
    and get their agreement that it's **private**. Then, from `content/`:

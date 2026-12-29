@@ -317,6 +317,11 @@ stage 8. (If they come back later and you're resuming, ask before trying stage 7
 1. `npm run semi -- publish --content-dir ../content --dry-run`. Tell them what it
    would do.
 2. `npm run semi -- publish --content-dir ../content`
+   Then **save what was imported to the content folder's history**, so there's an earlier version to go back to (importing and
+   publishing don't do this; the Studio's **Update site** does later). Say it in plain words ("I'll save your first post to your
+   writing folder's history"), then: `git -C ../content add -A` and
+   `git -C ../content -c user.name=Semipress -c user.email=semipress@localhost commit -q -m "Add the first post"` (the same name `semi init` uses, so it works even if Git has no name set up).
+   Check `git -C ../content status --short` prints nothing.
 3. Start the site in the background: `cd web && npm run dev` (leave it running; it
    shows the site at http://localhost:3000). Open http://localhost:3000 for them
    with `npm run semi -- open http://localhost:3000`.
