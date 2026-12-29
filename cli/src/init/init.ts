@@ -140,6 +140,10 @@ ${name} is a publication by ${byline}. This page explains what information the s
 
 Today, the site does not ask readers for an account, and the site itself does not store personal information about them. Like any website, the hosting provider may keep standard server logs (such as IP address, browser type and the pages requested) for security and reliability.
 
+## Counting visits
+
+[FILL IN: if you turned on analytics in site.yml, name the tool here (for example Plausible) and say what it counts, such as which pages are viewed, where visitors come from, and their country and device type, and that it uses no cookies; check your tool's own description. If you did not turn it on, delete this whole section.]
+
 ## Newsletter signups
 
 The subscribe button on this site opens the newsletter provider's own signup page in a new tab, and you enter your email address and complete your signup there. The provider collects and stores your email address, and its own privacy policy applies to that information. [FILL IN: the name of your newsletter provider, for example Substack.] This site does not receive or store the email address you give the provider.
