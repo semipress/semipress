@@ -22,6 +22,7 @@ Your site's settings live in one file, `site.yml`, in your content folder. You c
 | `previous_site_url` | Where your writing lived before. See [Links to a previous site](publishing-and-addresses.md#links-to-a-previous-site). |
 | `redirects` | Old addresses you want to send somewhere on purpose. See [Your own redirects list](publishing-and-addresses.md#your-own-redirects-list). |
 | `empty_state` | What the home page says before you've published a post. |
+| `analytics` | Counts visits with a cookieless tool you sign up for. See [Reader analytics](#reader-analytics). |
 | `email` | The sender and reply address for emails sent by extensions. See [Email](email.md). |
 | `images` | Your logo, icon, favicon, link-preview image and diagram watermark. |
 | `theme` | Fonts and colours. See below. |
@@ -36,6 +37,32 @@ The paths under `images` are relative to your content folder and must stay insid
 - **Logo, icon and favicon** can be PNG, JPG, WebP, SVG or ICO (the icon and favicon can be ICO). Publishing uploads each one under a name that includes a fingerprint of its contents, so a changed image always gets a new address and nobody sees a stale copy.
 - **Watermark** (PNG, JPG, WebP or SVG) is never uploaded. It's stamped onto your diagrams when they're turned into pictures, so swapping it redraws all your diagrams on the next publish. With no watermark, diagrams have none.
 - **A dry run** checks that every image exists and has a supported type.
+
+## Reader analytics
+
+To see which posts get read and where readers come from, you can turn on a cookieless analytics tool. Semipress doesn't count visits itself: you sign up with one of the tools below (each has its own terms and price, so read them first), and Semipress adds that tool's script to every page.
+
+```yaml
+analytics:
+  provider: plausible   # plausible, umami, fathom, simple-analytics or cloudflare
+  id: yourname.com      # your id in that tool
+```
+
+| Tool | `id` |
+| --- | --- |
+| `plausible` | The site's domain, as you added it in Plausible. |
+| `umami` | The website ID from Umami. |
+| `fathom` | The site ID from Fathom. |
+| `simple-analytics` | None needed. Add your domain in Simple Analytics. |
+| `cloudflare` | The beacon token from Cloudflare Web Analytics. |
+
+If you run Plausible or Umami yourself, add `script_url: https://stats.yourname.com/script.js` with the address of the script on your server.
+
+- The script loads only on the live site, so your own visits while you work on it aren't counted. After you add the setting, publish, and then update your live site.
+- Semipress never writes script code from `site.yml`; it builds the tag from the provider and the id, so an id with anything odd in it is refused.
+- Your privacy policy must say you use the tool. The generated template says the site stores no personal information, so add a sentence naming the tool and what it counts.
+- Readers with an ad blocker won't be counted, so treat the numbers as a floor.
+- Check your tool's own instructions if its script address changes.
 
 ## Theme
 

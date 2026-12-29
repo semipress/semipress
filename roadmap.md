@@ -247,6 +247,12 @@ the migration state anyway.
   Update them before shipping accounts, comments, or analytics. Consider
   shipping starter templates.
 
+## Reader analytics (follow-ups)
+- **Done:** `analytics` in `site.yml` loads a cookieless tool's script (Plausible, Umami, Fathom, Simple Analytics or Cloudflare Web Analytics) on the live site. Semipress counts nothing itself.
+- **Later, as an extension:** first-party analytics in the writer's own Supabase: page views with path, referrer, country and device type, no cookie and no stored IP, unique visitors from a daily-rotating hash, bot filtering and rollups, and a "what's being read" panel in the Studio. Needs a way for an extension to add a script or tag to every page; check the extension platform first. The privacy page template needs a matching line.
+- **Studio:** a section in the Site tab for the tool and id (needs a choice list field type).
+- **Not planned:** telemetry from Semipress installs back to us. If we ever want usage data it will be opt-in only.
+
 ## Public site, later specs
 
 Built: homepage, `/p/<slug>`, `/series/<slug>`, generic `/<slug>` pages,

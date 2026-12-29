@@ -88,7 +88,7 @@ Then you do the plumbing, and **they** do the reviewing:
    but they make the edits. Have them check the "Last updated" date.
 5. They press **Update site**. **These pages are published the next time they update the site**, so say plainly that nothing is
    online yet, but that they must finish reviewing before the site goes online. Remind them to update the pages whenever the site
-   starts collecting more (accounts, comments, analytics).
+   starts collecting more (accounts, comments, analytics). If their `site.yml` has an `analytics` setting (or they turn one on), the privacy page must name that tool and say what it counts; offer to word it, but they approve it.
 
 ## 3. About page
 `content/pages/about.md` has placeholder text, and the menu already links to it. **They write it, in the Studio:** **Pages**,

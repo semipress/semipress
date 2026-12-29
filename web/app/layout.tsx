@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import { Source_Serif_4, Inter } from "next/font/google";
 import { DEFAULT_HOME_LABEL, getSiteSettings } from "@/lib/site";
 import { socialMetadata } from "@/lib/social";
+import { analyticsScript } from "@/lib/analytics";
 import { Navbar } from "@/components/nav/Navbar";
 import { Footer } from "@/components/Footer";
+import Script from "next/script";
 import "./globals.css";
 
 const sourceSerif = Source_Serif_4({
@@ -49,6 +51,9 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const settings = await loadSettings();
+  // Reader analytics (site.yml `analytics`): only on the live site, so your own
+  // visits while you work on it aren't counted.
+  const analytics = process.env.NODE_ENV === "production" ? analyticsScript(settings?.analytics) : null;
 
   return (
     <html lang="en" className={`${sourceSerif.variable} ${inter.variable}`}>
@@ -69,6 +74,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           iconUrl={settings?.iconUrl ?? null}
         />
         <main className="flex-1">{children}</main>
+        {analytics ? <Script src={analytics.src} strategy="afterInteractive" {...analytics.attrs} /> : null}
         <Footer copyright={settings?.footer.copyright ?? null} links={settings?.footer.links ?? []} />
       </body>
     </html>
