@@ -7,11 +7,11 @@ computer whichever you choose; the host only runs the site.
 
 | Host | Cost for a small site | Good for | Status |
 | --- | --- | --- | --- |
-| **Vercel** | Free for non-commercial use; Pro $20 a month otherwise | Simple, if you already use it; free only for non-commercial sites | Guided (written from Vercel's docs; not run on a real account) |
+| **Vercel** | Free for non-commercial use; Pro $20 a month otherwise | Simple, if you already use it; free only for non-commercial sites | Guided (run end to end by the author on a real account, 2026-12-29) |
 | **Cloudflare Workers** | Free; $5 a month removes the free plan's CPU limit | Technical writers who want a free host that never pauses; needs a terminal | Tested by hand; documented, not planned for a guided skill. See [cloudflare/](cloudflare/README.md) |
-| **Railway** | $5 a month (Hobby plan) | A steady price and no CPU limit | Guided (the skill was written from hand tests; no writer has used it yet). See [node/](node/README.md) |
+| **Railway** | $5 a month (Hobby plan) | A steady price and no CPU limit | Guided (run end to end by the author on a real account, 2026-12-29). See [node/](node/README.md) |
 | **Other Node hosts** (Render, Fly.io, DigitalOcean, your own server) | Varies | Technical writers | Same build as Railway; not tested |
-| **Netlify** | Free (300 credits a month; the site pauses if they run out); Personal $9 | The recommended free host for a site that earns money; no change to the code; new sites start private and need switching to public | Guided (the skill was written from hand tests; no writer has used it yet). See [netlify/](netlify/README.md) |
+| **Netlify** | Free (300 credits a month; the site pauses if they run out); Personal $9 | The recommended free host for a site that earns money; no change to the code; new sites start private and need switching to public | Guided (run end to end by the author on a real account, 2026-12-29). See [netlify/](netlify/README.md) |
 
 Costs and terms change. Before you rely on a free plan for a site that earns money, read the
 host's current terms. Plans described as "personal" or "non-commercial" are not meant for that.

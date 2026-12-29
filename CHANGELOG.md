@@ -34,7 +34,7 @@ publication, and the parts that haven't been tried on real accounts yet are list
   search descriptions; a Subscribe button that opens the signup page of the newsletter provider you
   already use; fonts and colours set without touching code. Search crawlers are allowed and the main AI
   training crawlers are blocked.
-- **Put it online** on Netlify, Railway or Vercel, guided by Claude (more hosts are documented
+- **Put it online** on Netlify, Railway or Vercel, guided by Claude (each run end to end on a real account by the author) (more hosts are documented
   for technical writers: Cloudflare and any Node host).
 
 ### For developers
@@ -59,7 +59,6 @@ These are written and covered by automated tests, but not yet run end to end on 
 by someone new to Semipress:
 
 - Setup on a real Windows PC.
-- The guided Netlify, Railway and Vercel hosting steps.
 - Creating the Supabase project from the command line (`semi supabase create`).
 - The domain cutover from Substack and the migrate skill on a real archive.
 

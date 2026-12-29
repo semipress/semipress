@@ -1,8 +1,8 @@
 # Putting the site online on Vercel
 
 This route builds the site on Vercel from a private copy of Semipress's code on the writer's
-GitHub. It was written from Vercel's and GitHub's documentation and hasn't yet been run on a real
-account (unlike Netlify and Railway, which were run by hand). Vercel's and GitHub's screens change:
+GitHub. It was run end to end on a real Vercel account by the project's author on 2026-12-29 (Create Project, then Deploy, with the two values set on
+the setup screen), but no other writer has used it yet. Vercel's and GitHub's screens change:
 when the writer's screen doesn't match, ask what they see. Never guess at a button.
 
 ## Say this before starting (plain words, in your own phrasing)

@@ -1,7 +1,7 @@
 # Putting the site online on Railway
 
 Read `semipress/deploy/node/README.md` first: it has the exact settings and what we measured.
-Everything here was run by hand from the command line on a real Railway account; no writer has used
+Everything here was run by hand from the command line on a real Railway account, and again through this guide by the project's author on 2026-12-29; no other writer has used
 it yet, and Railway's screens and options change. When the writer's screen doesn't match, ask what
 they see. Never guess at a button.
 

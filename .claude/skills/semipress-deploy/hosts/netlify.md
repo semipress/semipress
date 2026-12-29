@@ -1,7 +1,7 @@
 # Putting the site online on Netlify
 
 Read `semipress/deploy/netlify/README.md` first: it has the facts we measured. Everything here was
-run by hand from the command line on a real free Netlify account; no writer has used it yet, and
+run by hand from the command line on a real free Netlify account, and again through this guide by the project's author on 2026-12-29; no other writer has used it yet, and
 Netlify's screens change. When the writer's screen doesn't match, ask what they see. Never guess
 at a button.
 

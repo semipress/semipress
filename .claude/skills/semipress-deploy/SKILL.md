@@ -11,9 +11,9 @@ database. This puts the **site** (what readers see) online on a host's address s
 connect a custom domain** (a later step: `semipress-domain`), and it doesn't move the writer's
 readers or links from Substack.
 
-Three hosts are guided (below); each has its own file with the exact steps. Netlify and Railway were
-run by hand on real accounts from the command line; Vercel was written from its documentation only.
-**No writer has used any of them yet**, and the hosts' screens change. When the writer's screen doesn't match what's written, ask what they
+Three hosts are guided (below); each has its own file with the exact steps. All three were run end to end
+on real accounts by the project's author (2026-12-29), following these guides.
+**No other writer has used any of them yet**, and the hosts' screens change. When the writer's screen doesn't match what's written, ask what they
 see. Never guess at a button.
 
 ## How to behave

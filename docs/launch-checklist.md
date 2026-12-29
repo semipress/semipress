@@ -20,16 +20,17 @@ migration, a hosting account, environment variables and a terminal.
       (`semipress-tour`), getting the site ready (`semipress-site-prep`:
       import everything, privacy and terms, About page, look, backup),
       updating (`semipress-update`), and putting the site online
-      (`semipress-deploy`, Vercel). **Still to do: run each as a writer would**
-      (the tour was walked through up to diagrams; site-prep, update and
-      deploy not yet; deploy was written from Vercel's and GitHub's docs and
-      needs a real run)
-- [ ] Hosting beyond Vercel. Done: the `SEMIPRESS_OUTPUT=standalone` build setting and
-      the guides in `deploy/` (Vercel, Cloudflare Workers, Railway, Netlify and other
-      Node hosts), tested by hand on Cloudflare, Railway and Netlify. **Still to do:**
-      a run of each guided host (Netlify, Railway, Vercel) as a writer would, on a clean
-      account. Written: `semipress-deploy` asks which host fits and has a file per host;
-      Cloudflare stays by hand
+      (`semipress-deploy`). **Run by the author on real accounts**: setup, the tour, site preparation
+      (look, policies, About, GitHub backup), update (both paths) and deploy (Netlify, Railway, Vercel),
+      with fixes from each run. **Still to do: a writer other than the author, and a clean new-folder
+      run of setup, Windows, the Substack archive and the domain cutover**
+- [x] Hosting beyond Vercel. The `SEMIPRESS_OUTPUT=standalone` build setting and the guides in
+      `deploy/` (Vercel, Cloudflare Workers, Railway, Netlify and other Node hosts), tested by hand on
+      Cloudflare, Railway and Netlify. **Each guided host (Netlify, Railway, Vercel) was run end to end
+      through `semipress-deploy` on a real account on 2026-12-29, and the shared live-site check passed on
+      all three** (the guides were fixed from the run: a second host on a site already online, and Vercel's
+      Create Project then Deploy). `semipress-deploy` asks which host fits and has a file per host;
+      Cloudflare stays by hand. Not yet run by a writer other than the author.
 - [x] Agents offer to write a bug report when Semipress itself seems broken
       (the writer posts it; no secrets or private writing in it)
 - [ ] Windows setup (decided 2026-12-18; Linux after Windows works), in this order:

@@ -60,7 +60,7 @@ made up):
   Substack's; other editors may differ).
 - Change the site's look (fonts, colours, menu, footer) without touching code.
 - Rename a post or page and the old address keeps working.
-- Put the site online on Vercel, guided by Claude (new, and still being tested).
+- Put the site online on Netlify, Railway or Vercel, guided by Claude.
 
 ## What it can't do yet
 
