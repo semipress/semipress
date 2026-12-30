@@ -2,7 +2,7 @@
 
 <h1 align="center">Semipress</h1>
 
-<p align="center"><strong>Your writing, on a website you own.</strong></p>
+<p align="center"><strong>Semipress is a free, open-source publishing toolkit every writer deserves.</strong></p>
 
 Semipress is a publishing toolkit for writers. You write in an editor that runs on your
 computer, Claude helps around the writing (diagrams from your own words, search
