@@ -150,6 +150,14 @@ code grows.
   `@semipress/extension-api` to npm (until then, extensions depend on it by
   Git URL or local path).
 
+- **Bookings (idea, not scheduled).** An extension that lets a writer offer calls on their own site: readers pick a
+  time, pay if the call is paid, and get an email with a calendar invite. A small first version could just place a
+  booking page from Cal.com, Calendly or another service on a page. A full one would keep bookings in the
+  writer's own database. [Cal.diy](https://github.com/calcom/cal.diy) (MIT, checked 2026-12-30) can be a source
+  of ideas and small pieces of code, with its copyright notice kept, but it is a complete app with its own
+  database of about 100 tables, not something an extension can include whole. To work out first: how to read
+  the writer's calendar without each writer having to set up a Google developer project.
+
 ## MCP server for non-terminal clients (idea, not scheduled)
 
 Today the agent runs the `semi` CLI through Bash, guided by the skills. That
