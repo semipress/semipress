@@ -2,12 +2,16 @@
 
 **Your writing, on a website you own.**
 
-Semipress is a publishing tool for writers. You write in plain files on your own
-computer; Semipress turns them into a fast website with your own design, and keeps a
-copy in a database that belongs to you. It's built for writers who want their own web
+Semipress is a publishing toolkit for writers. You write in an editor that runs on your
+computer, Claude helps around the writing (diagrams from your own words, search
+descriptions), and Semipress turns your files into a fast website with your own design,
+backed by a database that belongs to you. It's built for writers who want their own web
 home instead of a page on a platform such as Substack, WordPress or Beehiiv, and who may
-want to keep sending their newsletter from the provider they already use. Readers
-subscribe on your site, and posts you bring over can keep their addresses.
+want to keep sending their newsletter from the provider they already use. A Subscribe
+button on your site sends readers to that provider's signup page, and posts you bring over
+can keep their addresses.
+
+Free and open source. **Ready to try it?** [Set it up with Claude](#start-here-set-it-up-with-claude).
 
 ![The Semipress Studio: a sample post in Markdown on the left, the page as readers will see it on the right](docs/images/studio.png)
 
@@ -41,6 +45,11 @@ made up):
 - **Keep your newsletter where it is.** Your newsletter provider (Substack, Beehiiv or
   another) can keep sending the emails. Semipress gives you a better home for the writing
   around them.
+- **Your site keeps AI training crawlers out.** Search engines are let in; GPTBot,
+  ClaudeBot, Google-Extended and CCBot are asked to stay away. Reputable crawlers follow
+  the request, and it can't stop one that ignores it.
+- **Make it yours.** Semipress is open source, and Claude can build features you describe
+  as extensions. The extension system is new and may still change.
 - **Claude helps around the writing, never in it.** It sets Semipress up with you, makes
   diagrams from text you select, suggests search descriptions and prepares a post for
   pasting into your newsletter. It runs on your own Claude plan, does nothing until you
@@ -59,6 +68,8 @@ made up):
 - Copy a post in a form that pastes cleanly into your newsletter editor (checked with
   Substack's; other editors may differ).
 - Change the site's look (fonts, colours, menu, footer) without touching code.
+- See which posts get read, with a cookieless analytics tool of your choice (Plausible,
+  Umami, Fathom, Simple Analytics or Cloudflare). Semipress doesn't count visits itself.
 - Rename a post or page and the old address keeps working.
 - Put the site online on Netlify, Railway or Vercel, guided by Claude.
 
@@ -73,7 +84,13 @@ domain cutover exists but is still being tested. Windows setup is written and it
 
 You don't need a technical background. You need a Mac or a Windows PC, a free
 [Supabase](https://supabase.com) account (it holds your site's published copy,
-and it's yours) and [Claude Code](https://claude.com/claude-code).
+and it's yours) and [Claude Code](https://claude.com/claude-code), which needs a Claude
+plan that includes it (check Anthropic's current plans).
+
+**What it costs:** Semipress is free. You pay for your own services. Supabase, Netlify and
+GitHub have free plans with limits, and each has its own terms: for example Vercel's free
+plan is for non-commercial sites, and Railway's free trial ends. Read the current terms of
+whatever you choose, especially if your site will earn money.
 
 1. Make an empty folder named after your publication, for example `The Quiet Desk`,
    in your **home folder** (the one named after you in Finder's sidebar), not in
@@ -122,8 +139,8 @@ If something in Semipress itself seems broken, Claude will offer to write a shor
 for you to post at [github.com/semipress/semipress/issues](https://github.com/semipress/semipress/issues).
 It leaves out your keys and your writing, and you post it yourself.
 
-- **Prefer to read the whole path first?** See [Getting started](docs/getting-started.md)
-  and, if you're moving a publication over, [Moving from Substack](docs/moving-from-substack.md).
+**Prefer to read the whole path first?** See [Getting started](docs/getting-started.md)
+and, if you're moving a publication over, [Moving from Substack](docs/moving-from-substack.md).
 
 ## How the pieces fit
 
