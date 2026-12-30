@@ -36,6 +36,10 @@ export function PageList() {
           </button>
         }
       />
+      <p className="mb-3 text-sm text-muted">
+        Pages show up in your site&apos;s menu or footer when you add a link to them. You can also link to another site there. Choose <a href="/site" className="text-accent">Site</a>, then
+        Navigation or Footer links.
+      </p>
       <ListState
         error={error}
         loading={pages === null}

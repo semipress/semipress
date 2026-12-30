@@ -67,9 +67,6 @@ export function SeriesEditor({ name, fields }: { name: string; fields: Frontmatt
       <main className="mx-auto max-w-2xl px-6 py-8">
         <Link
           href="/series"
-          onClick={(e) => {
-            if (dirty && !window.confirm("You have unsaved changes. Leave anyway?")) e.preventDefault();
-          }}
           className="text-sm text-muted"
         >
           ← Series

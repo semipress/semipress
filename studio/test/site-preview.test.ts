@@ -41,3 +41,10 @@ test("the preview's subscribe box is a button, like the site's, with no email fi
   assert.match(html, /data-field="subscribe_url"[^>]*>[^]*?Subscribe/);
   assert.doesNotMatch(html, /you@example\.com/);
 });
+
+test("a menu or footer link to another site is marked in the preview", () => {
+  const html = sitePreviewHtml({ site_title: "T", hero: { headline: "H" }, nav: [{ label: "Podcast", href: "https://example.com/pod" }, { label: "About", href: "/about" }], footer: { links: [{ label: "Shop", href: "https://shop.example" }] } }, "");
+  assert.match(html, /Podcast ↗/);
+  assert.match(html, /Shop ↗/);
+  assert.doesNotMatch(html, /About ↗/);
+});

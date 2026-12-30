@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from "react"
 import { api, ApiError } from "@/lib/client";
 import { useSaveShortcut, useSaveShortcutLabel } from "./useSaveShortcut";
 import { BANNER_BUTTON } from "@/lib/ui";
+import { leavesThePage } from "@/lib/unsaved-guard";
 
 type Base = { raw: string; hash: string };
 
@@ -99,14 +100,39 @@ export function useFileEditor<T extends Base>(url: string, onLoad: (loaded: T) =
   return { loaded, loadError, error, saving, conflict, externalChange, save, reload };
 }
 
-// Asks before leaving the page with unsaved edits.
+// Asks before leaving the page with unsaved edits: closing or reloading the tab
+// (the browser's own prompt) and clicking any link inside the Studio, such as
+// the Posts / Pages / Series / Site tabs.
 export function useUnsavedGuard(dirty: boolean) {
   useEffect(() => {
-    const onBeforeUnload = (event: BeforeUnloadEvent) => {
-      if (dirty) event.preventDefault();
+    if (!dirty) return;
+    const onBeforeUnload = (event: BeforeUnloadEvent) => event.preventDefault();
+    const onClick = (event: MouseEvent) => {
+      const anchor = event.target instanceof Element ? event.target.closest("a") : null;
+      const held = leavesThePage(
+        {
+          defaultPrevented: event.defaultPrevented,
+          button: event.button,
+          metaKey: event.metaKey,
+          ctrlKey: event.ctrlKey,
+          shiftKey: event.shiftKey,
+          altKey: event.altKey,
+          link: anchor ? { href: anchor.href, target: anchor.target, download: anchor.hasAttribute("download") } : null,
+        },
+        window.location.href,
+      );
+      if (held && !window.confirm("You have unsaved changes. Leave anyway?")) {
+        // Capture phase, before the link's own handler, so the page doesn't move.
+        event.preventDefault();
+        event.stopPropagation();
+      }
     };
     window.addEventListener("beforeunload", onBeforeUnload);
-    return () => window.removeEventListener("beforeunload", onBeforeUnload);
+    document.addEventListener("click", onClick, true);
+    return () => {
+      window.removeEventListener("beforeunload", onBeforeUnload);
+      document.removeEventListener("click", onClick, true);
+    };
   }, [dirty]);
 }
 

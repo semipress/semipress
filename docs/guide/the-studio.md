@@ -118,7 +118,7 @@ Select text in **Write** and choose **Make diagram**, or **Refine diagram** on a
 
 ## Site settings
 
-The Site tab shows every site setting in sections (General, Homepage, Navigation, Footer, Newsletter, Images and Theme), with one **Save**, and a live preview beside the form: a small mock of the menu, the top of the homepage, a byline and the footer, in your theme. It outlines where the field you're editing appears. Menu and footer links are rows you can reorder. Images are picked from the files in your `assets` folder.
+The Site tab shows every site setting in sections (General, Homepage, Navigation, Footer, Newsletter, Images and Theme), with one **Save**, and a live preview beside the form: a small mock of the menu, the top of the homepage, a byline and the footer, in your theme. It outlines where the field you're editing appears. Menu and footer links are rows you can reorder. Images are picked from the files in your `assets` folder. In Navigation and Footer, each link is a label and an address: choose one of your pages from the list, or add a link to another site (shown with ↗, and opened in a new tab on your site). Every editor warns before you click away to another part of the Studio with unsaved edits.
 
 The Theme section has four colour pickers and a heading and body font picked from font files in `assets`, with a live sample of your unsaved choices. It warns when text on your background is hard to read (contrast below 4.5:1) and when no bold font file is chosen. See [Theme](site-settings-and-theme.md#theme).
 

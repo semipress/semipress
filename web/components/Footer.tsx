@@ -1,4 +1,5 @@
 import type { NavItem, SiteFooter } from "@/lib/site";
+import { linkAttrs } from "@/lib/links";
 
 export function Footer({ copyright, links }: SiteFooter) {
   if (!copyright && links.length === 0) return null;
@@ -8,7 +9,7 @@ export function Footer({ copyright, links }: SiteFooter) {
       {links.length > 0 && (
         <nav aria-label="Footer" className="flex flex-wrap justify-center gap-x-6 gap-y-2">
           {links.map((link: NavItem) => (
-            <a key={link.href} href={link.href} className="hover:text-accent">
+            <a key={link.href} href={link.href} {...linkAttrs(link.href)} className="hover:text-accent">
               {link.label}
             </a>
           ))}

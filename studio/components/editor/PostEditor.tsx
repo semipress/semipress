@@ -22,6 +22,7 @@ import { diagramLineAt } from "@/lib/diagram-text";
 import { Tooltip } from "@/components/Tooltip";
 import { countWords } from "@/lib/word-count";
 import { useSaveShortcut, useSaveShortcutLabel } from "@/components/useSaveShortcut";
+import { useUnsavedGuard } from "@/components/useFileEditor";
 import { BANNER_BUTTON } from "@/lib/ui";
 import { Loading } from "@/components/Loading";
 
@@ -192,13 +193,7 @@ export function PostEditor({
     return () => clearInterval(timer);
   }, [loaded, apiBase, folder]);
 
-  useEffect(() => {
-    const onBeforeUnload = (event: BeforeUnloadEvent) => {
-      if (dirty) event.preventDefault();
-    };
-    window.addEventListener("beforeunload", onBeforeUnload);
-    return () => window.removeEventListener("beforeunload", onBeforeUnload);
-  }, [dirty]);
+  useUnsavedGuard(dirty);
 
   if (error && !loaded) {
     return (
@@ -253,9 +248,6 @@ export function PostEditor({
       <div className="flex h-12 items-center gap-3 border-b border-ink/10 px-5">
         <Link
           href={isPost ? "/" : "/pages"}
-          onClick={(e) => {
-            if (dirty && !window.confirm("You have unsaved changes. Leave anyway?")) e.preventDefault();
-          }}
           className="shrink-0 rounded-md px-1.5 py-1 text-sm text-muted hover:bg-ink/[0.05] hover:text-ink"
         >
           {isPost ? "← Posts" : "← Pages"}

@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { fromFile, getPath, imageChoices, normalizeSite, setPath, SITE_SECTIONS, siteChanges } from "../lib/site-form.ts";
+import { fromFile, getPath, imageChoices, isExternalLink, linkAddressHint, normalizeSite, pageLinkChoices, setPath, SITE_SECTIONS, siteChanges } from "../lib/site-form.ts";
 
 const DATA = { site_title: "T", hero: { headline: "H", subheadline: "S" }, nav: [{ label: "About", href: "/about" }], creator_bio: "Hi" };
 
@@ -53,4 +53,23 @@ test("a saved site with only email.from leaves email.reply_to out", () => {
   const onlyFrom = setPath(DATA, "email.from", "Pub <hello@example.com>");
   assert.deepEqual(normalizeSite(setPath(onlyFrom, "email.reply_to", ""), {}).email, { from: "Pub <hello@example.com>" });
   assert.deepEqual(normalizeSite(setPath(DATA, "email.from", ""), {}).email, undefined);
+});
+
+test("isExternalLink tells another site from a page on this one", () => {
+  assert.equal(isExternalLink("https://example.com/podcast"), true);
+  assert.equal(isExternalLink("//example.com"), true);
+  assert.equal(isExternalLink("/about"), false);
+  assert.equal(isExternalLink("mailto:me@example.com"), false);
+});
+
+test("linkAddressHint says what to fix, and stays quiet for good addresses", () => {
+  for (const ok of ["", "/about", "/", "https://example.com", "mailto:me@example.com", "#top"]) assert.equal(linkAddressHint(ok), null, ok);
+  for (const bad of ["about", "example.com", "www.example.com/x"]) assert.match(linkAddressHint(bad) ?? "", /Start with \//, bad);
+});
+
+test("pageLinkChoices lists pages that have an address, as links", () => {
+  assert.deepEqual(
+    pageLinkChoices([{ title: "About", slug: "about" }, { title: "Broken", slug: "" }]),
+    [{ label: "About", href: "/about" }],
+  );
 });

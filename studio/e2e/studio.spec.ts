@@ -577,3 +577,29 @@ test("creates a series from the post editor, renames it with its posts, and rena
   await expect(page).toHaveURL(/\/pages$/);
   await expect(fs.access(path.join(CONTENT_DIR, "pages", "now-page.md"))).rejects.toThrow();
 });
+
+test("clicking a Studio tab with unsaved site settings asks first, and nothing is lost if you stay", async ({ page }) => {
+  await signIn(page);
+  await page.goto("/site");
+  const title = page.getByLabel("Site title");
+  await expect(title).toBeVisible();
+  const before = await title.inputValue();
+  await title.fill(`${before} (edited)`);
+  await expect(page.getByText("● Unsaved")).toBeVisible();
+
+  // Stay: the page doesn't move and the edit is still there.
+  let message = "";
+  page.once("dialog", (dialog) => {
+    message = dialog.message();
+    void dialog.dismiss();
+  });
+  await page.getByRole("navigation", { name: "Sections" }).getByRole("link", { name: "Pages" }).click();
+  expect(message).toMatch(/unsaved changes/i);
+  await expect(page).toHaveURL(/\/site$/);
+  await expect(title).toHaveValue(`${before} (edited)`);
+
+  // Leave anyway: it goes to Pages.
+  page.once("dialog", (dialog) => void dialog.accept());
+  await page.getByRole("navigation", { name: "Sections" }).getByRole("link", { name: "Pages" }).click();
+  await expect(page).toHaveURL(/\/pages$/);
+});

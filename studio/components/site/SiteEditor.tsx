@@ -11,7 +11,10 @@ import {
   getPath,
   IMAGE_FIELDS,
   imageChoices,
+  isExternalLink,
   LINK_FIELDS,
+  linkAddressHint,
+  pageLinkChoices,
   setPath,
   SITE_SECTIONS,
   siteChanges,
@@ -35,7 +38,19 @@ type Loaded = {
   imageFiles: string[];
 };
 
-function LinkRows({ id, noun, value, onChange }: { id: string; noun: string; value: SiteLink[]; onChange: (v: SiteLink[]) => void }) {
+function LinkRows({
+  id,
+  noun,
+  value,
+  pages,
+  onChange,
+}: {
+  id: string;
+  noun: string;
+  value: SiteLink[];
+  pages: SiteLink[];
+  onChange: (v: SiteLink[]) => void;
+}) {
   const move = (i: number, by: number) => {
     const next = [...value];
     [next[i], next[i + by]] = [next[i + by], next[i]];
@@ -44,7 +59,8 @@ function LinkRows({ id, noun, value, onChange }: { id: string; noun: string; val
   return (
     <div id={id} className="space-y-2">
       {value.map((row, i) => (
-        <div key={i} className="flex items-center gap-2">
+        <div key={i}>
+        <div className="flex items-center gap-2">
           <input
             aria-label={`${noun} ${i + 1} label`}
             placeholder="Label"
@@ -59,6 +75,11 @@ function LinkRows({ id, noun, value, onChange }: { id: string; noun: string; val
             onChange={(e) => onChange(value.map((r, j) => (j === i ? { ...r, href: e.target.value } : r)))}
             className={`${INPUT} font-mono`}
           />
+          {isExternalLink(row.href ?? "") && (
+            <span title="Opens in a new tab on your site" className="shrink-0 text-xs text-muted">
+              ↗ other site
+            </span>
+          )}
           <button type="button" aria-label={`Move ${noun.toLowerCase()} ${i + 1} up`} disabled={i === 0} onClick={() => move(i, -1)} className="px-1 text-muted disabled:opacity-30">
             ↑
           </button>
@@ -75,10 +96,35 @@ function LinkRows({ id, noun, value, onChange }: { id: string; noun: string; val
             ✕
           </button>
         </div>
+        {linkAddressHint(row.href ?? "") && <p className="mt-1 text-xs text-amber-800">{linkAddressHint(row.href ?? "")}</p>}
+        </div>
       ))}
-      <button type="button" onClick={() => onChange([...value, { label: "", href: "" }])} className="text-sm text-accent">
-        + Add link
-      </button>
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+        {pages.length > 0 && (
+          <select
+            aria-label={`Add a page to the ${noun.toLowerCase()}s`}
+            value=""
+            onChange={(e) => {
+              const page = pages.find((p) => p.href === e.target.value);
+              if (page) onChange([...value, page]);
+            }}
+            className="rounded-md border border-ink/15 bg-transparent px-2 py-1 text-accent"
+          >
+            <option value="">+ Add one of your pages…</option>
+            {pages.map((p) => (
+              <option key={p.href} value={p.href}>
+                {p.label} ({p.href})
+              </option>
+            ))}
+          </select>
+        )}
+        <button type="button" onClick={() => onChange([...value, { label: "", href: "https://" }])} className="text-accent">
+          + Add a link to another site
+        </button>
+        <button type="button" onClick={() => onChange([...value, { label: "", href: "" }])} className="text-muted">
+          + Add a blank link
+        </button>
+      </div>
     </div>
   );
 }
@@ -122,6 +168,12 @@ export function SiteEditor({
   const [data, setData] = useState<Record<string, unknown>>({});
   const [themeForm, setThemeForm] = useState<ThemeForm>(() => toForm({}));
   const [focused, setFocused] = useState<string | null>(null);
+  const [pageChoices, setPageChoices] = useState<SiteLink[]>([]);
+  useEffect(() => {
+    api<{ pages: { title: string; slug: string }[] }>("/api/pages")
+      .then((r) => setPageChoices(pageLinkChoices(r.pages)))
+      .catch(() => setPageChoices([]));
+  }, []);
   const editor = useFileEditor<Loaded>("/api/site", (r) => {
     setData(fromFile(r.data));
     setThemeForm(toForm(r.theme));
@@ -164,7 +216,17 @@ export function SiteEditor({
     const id = `site-${name.replace(/\./g, "-")}`;
     const value = getPath(data, name);
     const set = (v: unknown) => setData((d) => setPath(d, name, v));
-    if (LINK_FIELDS.has(name)) return <LinkRows id={id} noun={name === "nav" ? "Nav link" : "Footer link"} value={Array.isArray(value) ? (value as SiteLink[]) : []} onChange={set} />;
+    if (LINK_FIELDS.has(name)) {
+      return (
+        <LinkRows
+          id={id}
+          noun={name === "nav" ? "Nav link" : "Footer link"}
+          value={Array.isArray(value) ? (value as SiteLink[]) : []}
+          pages={pageChoices}
+          onChange={set}
+        />
+      );
+    }
     if (IMAGE_FIELDS.has(name)) {
       return <ImagePicker id={id} value={typeof value === "string" ? value : ""} files={imageChoices(name, loaded?.imageFiles ?? [])} onChange={set} />;
     }

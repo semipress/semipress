@@ -12,9 +12,9 @@ Your site's settings live in one file, `site.yml`, in your content folder. You c
 | `hero.headline` | The large line at the top of your home page. Required. |
 | `hero.subheadline` | A line or two about your publication, under the headline. |
 | `creator_bio` | A short bio about you, in Markdown, under that description. (Its old name, `bio`, still works.) |
-| `nav` | Links in the menu, after the Home link. The menu itself always shows. |
+| `nav` | Links in the menu, after the Home link. The menu itself always shows. An address starting with `/` is a page on your site; one starting with `https://` is another site and opens in a new tab. |
 | `home_label` | What the first menu link says. "Home" if you leave it out. |
-| `footer` | A copyright name and a list of links. The year is added for you. |
+| `footer` | A copyright name and a list of links (pages on your site or other sites, as in the menu). The year is added for you. |
 | `description` | What search engines and link previews show for your home page. |
 | `author` | The name shown as the author of your posts. |
 | `subscribe_url` | Where the Subscribe button sends readers: your newsletter's own signup page. With none, the button is hidden. |

@@ -24,6 +24,24 @@ export const LINK_FIELDS = new Set(["nav", "footer.links"]);
 export const TEXTAREA_FIELDS = new Set(["creator_bio"]);
 export const IMAGE_FIELDS = new Set(["images.logo", "images.icon", "images.favicon", "images.watermark", "images.social"]);
 
+// A menu or footer link goes to another site (opens in a new tab on the site).
+export const isExternalLink = (href: string) => /^(https?:)?\/\//i.test(href.trim());
+
+// What to tell the writer about an address they typed, or null when it's fine.
+// A page on this site starts with "/", another site with https://.
+export function linkAddressHint(href: string): string | null {
+  const value = href.trim();
+  if (!value) return null;
+  if (value.startsWith("/") && !value.startsWith("//")) return null;
+  if (isExternalLink(value) || /^mailto:/i.test(value) || value.startsWith("#")) return null;
+  return "Start with / for a page on this site (such as /about) or https:// for another site.";
+}
+
+// Pages you can choose for a menu or footer link: the ones with an address.
+export function pageLinkChoices(pages: { title: string; slug: string }[]): SiteLink[] {
+  return pages.filter((p) => p.slug).map((p) => ({ label: p.title, href: `/${p.slug}` }));
+}
+
 export function getPath(data: Record<string, unknown>, name: string): unknown {
   return name.split(".").reduce<unknown>((v, k) => (v && typeof v === "object" ? (v as Record<string, unknown>)[k] : undefined), data);
 }

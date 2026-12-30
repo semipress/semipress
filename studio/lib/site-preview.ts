@@ -4,7 +4,7 @@
 // it shows (data-field), so the focused field can be highlighted.
 // Browser-safe and pure, so it can be tested.
 import { assetUrl } from "./asset-url";
-import { getPath, type SiteLink } from "./site-form";
+import { getPath, isExternalLink, type SiteLink } from "./site-form";
 
 const esc = (value: unknown) =>
   String(value ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
@@ -55,7 +55,7 @@ export function sitePreviewHtml(data: Record<string, unknown>, creatorBioHtml: s
     `<div class="mt-3"><span class="block h-px w-full bg-muted/20"></span>`,
     `<nav class="flex flex-wrap justify-center gap-6 py-2 text-sm font-semibold">`,
     `<span data-field="home_label">${esc(home)}</span>`,
-    nav.length ? `<span data-field="nav" class="flex gap-6">${nav.map((l) => `<span>${esc(l.label)}</span>`).join("")}</span>` : "",
+    nav.length ? `<span data-field="nav" class="flex gap-6">${nav.map((l) => `<span>${esc(l.label)}${isExternalLink(l.href ?? "") ? " ↗" : ""}</span>`).join("")}</span>` : "",
     `</nav><span class="block h-px w-full bg-muted/20"></span></div></header>`,
     `<main class="mx-auto max-w-[720px] px-4 py-6">`,
     `<div class="mx-auto max-w-2xl px-4 py-4 text-center">`,
@@ -76,7 +76,7 @@ export function sitePreviewHtml(data: Record<string, unknown>, creatorBioHtml: s
     copyright || footerLinks.length
       ? `<footer class="mt-6 border-t border-muted/20 px-4 py-6 text-center text-sm text-muted">` +
         (footerLinks.length
-          ? `<nav data-field="footer.links" class="flex flex-wrap justify-center gap-x-6 gap-y-2">${footerLinks.map((l) => `<span>${esc(l.label)}</span>`).join("")}</nav>`
+          ? `<nav data-field="footer.links" class="flex flex-wrap justify-center gap-x-6 gap-y-2">${footerLinks.map((l) => `<span>${esc(l.label)}${isExternalLink(l.href ?? "") ? " ↗" : ""}</span>`).join("")}</nav>`
           : "") +
         (copyright ? `<p data-field="footer.copyright" class="${footerLinks.length ? "mt-4" : ""}">© ${year} ${esc(copyright)}</p>` : "") +
         `</footer>`

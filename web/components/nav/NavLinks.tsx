@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import type { NavItem } from "@/lib/site";
+import { linkAttrs } from "@/lib/links";
 
 export function NavLinks({ items }: { items: NavItem[] }) {
   const pathname = usePathname();
@@ -14,6 +15,7 @@ export function NavLinks({ items }: { items: NavItem[] }) {
           <a
             key={item.href}
             href={item.href}
+            {...linkAttrs(item.href)}
             aria-current={isActive ? "page" : undefined}
             className="relative hover:text-accent"
           >
