@@ -15,7 +15,7 @@ same as the one in the repo's README. The logo mark is `public/favicon.svg`, use
 the menu, the docs and the browser tab. The Studio pictures in `public/shots/` show a made-up
 publication, never a real one. The paid call is booked and paid for on Cal.com,
 where its lengths and prices are set; the link is at the top of `src/pages/help.astro`. The form on that page is collected
-by Netlify Forms: turn on form detection for the site there, and an email notification for new entries.
+by Netlify Forms (form detection is on for the project; new entries are listed under Forms there).
 It can only be tested on the deployed site.
 
 ```bash
@@ -28,5 +28,19 @@ npm test
 
 Unlisted until launch: every page says `noindex`. Remove that line in `astro.config.mjs` (and the
 one in `src/layouts/Marketing.astro`, which covers the landing page, Setup and Help) when the
-site goes public. Deploy on Netlify with the base
-directory set to `site` (see `netlify.toml`).
+site goes public.
+
+## Putting it online
+
+The site is the Netlify project `semipress` (https://semipress.netlify.app). It is uploaded from a
+computer, not connected to GitHub, so pushing to `main` does not update it. That is on purpose: on
+Netlify's free plan each live deploy uses 15 of the 300 monthly credits, and the site pauses when they
+run out. From this folder:
+
+```bash
+npx netlify-cli login                    # once per computer
+npx netlify-cli link --name semipress    # once per copy of the repo
+npm test
+npx netlify-cli deploy                   # a draft at its own address, no credits
+npx netlify-cli deploy --prod            # the live site
+```

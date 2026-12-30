@@ -121,10 +121,10 @@ The real-account tests that gate these are scripted in [`testing/real-account-te
 - [ ] The landing page links to Semitechnicals running on Semipress, so visitors
       can see it in action. Required before launch. semitechnicals.com is still
       on Substack (checked 2026-12-30), so the move and domain switch come first.
-- [ ] Help page (`site/src/pages/help.astro`): decide the refund terms, turn on form detection and email notifications in Netlify, then send a test entry.
+- [ ] Help page (`site/src/pages/help.astro`): decide the refund terms and turn on email notifications for new entries in Netlify. Form detection is on, and a test entry arrived on 2026-12-30.
 - [x] Screenshots of writing and publishing a post (2026-12-23, in the README, from the real Studio on a throwaway database and the made-up Quiet Desk publication). A short screen recording of the same walk-through exists as a file on Arpit's Mac (`~/Movies/semipress-demo/`), not yet hosted or reviewed
 
 ## Domain
 
 - [x] Domain registered (semipress.ink; semipress.org redirects to it)
-- [ ] Landing page: rebuilt 2026-12-29 in `site/` with a second page, Setup (`/setup/`, first called How it works), from the agreed artboards (eight steps become four, your work lives with you, the stack, collapsible questions). "Set it up with Claude" opens the step-by-step guide, whose prompt a test keeps in step with the README. Unlisted with `noindex`; the Semitechnicals "See it live" section and a hosted-help price are left out until decided. Still to do: deploy with the docs site, and recheck the Substack API line and the hosts' prices just before launch
+- [ ] Landing page: rebuilt 2026-12-29 in `site/` with a second page, Setup (`/setup/`, first called How it works), from the agreed artboards (eight steps become four, your work lives with you, the stack, collapsible questions). "Set it up with Claude" opens the step-by-step guide, whose prompt a test keeps in step with the README. Unlisted with `noindex`; the Semitechnicals "See it live" section and a hosted-help price are left out until decided. Deployed with the docs site on 2026-12-30 at https://semipress.netlify.app (how: `site/README.md`). Still to do: point semipress.ink at it, remove `noindex` at launch, and recheck the Substack API line and the hosts' prices just before launch
