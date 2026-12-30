@@ -16,6 +16,7 @@ Posts, pages and series follow the same rules.
 - **Removing.** An item with no file is deleted from the site on the next update, along with its redirects. A deleted post's diagrams stay in storage. Series are removed last, after posts. A series whose file is gone but that posts still use stops the publish and names the posts. If your content folder has no posts, pages or series at all but the site has some, publishing stops instead, because it's probably the wrong folder.
 - **Dry runs and new series.** A dry run writes nothing, so a series that is new or renamed in the same publish isn't in the database yet. Posts naming it are still accepted, because its file is in your folder.
 - **Renaming by hand.** If you change a slug and move the file outside the Studio without adding the old slug to `previous_slugs`, Semipress can't link them. It publishes a new item and removes the old one, with no redirect.
+- **Folder and address drifting apart.** A post's address comes from the `slug` in its file, not from its folder name, so after a hand edit (or a copied folder) the folder can say one thing and the address another. Nothing breaks, but publishing warns, naming both, and suggests renaming the folder to match. The Studio's **Rename folder** button does that.
 
 ## Links to a previous site
 

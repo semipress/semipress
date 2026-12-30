@@ -72,13 +72,6 @@ get lost. What must happen before the public launch is in
   `site.yml`, guest posts included (the Site tab's Author hint says so). The
   post frontmatter `author` is parsed but not persisted. Add a
   real per-post `author` column + sync it once guest posts are a real need.
-- **Folder/slug mismatch warning.** Posts stay at `posts/<folder>/post.md`
-  (the folder holds per-post promo material and video assets). Name the
-  folder after the slug; the URL comes from frontmatter, so the two can
-  drift. Make `semi publish` print a warning (never block) when the folder
-  name differs from the slug, in both plain and `--json` output. `semi publish`
-  already has a warnings list (`PublishWarning`, shown in both outputs), so this
-  is one more warning; the check itself isn't written.
 - **Books, and other pre-built content types.** Series stays as it is. The
   direction is pre-built types, not author-defined ones: the primary audience
   doesn't need to define types, and a developer who wants one can self-host

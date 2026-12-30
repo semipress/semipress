@@ -84,3 +84,22 @@ test("a reserved slug error names the content-folder file, relative to the folde
     await closeSql();
   }
 });
+
+test("a post whose folder differs from its slug gets a warning, and one that matches doesn't", { skip: !RUN_DB_TESTS }, async () => {
+  const dir = await makeContentDir();
+  try {
+    const clean = await publishContent(dir, { dryRun: true });
+    assert.equal(clean.warnings.filter((w) => /folder is named/.test(w.message)).length, 0);
+
+    const slug = clean.posts[0].slug;
+    await fs.rename(path.join(dir, "posts", slug), path.join(dir, "posts", "some-other-name"));
+    const result = await publishContent(dir, { dryRun: true });
+    const warning = result.warnings.find((w) => /folder is named/.test(w.message));
+    assert.ok(warning, "expected a folder/slug warning");
+    assert.equal(warning.source, path.join("posts", "some-other-name", "post.md"));
+    assert.match(warning.message, new RegExp(`/p/${slug}`));
+  } finally {
+    await fs.rm(dir, { recursive: true, force: true });
+    await closeSql();
+  }
+});

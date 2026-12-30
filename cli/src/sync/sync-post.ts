@@ -2,6 +2,7 @@
 import { checkAudience } from "./audience.js";
 import fs from "node:fs/promises";
 import path from "node:path";
+import { folderSlugWarning } from "./folder-slug.js";
 import { parseFrontmatter } from "../content/frontmatter.js";
 import { parseBody } from "../content/parse-markdown.js";
 import { renderHtml } from "../content/render-html.js";
@@ -96,6 +97,8 @@ export async function syncPost(
   // folder: the post itself plus each diagram it references. The Studio
   // commits exactly these files after a publish.
   const sourcePath = path.relative(contentDir, filePath);
+  const mismatch = folderSlugWarning(sourcePath, slug);
+  if (mismatch) opts.warn?.(mismatch, sourcePath);
   // Images stored next to the post are checked now (a dry run reports a missing
   // or oversized one) and uploaded further down, on a real publish only.
   const imageRefs = collectLocalImages(tree);
