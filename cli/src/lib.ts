@@ -12,6 +12,7 @@ export { getWatermark, isSiteUrl, parseSiteYml, resolveSiteImages } from "./sync
 export { validatePage } from "./sync/sync-page.js";
 export { validateSeries } from "./sync/sync-series.js";
 export { RESERVED_SLUGS, assertValidSlug, type SyncAction } from "./sync/shared.js";
+export { folderSlugWarning } from "./sync/folder-slug.js";
 export { publishContent, summarize, type PublishItem, type PublishWarning, type PublishKind, type PublishResult, type PublishSummary } from "./publish.js";
 export { classifyError, type ErrorType } from "./errors.js";
 export {

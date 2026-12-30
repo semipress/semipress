@@ -3,7 +3,7 @@
 // whose file is later deleted shows as would-remove, like the real publisher.
 import fs from "node:fs/promises";
 import path from "node:path";
-import { parseFrontmatter, summarize, walkContent, type PublishItem } from "@semipress/cli/lib";
+import { folderSlugWarning, parseFrontmatter, summarize, walkContent, type PublishItem, type PublishWarning } from "@semipress/cli/lib";
 import type { Publisher } from "./publish-flow";
 
 // source path -> slug. Kept on globalThis: the dev server can load this
@@ -14,11 +14,14 @@ const published = (store.__semipressFakePublished ??= new Map<string, string>())
 export const fakePublish: Publisher = async (contentDir, { dryRun, onItem }) => {
   const { posts } = await walkContent(contentDir);
   const items: PublishItem[] = [];
+  const warnings: PublishWarning[] = [];
   const seen = new Set<string>();
   for (const file of posts) {
     const source = path.relative(contentDir, file);
     const { data } = parseFrontmatter(await fs.readFile(file, "utf8"));
     const slug = String(data.slug ?? path.basename(path.dirname(file)));
+    const mismatch = folderSlugWarning(source, slug);
+    if (mismatch) warnings.push({ message: mismatch, source });
     const previous = Array.isArray(data.previous_slugs) ? data.previous_slugs.map(String) : [];
     // Matched by file, then by slug, then by previous_slugs, as the real publisher does.
     const matched = published.has(source)
@@ -39,5 +42,5 @@ export const fakePublish: Publisher = async (contentDir, { dryRun, onItem }) => 
     if (!dryRun) published.delete(source);
   }
   if (!dryRun) for (const item of items) onItem?.("post", item);
-  return { series: [], site: [], extensions: [], posts: items, pages: [], warnings: [], summary: summarize(items) };
+  return { series: [], site: [], extensions: [], posts: items, pages: [], warnings, summary: summarize(items) };
 };

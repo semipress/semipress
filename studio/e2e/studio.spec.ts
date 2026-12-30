@@ -683,3 +683,23 @@ test("a page has a View on site link in the list and in its editor, to /<slug>",
     await fs.rm(pageFile, { force: true });
   }
 });
+
+test("Update site shows a heads-up when a post's folder differs from its slug", async ({ page }) => {
+  const dir = path.join(CONTENT_DIR, "posts", "mismatched-folder");
+  try {
+    await fs.mkdir(dir, { recursive: true });
+    await fs.writeFile(path.join(dir, "post.md"), "---\ntitle: Mismatch\nslug: mismatched-slug\nstatus: draft\n---\n\nBody.\n");
+    await signIn(page);
+    await page.goto("/");
+    await page.getByRole("button", { name: "Update site", exact: true }).click();
+    const dialog = page.getByRole("dialog", { name: "Update site" });
+    const heads = dialog.getByRole("region", { name: "Worth a look" });
+    await expect(heads).toBeVisible({ timeout: 30_000 });
+    await expect(heads).toContainText("posts/mismatched-folder/post.md");
+    await expect(heads).toContainText('the folder is named "mismatched-folder"');
+    await expect(heads).toContainText("/p/mismatched-slug");
+    await dialog.getByRole("button", { name: "Cancel" }).click();
+  } finally {
+    await fs.rm(dir, { recursive: true, force: true });
+  }
+});

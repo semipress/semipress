@@ -6,7 +6,8 @@ import { api, type ApiError } from "@/lib/client";
 import { Tooltip } from "@/components/Tooltip";
 
 type Item = { slug: string; action: string; sources: string[]; previousSlug?: string };
-type Result = { series: Item[]; site: Item[]; posts: Item[]; pages: Item[]; summary: { synced: number; unchanged: number; wouldSync: number; removed: number; wouldRemove: number } };
+type Warning = { message: string; source?: string };
+type Result = { series: Item[]; site: Item[]; posts: Item[]; pages: Item[]; warnings?: Warning[]; summary: { synced: number; unchanged: number; wouldSync: number; removed: number; wouldRemove: number } };
 type Commit = { status: "committed"; sha: string; files: string[] } | { status: "nothing-to-commit" } | { status: "not-a-repo" } | { status: "failed"; message: string };
 type State =
   | { step: "closed" }
@@ -55,6 +56,26 @@ function ItemList({ result, action, tone = "neutral" }: { result: Result; action
         </li>
       ))}
     </ul>
+  );
+}
+
+// What `semi publish` prints as "Warning: ...": worth a look, never a reason to stop.
+function Warnings({ warnings }: { warnings: Warning[] | undefined }) {
+  if (!warnings?.length) return null;
+  return (
+    <section aria-label="Worth a look" className="rounded-lg border border-amber-200/80 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+      <h3 className="font-semibold">Worth a look</h3>
+      <p className="mt-0.5 text-xs text-amber-900/80">These don&apos;t stop the update.</p>
+      <ul className="mt-2 list-disc space-y-1.5 pl-5">
+        {warnings.map((w, i) => (
+          <li key={i} className="leading-relaxed">
+            {w.source && <span className="font-mono text-xs">{w.source}</span>}
+            {w.source ? ": " : ""}
+            {w.message}
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 
@@ -166,6 +187,7 @@ export function PublishButton({ beforePublish }: { beforePublish?: () => Promise
               </div>
             )}
             {state.step === "checking" && <p className="text-sm text-muted">Checking what changed…</p>}
+            {state.step === "review" && <Warnings warnings={state.result.warnings} />}
             {state.step === "review" && state.stale && (
               <p className="rounded-lg bg-amber-50 px-4 py-2 text-sm text-amber-900">Files changed since the last check, so here is the updated list.</p>
             )}
@@ -201,6 +223,7 @@ export function PublishButton({ beforePublish }: { beforePublish?: () => Promise
                     <ItemList result={state.result} action="removed" tone="remove" />
                   </Section>
                 )}
+                <Warnings warnings={state.result.warnings} />
                 <div className="space-y-1 rounded-lg bg-ink/[0.04] p-4 text-sm">
                   <p>{commitText(state.commit)}</p>
                   <p className="text-xs text-muted">The live site picks up these changes within about 5 minutes.</p>
