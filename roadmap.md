@@ -2,7 +2,8 @@
 
 Deferred items and future improvements surfaced while designing/building
 each phase. Not required for the current ship — tracked here so they don't
-get lost.
+get lost. What must happen before the public launch is in
+`docs/launch-checklist.md`. Last checked against the code on 2026-12-30.
 
 ## Rendering
 
@@ -45,18 +46,22 @@ get lost.
 
 ## Dependencies
 
-- **`npm audit`: two moderate findings left (`@tailwindcss/typography`,
-  `postcss-selector-parser`).** Reduced from seven on 2026-12-11. A root
-  `overrides` entry in `package.json` pins the `postcss` inside Next to
-  `^8.5.34`, which removed the high-severity finding (drop the override once
-  Next ships a fixed `postcss`), and upgrading `node-html-parser` to 9 removed
-  the `css-what` findings. What remains: `@tailwindcss/typography` (latest,
-  0.5.20) pins `postcss-selector-parser` 6.0.10, the patched versions are 7.x,
-  and npm wouldn't apply an override for it (the package went missing and the
-  build broke, so the override was dropped). Both are build-time tooling that
-  only reads this repo's own CSS, never user-supplied content, and npm's
-  suggested fix is a downgrade. Revisit when typography updates its
-  dependency.
+- **`npm audit`: eight findings (four high, four moderate), checked 2026-12-30.**
+  None is fixed by `npm audit fix`; npm's suggested fixes are major version
+  changes or downgrades. They fall in two groups:
+  - **HTML parsing in the importer and the Studio tests** (`linkedom`,
+    `node-html-parser`, through `css-select`, `css-what`, `domutils` and
+    `htmlparser2`): deeply nested documents overflow the call stack. `semi
+    import` parses pages from the internet, so a crafted page can crash an
+    import. Nothing worse is reported, but update these when a patched version
+    is out, and consider a depth limit or running the parse in a try/catch that
+    reports "this page can't be read".
+  - **`@tailwindcss/typography`** (through `postcss-selector-parser`):
+    build-time tooling that only reads this repo's own CSS. A root `overrides`
+    entry in `package.json` pins the `postcss` inside Next to `^8.5.34` (drop it
+    once Next ships a fixed one). An override for `postcss-selector-parser`
+    broke the build, so it was dropped; revisit when typography updates.
+  - Re-run `npm audit` before the 0.1.0 tag.
 
 ## Content model
 
@@ -71,8 +76,9 @@ get lost.
   (the folder holds per-post promo material and video assets). Name the
   folder after the slug; the URL comes from frontmatter, so the two can
   drift. Make `semi publish` print a warning (never block) when the folder
-  name differs from the slug, in both plain and `--json` output. There is no
-  warnings channel in the CLI yet, so this needs one.
+  name differs from the slug, in both plain and `--json` output. `semi publish`
+  already has a warnings list (`PublishWarning`, shown in both outputs), so this
+  is one more warning; the check itself isn't written.
 - **Books, and other pre-built content types.** Series stays as it is. The
   direction is pre-built types, not author-defined ones: the primary audience
   doesn't need to define types, and a developer who wants one can self-host
@@ -97,21 +103,21 @@ get lost.
 
 ## Hosting
 
-The site runs on Vercel through a guided skill. `deploy/` also covers Cloudflare Workers
-and any host that runs Node (tested by hand on Railway), with one build setting,
+Three hosts are guided through the `semipress-deploy` skill: Netlify, Railway and
+Vercel. The skill asks two questions (does the site earn money; is a card
+acceptable) to pick one, and has a file per host. Each was run end to end on a real
+account on 2026-12-29, and the shared live-site check passed on all three; no writer
+other than the author has run it yet. `deploy/` also covers Cloudflare Workers and any
+host that runs Node (tested by hand on Railway), with one build setting,
 `SEMIPRESS_OUTPUT=standalone`. Left to do:
 
-- **Guided skills** for Netlify and Railway are written, and `semipress-deploy` asks two
-  questions (does the site earn money; is a card acceptable) to pick a host. They were
-  written from hand tests and have not been run by a writer; that run comes next. Decided:
-  Netlify, not Cloudflare, is the guided free host; Cloudflare stays documented for
-  technical writers. Each guided host is something to keep working, so keep the list
-  to three or four (Vercel, Netlify, Railway).
+- **Netlify, not Cloudflare, is the guided free host**; Cloudflare stays documented
+  for technical writers. Each guided host is something to keep working, so keep
+  the list to three or four (Vercel, Netlify, Railway).
 - **Netlify** works with no change to the code (`netlify.toml` in the repository; see
-  `deploy/netlify/`), tested through its command line. Not tested: builds on Netlify's own
-  servers from GitHub, a custom domain. Its free plan pauses
-  every project when the monthly credits run out, and its server region can't be changed
-  on the free plan.
+  `deploy/netlify/`). The guided route deploys from the writer's computer. Not tested:
+  builds on Netlify's own servers from GitHub. Its free plan pauses every project when
+  the monthly credits run out, and its server region can't be changed on the free plan.
 - **Cloudflare on the free plan** is loose, not guaranteed: long posts (about 400 KB) failed
   some of the time in a burst test even with the cache. The table of contents and reading
   time cost about 10 to 15 percent of a page build (measured: 2.4 ms for a normal post), so
@@ -120,7 +126,9 @@ and any host that runs Node (tested by hand on Railway), with one build setting,
 - **Node hosts keep the published-page cache in the server itself**, so it is lost on
   redeploy and not shared between copies; run one copy, or add a shared cache if a site needs
   more.
-- **A custom domain and cutover** are not guided on any host yet.
+- **A custom domain and cutover** are guided by the `semipress-domain` skill (written
+  2026-12-19) but have not been run on a real domain; that run is on the launch
+  checklist.
 - **A "Deploy to Netlify" button (idea, not offered in 0.1.0; decided 2026-12-29).** It would copy the Semipress
   software into the writer's own GitHub account and build it on Netlify's servers. Left out because it doesn't
   deploy the writer's own setup, leaves a second copy of the software that `semi update` doesn't reach, adds a
@@ -163,9 +171,9 @@ code grows.
 Today the agent runs the `semi` CLI through Bash, guided by the skills. That
 works in Claude Code and is the supported path. An MCP server would matter
 when a writer works in a client with no shell (the Claude desktop app,
-claude.ai chat). Nothing is built, and the extensions platform has no MCP
-seam yet (its surfaces are CLI sync and directives, site routes, widgets and
-the Studio panel).
+claude.ai chat). Nothing is built. The extensions platform has only the types
+for an MCP seam (the optional `tools` entry, below); its working surfaces are
+CLI sync and directives, site routes, widgets and the Studio panel.
 
 Proposed shape (a recommendation, not decided):
 - `semi mcp`: a local stdio server inside the CLI that calls the CLI's own
@@ -250,10 +258,13 @@ the migration state anyway.
   which Substack doesn't support for individual paths.
 - **Privacy Policy and Terms of Service.** Each publication needs its own,
   as ordinary pages (`pages/privacy.md`, `pages/terms.md`) linked from the
-  footer. They must match what the site does: today no accounts, no
-  analytics, and newsletter signup handled by Substack (or another provider).
-  Update them before shipping accounts, comments, or analytics. Consider
-  shipping starter templates.
+  footer. `semi init` writes starter templates and site preparation walks the
+  writer through them; publishing warns about a leftover `[FILL IN: ...]` blank
+  or "Template: read it..." line. They must match what the site does: today no
+  accounts, newsletter signup handled by the writer's provider, and visit
+  counting only if the writer turns on `analytics` (the template has a
+  "Counting visits" section to fill in or delete). Update them before shipping
+  accounts or comments, or if analytics is switched on later.
 
 ## Reader analytics (follow-ups)
 - **Done:** `analytics` in `site.yml` loads a cookieless tool's script (Plausible, Umami, Fathom, Simple Analytics or Cloudflare Web Analytics) on the live site. Semipress counts nothing itself.
@@ -267,8 +278,9 @@ Built: homepage, `/p/<slug>`, `/series/<slug>`, generic `/<slug>` pages,
 navbar, subscribe box, per-page titles, link previews, canonical addresses,
 `/feed` (RSS), `/p/<slug>.md` and `/llms.txt` (2026-12-09). Still to build:
 `/topics/<slug>`, `/links`, `/testimonials`, `/go/<id>` sponsor redirect,
-custom domain, a `.md` version of pages, and `llms-full.txt` if agents ask for
-it. (sitemap.xml and robots.txt shipped 2026-12-08.)
+a `.md` version of pages, and `llms-full.txt` if agents ask for it.
+(sitemap.xml and robots.txt shipped 2026-12-08; the writer's own `redirects`
+list, the previous-site fallback and reader analytics have shipped since.)
 
 - **A visible "Updated" date, and an author-set one.** Posts tell search
   engines their last-modified time (`updated_at`, structured data), but any
@@ -290,7 +302,7 @@ it. (sitemap.xml and robots.txt shipped 2026-12-08.)
   `docs/guide/publishing-and-addresses.md`, *Status and publish date*), and the Studio hides Scheduled.
 
 - **Richer footer.** Today it is a copyright line plus a row of links from
-  `site.yml`. Later: social links, an RSS link to `/feed`, and a
+  `site.yml` (a link to another site opens in a new tab). Later: social links, an RSS link to `/feed`, and a
   newsletter blurb if wanted.
 - **Navbar right-hand slot.** Reserved but empty (desktop only) — becomes
   the auth/user-settings area in Phase 5.
@@ -307,21 +319,24 @@ it. (sitemap.xml and robots.txt shipped 2026-12-08.)
   index.
 - **Dates use the server's timezone** (`PostListItem`, `PostHeader`).
   Pin an explicit timezone so a post's date can't shift by region.
-- **Open Graph / social images** and a proper multi-size favicon set (only a
-  single `images.favicon` is supported).
+- **A proper multi-size favicon set** (only a single `images.favicon` is
+  supported). Link-preview images shipped as `images.social`.
 - **Old site-asset cleanup.** Each changed logo/icon/favicon uploads a new
   hash-named file to the `site-assets` bucket; old ones are never deleted.
-- **Tests depend on the live publication.** `web/test/` and `web/e2e/` assert
-  against one publication's real content (its title, post slugs, subscribe URL,
-  author bio) in the production database, so they can't run for anyone else.
-  Move them onto fixture content seeded into a throwaway project.
 
 ## Studio (Phase 4)
 
 Built: slice 1 (post list, post editor, Suggest metadata, publish, commit and
-push), the theme, slice 2 (pages, series, site settings with a live preview)
+push), the theme, slice 2 (pages, series, site settings with a live preview),
 Copy for the newsletter, renaming and removing posts, pages and series (one
-`redirect` table), and Make diagram; see `docs/specs/`. Still to do:
+`redirect` table), Make diagram, menu and footer links to pages or other sites
+with a page picker, and a warning before leaving any editor with unsaved edits;
+see `docs/specs/`. Still to do:
+
+- **The unsaved-edits warning doesn't cover the browser's Back button** inside
+  the Studio. Closing or reloading the tab and every link in the Studio are
+  covered (2026-12-30). Catching Back needs a history entry that the guard can
+  intercept.
 
 - **Diagram follow-ups.** Make diagram is built
   (`docs/specs/2026-12-08-make-diagram-design.md`). Still to do: a publish-time
