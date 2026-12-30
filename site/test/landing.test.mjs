@@ -80,6 +80,10 @@ test("the homepage and the Help page link to Semitechnicals, the publication tha
   }
 });
 
+test("the decorative cards in the hero never block the link below them", () => {
+  assert.match(read("../src/styles/marketing.css"), /\.ghosts \{[^}]*pointer-events: none/);
+});
+
 test("the logo is in the menu and the same mark is the browser tab icon, in the pages and the docs", () => {
   assert.ok(existsSync(new URL("../public/favicon.svg", import.meta.url)));
   assert.match(layout, /<a class="brand" href="\/"><img src="\/favicon.svg" alt="" width="\d+" height="\d+" \/>Semipress<\/a>/);
