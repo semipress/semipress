@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { fromFile, getPath, imageChoices, isExternalLink, linkAddressHint, normalizeSite, pageLinkChoices, setPath, postAddress, SITE_SECTIONS, siteAddress, siteChanges } from "../lib/site-form.ts";
+import { fromFile, getPath, imageChoices, isExternalLink, linkAddressHint, normalizeSite, pageLinkChoices, setPath, pageAddress, postAddress, SITE_SECTIONS, siteAddress, siteChanges } from "../lib/site-form.ts";
 
 const DATA = { site_title: "T", hero: { headline: "H", subheadline: "S" }, nav: [{ label: "About", href: "/about" }], creator_bio: "Hi" };
 
@@ -86,4 +86,10 @@ test("postAddress builds the live address of a post, or nothing without an addre
   assert.equal(postAddress(null, "hello-world"), null);
   assert.equal(postAddress(undefined, "hello-world"), null);
   for (const bad of ["", "Hello", "a/b", "a b", "../x", "-a"]) assert.equal(postAddress("https://example.com", bad), null, bad);
+});
+
+test("pageAddress builds the live address of a page, or nothing without an address or a usable slug", () => {
+  assert.equal(pageAddress("https://example.com", "about"), "https://example.com/about");
+  assert.equal(pageAddress(null, "about"), null);
+  for (const bad of ["", "About", "a/b", "../x"]) assert.equal(pageAddress("https://example.com", bad), null, bad);
 });

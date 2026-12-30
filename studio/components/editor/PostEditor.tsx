@@ -24,7 +24,7 @@ import { countWords } from "@/lib/word-count";
 import { useSaveShortcut, useSaveShortcutLabel } from "@/components/useSaveShortcut";
 import { useUnsavedGuard } from "@/components/useFileEditor";
 import { useSiteAddress } from "@/components/useSiteAddress";
-import { postAddress } from "@/lib/site-form";
+import { pageAddress, postAddress } from "@/lib/site-form";
 import { BANNER_BUTTON } from "@/lib/ui";
 import { Loading } from "@/components/Loading";
 
@@ -264,9 +264,14 @@ export function PostEditor({
         </span>
         {/* Pushes the actions to the right. */}
         <span className="ml-auto" />
-        {isPost && loaded.data.status === "published" && postAddress(siteAddress, savedSlug) && (
-          <Tooltip text="Opens this post on your live site. A new or changed post appears there after Update site, within about 5 minutes.">
-            <a href={postAddress(siteAddress, savedSlug)!} target="_blank" rel="noopener noreferrer" className={TOOL_BUTTON}>
+        {(isPost ? loaded.data.status === "published" && postAddress(siteAddress, savedSlug) : pageAddress(siteAddress, savedSlug)) && (
+          <Tooltip text={`Opens this ${kind} on your live site. A new or changed ${kind} appears there after Update site, within about 5 minutes.`}>
+            <a
+              href={(isPost ? postAddress(siteAddress, savedSlug) : pageAddress(siteAddress, savedSlug))!}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={TOOL_BUTTON}
+            >
               View on site ↗
             </a>
           </Tooltip>

@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import { api } from "@/lib/client";
 import type { PageSummary } from "@/lib/pages";
 import { CreateDialog } from "@/components/CreateDialog";
+import { useSiteAddress } from "@/components/useSiteAddress";
+import { pageAddress } from "@/lib/site-form";
 import { ListHeader, ListRow, ListState, NEW_BUTTON } from "@/components/ListParts";
 
 const LINK_PLACES = [
@@ -16,6 +18,7 @@ export function PageList() {
   const [pages, setPages] = useState<PageSummary[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [creating, setCreating] = useState(false);
+  const siteAddress = useSiteAddress();
   const [link, setLink] = useState<(typeof LINK_PLACES)[number]["value"]>("footer");
 
   useEffect(() => {
@@ -55,6 +58,19 @@ export function PageList() {
               details={p.description && <span>{p.description}</span>}
               hover={p.slug ? `/${p.slug}` : undefined}
               error={p.error}
+              action={
+                pageAddress(siteAddress, p.slug) ? (
+                  <a
+                    href={pageAddress(siteAddress, p.slug)!}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title="Opens this page on your live site. A new or changed page appears there after Update site, within about 5 minutes."
+                    className="text-accent hover:underline"
+                  >
+                    View on site ↗
+                  </a>
+                ) : null
+              }
             />
           ))}
         </ul>

@@ -642,8 +642,15 @@ test("a published post has a View on site link to its address; a draft doesn't",
     await expect(page.getByRole("link", { name: /^View site/ })).toHaveAttribute("href", "https://example.test", { timeout: 30_000 });
     await expect(page.getByRole("link", { name: "View on site ↗" })).toHaveCount(0);
 
+    // The post list: no link on a draft either.
+    await page.goto("/");
+    await expect(page.getByRole("link", { name: /^View site/ })).toHaveAttribute("href", "https://example.test", { timeout: 30_000 });
+    await expect(page.getByRole("link", { name: "View on site ↗" })).toHaveCount(0);
+
     // Published: the link goes to /p/<slug>.
     await fs.writeFile(POST, originalPost.replace("status: draft", "status: published"));
+    await page.goto("/");
+    await expect(page.getByRole("link", { name: "View on site ↗" })).toHaveAttribute("href", "https://example.test/p/hello-world", { timeout: 15_000 });
     await page.goto("/posts/hello-world");
     const link = page.getByRole("link", { name: "View on site ↗" });
     await expect(link).toHaveAttribute("href", "https://example.test/p/hello-world", { timeout: 15_000 });
@@ -651,5 +658,28 @@ test("a published post has a View on site link to its address; a draft doesn't",
   } finally {
     await fs.writeFile(siteFile, originalSite);
     await fs.writeFile(POST, originalPost);
+  }
+});
+
+test("a page has a View on site link in the list and in its editor, to /<slug>", async ({ page }) => {
+  const siteFile = path.join(CONTENT_DIR, "site.yml");
+  const pageFile = path.join(CONTENT_DIR, "pages", "view-test.md");
+  const originalSite = await fs.readFile(siteFile, "utf8");
+  try {
+    await fs.writeFile(siteFile, `${originalSite.replace(/^site_url:.*\n?/m, "").trimEnd()}\nsite_url: https://example.test/\n`);
+    await fs.mkdir(path.dirname(pageFile), { recursive: true });
+    await fs.writeFile(pageFile, "---\ntitle: View test\nslug: view-test\n---\n\nHello.\n");
+    await signIn(page);
+
+    await page.goto("/pages");
+    await expect(page.getByRole("link", { name: "View on site ↗" })).toHaveAttribute("href", "https://example.test/view-test", { timeout: 30_000 });
+
+    await page.goto("/pages/view-test");
+    const link = page.getByRole("link", { name: "View on site ↗" });
+    await expect(link).toHaveAttribute("href", "https://example.test/view-test", { timeout: 15_000 });
+    await expect(link).toHaveAttribute("target", "_blank");
+  } finally {
+    await fs.writeFile(siteFile, originalSite);
+    await fs.rm(pageFile, { force: true });
   }
 });

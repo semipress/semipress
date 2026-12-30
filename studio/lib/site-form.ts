@@ -42,6 +42,13 @@ export function postAddress(address: string | null | undefined, slug: string): s
   return address && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug) ? `${address}/p/${slug}` : null;
 }
 
+// The address of a page on the live site (/<slug>), or null without a site
+// address or a usable slug. Pages have no draft status: one goes live at the
+// next Update site.
+export function pageAddress(address: string | null | undefined, slug: string): string | null {
+  return address && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug) ? `${address}/${slug}` : null;
+}
+
 // A menu or footer link goes to another site (opens in a new tab on the site).
 export const isExternalLink = (href: string) => /^(https?:)?\/\//i.test(href.trim());
 

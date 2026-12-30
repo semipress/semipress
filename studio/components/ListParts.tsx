@@ -29,7 +29,9 @@ export function ListGroupHeading({ id, label, count }: { id: string; label: stri
 
 // One item: its title in the publication's heading font, a line of details
 // under it, something on the right (when it was edited, how many posts), and
-// a detail that shows on hover (its address).
+// a detail that shows on hover (its address). `action` is a link or button
+// beside the row (not inside it, since a link can't hold a link): pass null
+// for a row with none, so every row keeps the same layout.
 export function ListRow({
   href,
   title,
@@ -37,6 +39,7 @@ export function ListRow({
   details,
   hover,
   aside,
+  action,
   error,
 }: {
   href: string;
@@ -45,13 +48,14 @@ export function ListRow({
   details?: ReactNode;
   hover?: string;
   aside?: ReactNode;
+  action?: ReactNode;
   error?: string;
 }) {
   return (
-    <li>
+    <li className="group/row -mx-3 flex items-center">
       <Link
         href={href}
-        className="group -mx-3 flex items-baseline justify-between gap-6 rounded-lg px-3 py-3.5 transition-colors hover:bg-ink/[0.035]"
+        className="group flex min-w-0 flex-1 items-baseline justify-between gap-6 rounded-lg px-3 py-3.5 transition-colors hover:bg-ink/[0.035]"
       >
         <div className="min-w-0">
           <div className="font-serif text-[19px] font-semibold leading-snug text-ink">
@@ -72,6 +76,10 @@ export function ListRow({
         </div>
         {aside && <div className="shrink-0 text-[13px] text-muted">{aside}</div>}
       </Link>
+      {action !== undefined && (
+        // Shown on hover or keyboard focus, so the list stays quiet.
+        <div className="w-28 shrink-0 pl-2 text-right text-[13px] opacity-0 transition-opacity focus-within:opacity-100 group-hover/row:opacity-100">{action}</div>
+      )}
     </li>
   );
 }

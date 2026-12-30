@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import { api } from "@/lib/client";
 import { relativeTime } from "@/lib/relative-time";
 import { NewPostDialog } from "./NewPostDialog";
+import { useSiteAddress } from "./useSiteAddress";
+import { postAddress } from "@/lib/site-form";
 import { ListGroupHeading, ListHeader, ListRow, ListState, NEW_BUTTON } from "./ListParts";
 
 type PostSummary = {
@@ -30,7 +32,8 @@ const GROUPS = [
 
 const groupOf = (status: string) => (GROUPS.some((g) => g.status === status) ? status : "draft");
 
-function PostRow({ post, partsInSeries }: { post: PostSummary; partsInSeries: number }) {
+function PostRow({ post, partsInSeries, siteAddress }: { post: PostSummary; partsInSeries: number; siteAddress: string | null | undefined }) {
+  const live = post.status === "published" ? postAddress(siteAddress, post.slug) : null;
   const seriesLine = post.seriesTitle
     ? post.seriesOrder !== null
       ? `Part ${post.seriesOrder} of ${partsInSeries} · ${post.seriesTitle}`
@@ -44,6 +47,19 @@ function PostRow({ post, partsInSeries }: { post: PostSummary; partsInSeries: nu
       details={seriesLine && <span>{seriesLine}</span>}
       hover={post.slug ? `/p/${post.slug}` : undefined}
       error={post.error}
+      action={
+        live ? (
+          <a
+            href={live}
+            target="_blank"
+            rel="noopener noreferrer"
+            title="Opens this post on your live site. A new or changed post appears there after Update site, within about 5 minutes."
+            className="text-accent hover:underline"
+          >
+            View on site ↗
+          </a>
+        ) : null
+      }
       aside={
         <time dateTime={post.updatedAt} title={`Edited ${new Date(post.updatedAt).toLocaleString()}`}>
           {relativeTime(post.updatedAt)}
@@ -57,6 +73,7 @@ export function PostList() {
   const [posts, setPosts] = useState<PostSummary[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [creating, setCreating] = useState(false);
+  const siteAddress = useSiteAddress();
 
   useEffect(() => {
     api<{ posts: PostSummary[] }>("/api/posts")
@@ -88,7 +105,7 @@ export function PostList() {
                 {items.length ? (
                   <ul>
                     {items.map((p) => (
-                      <PostRow key={p.folder} post={p} partsInSeries={posts.filter((o) => o.series === p.series).length} />
+                      <PostRow key={p.folder} post={p} partsInSeries={posts.filter((o) => o.series === p.series).length} siteAddress={siteAddress} />
                     ))}
                   </ul>
                 ) : (

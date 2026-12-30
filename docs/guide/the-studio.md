@@ -109,6 +109,8 @@ Select text in **Write** and choose **Make diagram**, or **Refine diagram** on a
 
 A published post also has **View on site** in its editor bar, which opens that post (`/p/<slug>`) in a new tab. It appears once the post's saved Status is Published and your Site address is set; a new post shows there after Update site.
 
+In the **Posts** and **Pages** lists, hover a row (or tab to it) and **View on site ↗** appears on the right, for published posts and for every page. A page has no draft status, so its link works once you've done Update site. A page's editor bar has the same link.
+
 ## Update site and Push
 
 **Update site** sends every saved change in your content folder (posts, pages, series and site settings), not only the item open in the editor. It first shows what will change, sends it after you confirm, then commits those files to your content folder's history. Details:
