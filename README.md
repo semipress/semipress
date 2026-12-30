@@ -1,6 +1,8 @@
-# Semipress
+<p align="center"><img src="docs/images/logo.svg" alt="Semipress" width="88" height="88"></p>
 
-**Your writing, on a website you own.**
+<h1 align="center">Semipress</h1>
+
+<p align="center"><strong>Your writing, on a website you own.</strong></p>
 
 Semipress is a publishing toolkit for writers. You write in an editor that runs on your
 computer, Claude helps around the writing (diagrams from your own words, search
@@ -167,7 +169,8 @@ shop, without growing the core. The full guide to using Semipress is
 
 [MIT](LICENSE). The license covers this repository's code. Content in a
 publication's own content folder (posts, diagrams, images) belongs to its
-author, and the "Semitechnicals" name and logo are not licensed for reuse.
+author. The "Semipress" and "Semitechnicals" names and logos are not licensed for reuse: a fork or a
+product built on this code needs its own name and logo.
 
 Contributions are accepted under the same license, with a DCO sign-off on each
 commit. See [CONTRIBUTING.md](CONTRIBUTING.md), the
