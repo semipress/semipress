@@ -21,7 +21,7 @@ export const fakePublish: Publisher = async (contentDir, { dryRun, onItem }) => 
     const { data } = parseFrontmatter(await fs.readFile(file, "utf8"));
     const slug = String(data.slug ?? path.basename(path.dirname(file)));
     const mismatch = folderSlugWarning(source, slug);
-    if (mismatch) warnings.push({ message: mismatch, source });
+    if (mismatch) warnings.push({ message: mismatch.message, source, fix: mismatch.fix });
     const previous = Array.isArray(data.previous_slugs) ? data.previous_slugs.map(String) : [];
     // Matched by file, then by slug, then by previous_slugs, as the real publisher does.
     const matched = published.has(source)

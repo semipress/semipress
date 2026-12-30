@@ -62,7 +62,7 @@ export function trustedStore(): Trusted {
 /** Markdown tree to cleaned HTML. `before` runs on the HTML tree ahead of cleaning (the Studio's position marks); `after` runs on the cleaned tree (heading ids). */
 export function toCleanHtml(
   tree: Root,
-  opts: { trusted?: Trusted; warn?: (message: string) => void; before?: (hast: any) => void; after?: (hast: any) => void } = {},
+  opts: { trusted?: Trusted; warn?: (message: string, fix?: string) => void; before?: (hast: any) => void; after?: (hast: any) => void } = {},
 ): string {
   const hast = unified().use(remarkRehype, { allowDangerousHtml: true }).runSync(tree) as HastRoot;
   opts.before?.(hast);
@@ -71,7 +71,10 @@ export function toCleanHtml(
   if (forReport) {
     const raw = unified().use(rehypeRaw).runSync(forReport as any, undefined as any);
     const gone = removed(signature(raw), signature(parsed));
-    if (gone.length) opts.warn!(`Some raw HTML was removed for safety: ${gone.join(", ")}.`);
+    if (gone.length) opts.warn!(
+      `Some raw HTML was removed for safety: ${gone.join(", ")}.`,
+      "Write that part in Markdown instead (ask Claude to convert it), or accept that it won't appear on the site.",
+    );
   }
   opts.after?.(parsed);
   const html = unified().use(rehypeStringify).stringify(parsed);

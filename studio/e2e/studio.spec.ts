@@ -698,7 +698,26 @@ test("Update site shows a heads-up when a post's folder differs from its slug", 
     await expect(heads).toContainText("posts/mismatched-folder/post.md");
     await expect(heads).toContainText('the folder is named "mismatched-folder"');
     await expect(heads).toContainText("/p/mismatched-slug");
+    // It says how to fix it.
+    await expect(heads).toContainText('How to fix: Rename the folder to "mismatched-slug"');
+
+    // Dismiss it: the box goes, and a link to bring it back appears.
+    await heads.getByRole("button", { name: "Dismiss" }).click();
+    await expect(heads).toBeHidden();
+    await expect(dialog.getByRole("button", { name: "Show 1 dismissed warning" })).toBeVisible();
     await dialog.getByRole("button", { name: "Cancel" }).click();
+
+    // It stays dismissed the next time the dialog opens.
+    await page.getByRole("button", { name: "Update site", exact: true }).click();
+    const again = page.getByRole("dialog", { name: "Update site" });
+    await expect(again.getByRole("button", { name: "Show 1 dismissed warning" })).toBeVisible({ timeout: 30_000 });
+    await expect(again.getByRole("region", { name: "Worth a look" })).toBeHidden();
+
+    // Bring it back.
+    await again.getByRole("button", { name: "Show 1 dismissed warning" }).click();
+    await again.getByRole("button", { name: "Show again" }).click();
+    await expect(again.getByRole("region", { name: "Worth a look" })).toBeVisible();
+    await again.getByRole("button", { name: "Cancel" }).click();
   } finally {
     await fs.rm(dir, { recursive: true, force: true });
   }

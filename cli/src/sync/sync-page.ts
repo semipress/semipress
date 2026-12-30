@@ -21,7 +21,7 @@ export function validatePage(data: Record<string, unknown>, filePath: string): s
 export async function syncPage(
   filePath: string,
   contentDir: string,
-  opts: { dryRun?: boolean; directives?: DirectiveRuntime; warn?: (message: string, source?: string) => void } = {},
+  opts: { dryRun?: boolean; directives?: DirectiveRuntime; warn?: (message: string, source?: string, fix?: string) => void } = {},
 ): Promise<{ action: SyncAction; slug: string; previousSlug?: string; id?: string }> {
   const raw = await fs.readFile(filePath, "utf8");
   const { data, body } = parseFrontmatter(raw);
@@ -33,7 +33,14 @@ export async function syncPage(
   const directives = opts.directives ?? EMPTY_RUNTIME;
   checkDirectives(tree, directives, path.relative(contentDir, filePath), opts.warn ?? (() => {}));
   for (const blank of new Set(findPlaceholders(body))) {
-    (opts.warn ?? (() => {}))(`This page still has something to finish before you publish it: ${blank.startsWith("the ") ? blank : `fill in "${blank}"`}.`, sourcePath);
+    const isLine = blank.startsWith("the ");
+    (opts.warn ?? (() => {}))(
+      `This page still has something to finish before you publish it: ${isLine ? blank : `fill in "${blank}"`}.`,
+      sourcePath,
+      isLine
+        ? 'Open the page in the Studio (Pages), read it, change anything that doesn\'t match how your site works, then delete the line that starts "Template: read it...".'
+        : "Open the page in the Studio (Pages) and replace the [FILL IN: ...] text with your own words, or delete the sentence if it doesn't apply.",
+    );
   }
   const fingerprint = directiveFingerprint(tree, directives);
   const contentHash = sha256(raw + "\u0000" + HTML_VERSION + (fingerprint ? "\u0000" + fingerprint : ""));
@@ -51,7 +58,7 @@ export async function syncPage(
     return { action: "would-sync", ...base };
   }
 
-  const bodyHtml = renderHtml(tree, new Map(), new Map(), directives, path.relative(contentDir, filePath), { warn: (m) => (opts.warn ?? (() => {}))(m, sourcePath) });
+  const bodyHtml = renderHtml(tree, new Map(), new Map(), directives, path.relative(contentDir, filePath), { warn: (m, fix) => (opts.warn ?? (() => {}))(m, sourcePath, fix) });
   const title = String(data.title ?? "");
   const description = data.description ? String(data.description) : null;
   const comments = Boolean(data.comments);

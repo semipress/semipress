@@ -24,7 +24,7 @@ import { runExtensionSync, syncExtensionSettings } from "./extensions/sync.js";
 export type PublishKind = "series" | "site" | "extension" | "post" | "page";
 // previousSlug: set when a post's slug changed; its old address redirects.
 export type PublishItem = { slug: string; action: SyncAction; sources: string[]; previousSlug?: string };
-export type PublishWarning = { message: string; source?: string };
+export type PublishWarning = { message: string; source?: string; fix?: string };
 export type PublishSummary = { synced: number; unchanged: number; wouldSync: number; removed: number; wouldRemove: number };
 export type PublishResult = {
   series: PublishItem[];
@@ -65,7 +65,7 @@ export async function publishContent(
   const rel = (file: string) => path.relative(contentDir, file);
   const { posts, pages, series, siteYml } = await walkContent(contentDir);
   const result: PublishResult = { series: [], site: [], extensions: [], posts: [], pages: [], warnings: [], summary: summarize([]) };
-  const warn = (message: string, source?: string) => result.warnings.push(source ? { message, source } : { message });
+  const warn = (message: string, source?: string, fix?: string) => result.warnings.push({ message, ...(source ? { source } : {}), ...(fix ? { fix } : {}) });
   // Validation messages name the file they came from; show it relative to the
   // content folder (posts/hello/post.md) rather than as an absolute path.
   const named = async <T>(fn: () => Promise<T>): Promise<T> => {
@@ -115,7 +115,11 @@ export async function publishContent(
       );
     }
     if (!gate.tracked) {
-      warn("This database isn't tracked by `semi migrate` yet. Run `npm run semi -- migrate --baseline` once so updates can be applied safely.");
+      warn(
+        "This database isn't tracked by `semi migrate` yet, so updates to Semipress can't be applied to it safely.",
+        undefined,
+        "Ask Claude to run `npm run semi -- migrate --baseline` once. It records what the database already has, and nothing is changed.",
+      );
     }
   }
 

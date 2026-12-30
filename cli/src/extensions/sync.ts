@@ -45,7 +45,7 @@ export async function runExtensionSync(
   contentDir: string,
   e: EnabledExtension,
   dryRun: boolean,
-  warn: (message: string, source?: string) => void,
+  warn: (message: string, source?: string, fix?: string) => void,
 ): Promise<PublishItem[]> {
   const sync = e.ext.cli?.sync;
   if (!sync) return [];

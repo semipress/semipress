@@ -115,7 +115,7 @@ In the **Posts** and **Pages** lists, hover a row (or tab to it) and **View on s
 
 **Update site** sends every saved change in your content folder (posts, pages, series and site settings), not only the item open in the editor. It first shows what will change, sends it after you confirm, then commits those files to your content folder's history. Details:
 
-- **A "Worth a look" box** appears in the dialog when publishing has something to point out without stopping the update, for example a post whose folder name differs from its address, or a page still holding a `[FILL IN: ...]` blank or its "Template: read it..." line. It shows the same warnings `semi publish` prints in a terminal.
+- **A "Worth a look" box** appears in the dialog when publishing has something to point out without stopping the update, for example a post whose folder name differs from its address, or a page still holding a `[FILL IN: ...]` blank or its "Template: read it..." line. Each one says **How to fix** it. **Dismiss** hides one in this Studio (it stays hidden until its text changes), and "Show dismissed warnings" brings it back. `semi publish` prints the same warnings, with the same "How to fix" line, in a terminal, and dismissing never changes that.
 - **Drafts** are sent but stay hidden. A post's **Status** decides whether it's on the site.
 - **Unsaved edits** aren't included.
 - **Nothing is deployed.** Your site's code isn't rebuilt. The site just reads the updated database, and shows your changes within about five minutes.

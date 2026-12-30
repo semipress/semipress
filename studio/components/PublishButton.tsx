@@ -1,12 +1,13 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Modal } from "@/components/Modal";
 import { api, type ApiError } from "@/lib/client";
 import { Tooltip } from "@/components/Tooltip";
+import { loadDismissed, saveDismissed, splitDismissed, warningKey, type PublishWarning } from "@/lib/dismissed-warnings";
 
 type Item = { slug: string; action: string; sources: string[]; previousSlug?: string };
-type Warning = { message: string; source?: string };
+type Warning = PublishWarning;
 type Result = { series: Item[]; site: Item[]; posts: Item[]; pages: Item[]; warnings?: Warning[]; summary: { synced: number; unchanged: number; wouldSync: number; removed: number; wouldRemove: number } };
 type Commit = { status: "committed"; sha: string; files: string[] } | { status: "nothing-to-commit" } | { status: "not-a-repo" } | { status: "failed"; message: string };
 type State =
@@ -59,23 +60,73 @@ function ItemList({ result, action, tone = "neutral" }: { result: Result; action
   );
 }
 
-// What `semi publish` prints as "Warning: ...": worth a look, never a reason to stop.
+// What `semi publish` prints as "Warning: ...": worth a look, never a reason to
+// stop. Each one says how to fix it and can be dismissed (remembered in this
+// browser; a dismissed warning can be brought back).
 function Warnings({ warnings }: { warnings: Warning[] | undefined }) {
+  const [dismissed, setDismissed] = useState<Set<string>>(new Set());
+  const [showDismissed, setShowDismissed] = useState(false);
+  useEffect(() => setDismissed(loadDismissed()), []);
   if (!warnings?.length) return null;
+  const { shown, hidden } = splitDismissed(warnings, dismissed);
+  const change = (next: Set<string>) => {
+    setDismissed(next);
+    saveDismissed(next);
+  };
+  const dismiss = (w: Warning) => change(new Set(dismissed).add(warningKey(w)));
+  const restore = (w: Warning) => {
+    const next = new Set(dismissed);
+    next.delete(warningKey(w));
+    change(next);
+  };
+  const list = (items: Warning[], action: (w: Warning) => void, label: string) => (
+    <ul className="space-y-3">
+      {items.map((w) => (
+        <li key={warningKey(w)} className="flex items-start gap-3 text-sm leading-relaxed">
+          <div className="min-w-0 flex-1">
+            <p>
+              {w.source && <span className="font-mono text-xs">{w.source}</span>}
+              {w.source ? ": " : ""}
+              {w.message}
+            </p>
+            {w.fix && (
+              <p className="mt-1 text-xs text-amber-900/90">
+                <span className="font-semibold">How to fix: </span>
+                {w.fix}
+              </p>
+            )}
+          </div>
+          <button type="button" onClick={() => action(w)} className="shrink-0 rounded px-2 py-0.5 text-xs font-medium text-amber-900 underline-offset-2 hover:bg-amber-100 hover:underline">
+            {label}
+          </button>
+        </li>
+      ))}
+    </ul>
+  );
   return (
-    <section aria-label="Worth a look" className="rounded-lg border border-amber-200/80 bg-amber-50 px-4 py-3 text-sm text-amber-900">
-      <h3 className="font-semibold">Worth a look</h3>
-      <p className="mt-0.5 text-xs text-amber-900/80">These don&apos;t stop the update.</p>
-      <ul className="mt-2 list-disc space-y-1.5 pl-5">
-        {warnings.map((w, i) => (
-          <li key={i} className="leading-relaxed">
-            {w.source && <span className="font-mono text-xs">{w.source}</span>}
-            {w.source ? ": " : ""}
-            {w.message}
-          </li>
-        ))}
-      </ul>
-    </section>
+    <>
+      {shown.length > 0 && (
+        <section aria-label="Worth a look" className="space-y-2 rounded-lg border border-amber-200/80 bg-amber-50 px-4 py-3 text-amber-900">
+          <div>
+            <h3 className="text-sm font-semibold">Worth a look</h3>
+            <p className="text-xs text-amber-900/80">These don&apos;t stop the update. Dismiss one once you&apos;ve dealt with it or don&apos;t need it.</p>
+          </div>
+          {list(shown, dismiss, "Dismiss")}
+        </section>
+      )}
+      {hidden.length > 0 && (
+        <div className="text-xs text-muted">
+          <button type="button" onClick={() => setShowDismissed((v) => !v)} className="underline underline-offset-2 hover:text-ink">
+            {showDismissed ? "Hide" : "Show"} {hidden.length} dismissed {hidden.length === 1 ? "warning" : "warnings"}
+          </button>
+          {showDismissed && (
+            <section aria-label="Dismissed warnings" className="mt-2 rounded-lg border border-ink/10 bg-ink/[0.03] px-4 py-3 text-ink/80">
+              {list(hidden, restore, "Show again")}
+            </section>
+          )}
+        </div>
+      )}
+    </>
   );
 }
 

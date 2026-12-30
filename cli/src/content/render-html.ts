@@ -126,7 +126,7 @@ export function renderHtml(
   /** The file being rendered, named in an extension's errors. */
   source?: string,
   /** `sourcePositions`: mark blocks with the offsets of their Markdown (the Studio's preview). Off for published HTML. */
-  options: { sourcePositions?: boolean; /** Told what raw HTML was removed for safety. */ warn?: (message: string) => void } = {},
+  options: { sourcePositions?: boolean; /** Told what raw HTML was removed for safety. */ warn?: (message: string, fix?: string) => void } = {},
 ): string {
   const clone: Root = structuredClone(tree);
   const trusted = trustedStore();

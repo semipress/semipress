@@ -98,6 +98,7 @@ test("a post whose folder differs from its slug gets a warning, and one that mat
     assert.ok(warning, "expected a folder/slug warning");
     assert.equal(warning.source, path.join("posts", "some-other-name", "post.md"));
     assert.match(warning.message, new RegExp(`/p/${slug}`));
+    assert.match(warning.fix ?? "", /Rename the folder/);
   } finally {
     await fs.rm(dir, { recursive: true, force: true });
     await closeSql();

@@ -46,7 +46,7 @@ test("a database set up by hand still publishes, with a hint to baseline it", { 
     await sql.unsafe(await fs.readFile(path.join(CORE_DIR, "0001_initial_schema.sql"), "utf8"));
     const result = await publishAgainst(url);
     assert.equal(result.posts.length, 1);
-    assert.ok(result.warnings.some((w) => /isn't tracked by `semi migrate` yet/.test(w.message) && /--baseline/.test(w.message)));
+    assert.ok(result.warnings.some((w) => /isn't tracked by `semi migrate` yet/.test(w.message) && /--baseline/.test(w.fix ?? "")));
   });
 });
 

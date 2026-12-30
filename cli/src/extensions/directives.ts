@@ -82,7 +82,7 @@ export function extensionEmailMarkdown(node: any, runtime: DirectiveRuntime, sou
   return undefined;
 }
 
-export function checkDirectives(tree: Root, runtime: DirectiveRuntime, source: string, warn: (message: string, source?: string) => void): void {
+export function checkDirectives(tree: Root, runtime: DirectiveRuntime, source: string, warn: (message: string, source?: string, fix?: string) => void): void {
   visit(tree, (node: any) => {
     if (!isDirective(node)) return;
     const entry = runtime.enabled.get(node.name);
@@ -92,7 +92,13 @@ export function checkDirectives(tree: Root, runtime: DirectiveRuntime, source: s
       return;
     }
     const id = runtime.disabled.get(node.name);
-    if (id) warn(`::${node.name} needs the extension "${id}", which isn't turned on in site.yml, so it was left out.`, source);
+    if (id) {
+      warn(
+        `::${node.name} needs the extension "${id}", which isn't turned on in site.yml, so it was left out.`,
+        source,
+        `Turn the "${id}" extension on in site.yml (ask Claude to do it), or delete the ::${node.name} line from this file.`,
+      );
+    }
   });
 }
 

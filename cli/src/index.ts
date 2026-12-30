@@ -175,7 +175,7 @@ async function runPublish(args: string[]): Promise<void> {
     return;
   }
 
-  for (const w of result.warnings) console.log(`Warning: ${w.source ? `${w.source}: ` : ""}${w.message}`);
+  for (const w of result.warnings) console.log(`Warning: ${w.source ? `${w.source}: ` : ""}${w.message}${w.fix ? `\n  How to fix: ${w.fix}` : ""}`);
   const total = result.summary;
   console.log(
     dryRun

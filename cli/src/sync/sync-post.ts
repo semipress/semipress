@@ -65,7 +65,7 @@ export async function syncPost(
   // pendingSeries: the slugs of the series files in this publish. A dry run
   // writes nothing, so a new or renamed series isn't in the database yet but
   // is still a valid series for a post to name.
-  opts: { dryRun?: boolean; watermark?: { absPath: string; bytes: Buffer } | null; pendingSeries?: Set<string>; directives?: DirectiveRuntime; imageStore?: ImageStore; warn?: (message: string, source?: string) => void } = {},
+  opts: { dryRun?: boolean; watermark?: { absPath: string; bytes: Buffer } | null; pendingSeries?: Set<string>; directives?: DirectiveRuntime; imageStore?: ImageStore; warn?: (message: string, source?: string, fix?: string) => void } = {},
 ): Promise<{ action: SyncAction; slug: string; sources: string[]; previousSlug?: string; id?: string }> {
   const raw = await fs.readFile(filePath, "utf8");
   const { data, body } = parseFrontmatter(raw);
@@ -98,7 +98,7 @@ export async function syncPost(
   // commits exactly these files after a publish.
   const sourcePath = path.relative(contentDir, filePath);
   const mismatch = folderSlugWarning(sourcePath, slug);
-  if (mismatch) opts.warn?.(mismatch, sourcePath);
+  if (mismatch) opts.warn?.(mismatch.message, sourcePath, mismatch.fix);
   // Images stored next to the post are checked now (a dry run reports a missing
   // or oversized one) and uploaded further down, on a real publish only.
   const imageRefs = collectLocalImages(tree);
@@ -201,7 +201,7 @@ export async function syncPost(
   rewriteImageUrls(tree, imageUrls);
   const bodyMd = rewriteImageMarkdown(body, imageRefs, imageUrls);
 
-  const bodyHtml = renderHtml(tree, diagramUrls, diagramDims, directives, path.relative(contentDir, filePath), { warn: (m) => (opts.warn ?? (() => {}))(m, sourcePath) });
+  const bodyHtml = renderHtml(tree, diagramUrls, diagramDims, directives, path.relative(contentDir, filePath), { warn: (m, fix) => (opts.warn ?? (() => {}))(m, sourcePath, fix) });
 
   const status = String(data.status ?? "draft");
   // first_published_at is when the post first went live; published_at is the

@@ -4,11 +4,14 @@
 // never blocks a publish.
 
 // `sourcePath` is relative to the content folder, as in the database.
-export function folderSlugWarning(sourcePath: string, slug: string): string | null {
+export function folderSlugWarning(sourcePath: string, slug: string): { message: string; fix: string } | null {
   const parts = sourcePath.split(/[\\/]/);
   // posts/<folder>/post.md
   if (parts.length !== 3 || parts[0] !== "posts") return null;
   const folder = parts[1];
   if (folder === slug) return null;
-  return `the folder is named "${folder}" but the post publishes at /p/${slug}. The address comes from the slug, so nothing is broken; rename the folder to "${slug}" so they match (the Studio's "Rename folder" button does it, and keeps your images and links).`;
+  return {
+    message: `the folder is named "${folder}" but the post publishes at /p/${slug}. The address comes from the slug, so nothing is broken.`,
+    fix: `Rename the folder to "${slug}" so they match: open the post in the Studio and choose "Rename folder" (it keeps your images and links), or ask Claude to rename the folder.`,
+  };
 }
