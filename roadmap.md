@@ -458,6 +458,19 @@ Later:
   covers ERDs and the Claude Design/Claude Code SVG flow covers everything
   else. Revisit only if a specific diagram type mermaid can't express comes
   up and Claude's freehand SVG keeps failing style-guide compliance.
+- **Edit a saved diagram in Claude Design (to explore later).** A button on a
+  saved diagram (Refine diagram) that sends it to Claude Design for hand
+  editing, and a way back: pick or paste the exported file, strip the editor
+  scaffold (the renderer already does this for `.dc.html`), check it with
+  Preview as published, then overwrite the same file (paths are permanent; Git
+  keeps the earlier version). Today the dialog only copies the prompt and style
+  brief for making a new diagram there. First find out how Claude Design takes
+  input, since it has no API: does it accept an uploaded or pasted HTML file,
+  is there a link that opens with text filled in, and what does its export look
+  like. If it can't take an existing file, the button becomes "copy the HTML and
+  start a new design from it". The pasted file is untrusted HTML like any
+  diagram, so it goes through the renderer's request guard and the sandboxed
+  preview. Rough size: about a day once those answers are in.
 - **Pan/zoom SVG diagram viewer.** Diagrams are flat PNGs today, so zooming
   into a specific table on a dense ERD means zooming the whole page. Design
   (not yet written up as a spec): scope to diagrams that have a real
