@@ -157,7 +157,7 @@ export function PublishButton({ beforePublish }: { beforePublish?: () => Promise
               <div className="grid gap-3 rounded-lg bg-ink/[0.04] p-4 text-xs leading-relaxed text-muted sm:grid-cols-2">
                 <p>
                   <span className="block font-semibold text-ink">Update site</span>
-                  Sends every saved change in your content folder to the live site, then commits those files. Unsaved edits aren&apos;t included. Drafts are sent but stay hidden until their Status is Published.
+                  Sends every saved change in your content folder to the live site, then commits those files. Unsaved edits aren&apos;t included. Drafts are sent but stay hidden until their Status is Published. Readers see the changes within about 5 minutes.
                 </p>
                 <p>
                   <span className="block font-semibold text-ink">Push (separate)</span>
