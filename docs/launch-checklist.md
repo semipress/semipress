@@ -121,7 +121,7 @@ The real-account tests that gate these are scripted in [`testing/real-account-te
 - [ ] The landing page links to Semitechnicals running on Semipress, so visitors
       can see it in action. Required before launch. semitechnicals.com is still
       on Substack (checked 2026-12-30), so the move and domain switch come first.
-- [ ] Help page (`site/src/pages/help.astro`): decide the refund terms and turn on email notifications for new entries in Netlify. Form detection is on, and a test entry arrived on 2026-12-30.
+- [x] Help page (`site/src/pages/help.astro`): form detection and email notifications are on in Netlify, and a test entry arrived on 2026-12-30. No refund terms for now (decided 2026-12-30).
 - [x] Screenshots of writing and publishing a post (2026-12-23, in the README, from the real Studio on a throwaway database and the made-up Quiet Desk publication). A short screen recording of the same walk-through exists as a file on Arpit's Mac (`~/Movies/semipress-demo/`), not yet hosted or reviewed
 
 ## Domain
