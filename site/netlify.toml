@@ -5,3 +5,28 @@
 
 [build.environment]
   NODE_VERSION = "22"
+
+# semipress.org is a second address for the same project; send every page to semipress.ink.
+[[redirects]]
+  from = "https://semipress.org/*"
+  to = "https://semipress.ink/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://semipress.org/*"
+  to = "https://semipress.ink/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.semipress.org/*"
+  to = "https://semipress.ink/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://www.semipress.org/*"
+  to = "https://semipress.ink/:splat"
+  status = 301
+  force = true

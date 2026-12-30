@@ -32,7 +32,7 @@ site goes public.
 
 ## Putting it online
 
-The site is the Netlify project `semipress` (https://semipress.netlify.app). It is uploaded from a
+The site is the Netlify project `semipress` (https://semipress.ink, also https://semipress.netlify.app). It is uploaded from a
 computer, not connected to GitHub, so pushing to `main` does not update it. That is on purpose: on
 Netlify's free plan each live deploy uses 15 of the 300 monthly credits, and the site pauses when they
 run out. From this folder:

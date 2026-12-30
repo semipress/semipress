@@ -126,5 +126,7 @@ The real-account tests that gate these are scripted in [`testing/real-account-te
 
 ## Domain
 
-- [x] Domain registered (semipress.ink; semipress.org redirects to it)
-- [ ] Landing page: rebuilt 2026-12-29 in `site/` with a second page, Setup (`/setup/`, first called How it works), from the agreed artboards (eight steps become four, your work lives with you, the stack, collapsible questions). "Set it up with Claude" opens the step-by-step guide, whose prompt a test keeps in step with the README. Unlisted with `noindex`; the Semitechnicals "See it live" section and a hosted-help price are left out until decided. Deployed with the docs site on 2026-12-30 at https://semipress.netlify.app (how: `site/README.md`). Still to do: point semipress.ink at it, remove `noindex` at launch, and recheck the Substack API line and the hosts' prices just before launch
+- [x] Domain registered (semipress.ink)
+- [x] semipress.ink points at the Netlify project, with https (2026-12-30)
+- [ ] semipress.org redirects to semipress.ink: the rule is in `site/netlify.toml`; its DNS at Namecheap still has to point at Netlify (it ended on a parking page on 2026-12-30)
+- [ ] Landing page: rebuilt 2026-12-29 in `site/` with a second page, Setup (`/setup/`, first called How it works), from the agreed artboards (eight steps become four, your work lives with you, the stack, collapsible questions). "Set it up with Claude" opens the step-by-step guide, whose prompt a test keeps in step with the README. Unlisted with `noindex`; the Semitechnicals "See it live" section and a hosted-help price are left out until decided. Deployed with the docs site on 2026-12-30 at https://semipress.ink (how: `site/README.md`). Still to do: remove `noindex` at launch, and recheck the Substack API line and the hosts' prices just before launch
