@@ -107,6 +107,8 @@ Select text in **Write** and choose **Make diagram**, or **Refine diagram** on a
 
 **View site** in the top right opens your live site in a new tab. It uses the **Site address** from the Site tab; until that's set, the button takes you there. It shows your last Update site, which can take about five minutes to appear.
 
+A published post also has **View on site** in its editor bar, which opens that post (`/p/<slug>`) in a new tab. It appears once the post's saved Status is Published and your Site address is set; a new post shows there after Update site.
+
 ## Update site and Push
 
 **Update site** sends every saved change in your content folder (posts, pages, series and site settings), not only the item open in the editor. It first shows what will change, sends it after you confirm, then commits those files to your content folder's history. Details:

@@ -36,6 +36,12 @@ export function siteAddress(data: Record<string, unknown>): string | null {
   }
 }
 
+// The address of a published post on the live site, or null when there is no
+// site address or the slug isn't a usable one.
+export function postAddress(address: string | null | undefined, slug: string): string | null {
+  return address && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug) ? `${address}/p/${slug}` : null;
+}
+
 // A menu or footer link goes to another site (opens in a new tab on the site).
 export const isExternalLink = (href: string) => /^(https?:)?\/\//i.test(href.trim());
 

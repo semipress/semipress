@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { fromFile, getPath, imageChoices, isExternalLink, linkAddressHint, normalizeSite, pageLinkChoices, setPath, SITE_SECTIONS, siteAddress, siteChanges } from "../lib/site-form.ts";
+import { fromFile, getPath, imageChoices, isExternalLink, linkAddressHint, normalizeSite, pageLinkChoices, setPath, postAddress, SITE_SECTIONS, siteAddress, siteChanges } from "../lib/site-form.ts";
 
 const DATA = { site_title: "T", hero: { headline: "H", subheadline: "S" }, nav: [{ label: "About", href: "/about" }], creator_bio: "Hi" };
 
@@ -79,4 +79,11 @@ test("siteAddress gives the site's address from site.yml, only for http(s)", () 
   assert.equal(siteAddress({ site_url: " https://example.com/ " }), "https://example.com");
   assert.equal(siteAddress({ site_url: "http://localhost:3000" }), "http://localhost:3000");
   for (const bad of [undefined, "", "example.com", "javascript:alert(1)", "ftp://example.com", 5]) assert.equal(siteAddress({ site_url: bad }), null, String(bad));
+});
+
+test("postAddress builds the live address of a post, or nothing without an address or a usable slug", () => {
+  assert.equal(postAddress("https://example.com", "hello-world"), "https://example.com/p/hello-world");
+  assert.equal(postAddress(null, "hello-world"), null);
+  assert.equal(postAddress(undefined, "hello-world"), null);
+  for (const bad of ["", "Hello", "a/b", "a b", "../x", "-a"]) assert.equal(postAddress("https://example.com", bad), null, bad);
 });

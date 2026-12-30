@@ -23,6 +23,8 @@ import { Tooltip } from "@/components/Tooltip";
 import { countWords } from "@/lib/word-count";
 import { useSaveShortcut, useSaveShortcutLabel } from "@/components/useSaveShortcut";
 import { useUnsavedGuard } from "@/components/useFileEditor";
+import { useSiteAddress } from "@/components/useSiteAddress";
+import { postAddress } from "@/lib/site-form";
 import { BANNER_BUTTON } from "@/lib/ui";
 import { Loading } from "@/components/Loading";
 
@@ -194,6 +196,7 @@ export function PostEditor({
   }, [loaded, apiBase, folder]);
 
   useUnsavedGuard(dirty);
+  const siteAddress = useSiteAddress();
 
   if (error && !loaded) {
     return (
@@ -261,6 +264,13 @@ export function PostEditor({
         </span>
         {/* Pushes the actions to the right. */}
         <span className="ml-auto" />
+        {isPost && loaded.data.status === "published" && postAddress(siteAddress, savedSlug) && (
+          <Tooltip text="Opens this post on your live site. A new or changed post appears there after Update site, within about 5 minutes.">
+            <a href={postAddress(siteAddress, savedSlug)!} target="_blank" rel="noopener noreferrer" className={TOOL_BUTTON}>
+              View on site ↗
+            </a>
+          </Tooltip>
+        )}
         {isPost && (
           <button type="button" onClick={() => setNewsletterOpen(true)} className={TOOL_BUTTON}>
             <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" className="h-4 w-4">

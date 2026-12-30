@@ -628,3 +628,28 @@ test("View site opens the live site in a new tab once the site address is set, a
     await fs.writeFile(siteFile, original);
   }
 });
+
+test("a published post has a View on site link to its address; a draft doesn't", async ({ page }) => {
+  const siteFile = path.join(CONTENT_DIR, "site.yml");
+  const originalSite = await fs.readFile(siteFile, "utf8");
+  const originalPost = await fs.readFile(POST, "utf8");
+  try {
+    await fs.writeFile(siteFile, `${originalSite.replace(/^site_url:.*\n?/m, "").trimEnd()}\nsite_url: https://example.test/\n`);
+    await signIn(page);
+
+    // A draft: no link, once the page has had time to load the address.
+    await page.goto("/posts/hello-world");
+    await expect(page.getByRole("link", { name: /^View site/ })).toHaveAttribute("href", "https://example.test", { timeout: 30_000 });
+    await expect(page.getByRole("link", { name: "View on site ↗" })).toHaveCount(0);
+
+    // Published: the link goes to /p/<slug>.
+    await fs.writeFile(POST, originalPost.replace("status: draft", "status: published"));
+    await page.goto("/posts/hello-world");
+    const link = page.getByRole("link", { name: "View on site ↗" });
+    await expect(link).toHaveAttribute("href", "https://example.test/p/hello-world", { timeout: 15_000 });
+    await expect(link).toHaveAttribute("target", "_blank");
+  } finally {
+    await fs.writeFile(siteFile, originalSite);
+    await fs.writeFile(POST, originalPost);
+  }
+});
