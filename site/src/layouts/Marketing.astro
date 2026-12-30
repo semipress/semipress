@@ -3,8 +3,8 @@
 import SetupDialog from "../components/SetupDialog.astro";
 import "../styles/marketing.css";
 
-interface Props { title: string; description: string; current?: "setup" | "help" }
-const { title, description, current } = Astro.props;
+interface Props { title: string; description: string; current?: "setup" | "help"; unlisted?: boolean }
+const { title, description, current, unlisted } = Astro.props;
 const github = "https://github.com/semipress/semipress";
 ---
 <!doctype html>
@@ -12,8 +12,8 @@ const github = "https://github.com/semipress/semipress";
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <!-- Unlisted until launch. -->
-    <meta name="robots" content="noindex, nofollow" />
+    {unlisted && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
     <meta name="theme-color" content="#0b1a20" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <title>{title}</title>

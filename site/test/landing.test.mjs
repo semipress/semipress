@@ -91,8 +91,15 @@ test("the logo is in the menu and the same mark is the browser tab icon, in the 
   assert.match(read("../astro.config.mjs"), /logo: \{ src: "\.\/public\/favicon\.svg"/);
 });
 
-test("the pages stay unlisted until launch", () => {
-  assert.match(layout, /noindex, nofollow/);
+test("search engines may list every page except the form's thank-you page", () => {
+  assert.match(layout, /\{unlisted && <meta name="robots" content="noindex" \/>\}/);
+  assert.match(read("../src/pages/help/thanks.astro"), /<Marketing\b[^>]*\bunlisted\b/);
+  for (const [name, page] of Object.entries(pages)) assert.doesNotMatch(page.match(/<Marketing\b[^>]*>/)[0], /unlisted/, name);
+  assert.doesNotMatch(read("../astro.config.mjs"), /noindex/);
+});
+
+test("each page names its address on semipress.ink, so copies elsewhere aren't listed instead", () => {
+  assert.match(layout, /<link rel="canonical" href=\{new URL\(Astro\.url\.pathname, Astro\.site\)\} \/>/);
 });
 
 for (const [name, page] of Object.entries(pages)) {

@@ -26,9 +26,7 @@ npm run build    # into dist/
 npm test
 ```
 
-Unlisted until launch: every page says `noindex`. Remove that line in `astro.config.mjs` (and the
-one in `src/layouts/Marketing.astro`, which covers the landing page, Setup and Help) when the
-site goes public.
+Search engines may list every page except the Help form's thank-you page (`unlisted` on its layout).
 
 ## Putting it online
 

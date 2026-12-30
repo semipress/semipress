@@ -12,8 +12,6 @@ export default defineConfig({
       title: "Semipress",
       logo: { src: "./public/favicon.svg", alt: "" },
       description: "Semipress is a free, open-source publishing toolkit every writer deserves. This is its documentation.",
-      // Unlisted until launch: search engines are told to stay away.
-      head: [{ tag: "meta", attrs: { name: "robots", content: "noindex, nofollow" } }],
       social: [{ icon: "github", label: "GitHub", href: "https://github.com/semipress/semipress" }],
       editLink: { baseUrl: "https://github.com/semipress/semipress/edit/main/" },
       customCss: ["./src/styles/theme.css"],
