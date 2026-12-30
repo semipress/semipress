@@ -74,6 +74,12 @@ test("the landing page points to the Help page after the stack", () => {
   assert.ok(stack > 0 && stack < band && band < faq);
 });
 
+test("the homepage and the Help page link to Semitechnicals, the publication that runs on Semipress", () => {
+  for (const name of ["the landing page", "the Help page"]) {
+    assert.match(pages[name], /<a href="https:\/\/semitechnicals\.com">Semitechnicals<\/a>/, name);
+  }
+});
+
 test("the logo is in the menu and the same mark is the browser tab icon, in the pages and the docs", () => {
   assert.ok(existsSync(new URL("../public/favicon.svg", import.meta.url)));
   assert.match(layout, /<a class="brand" href="\/"><img src="\/favicon.svg" alt="" width="\d+" height="\d+" \/>Semipress<\/a>/);

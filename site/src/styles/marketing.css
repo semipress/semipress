@@ -74,6 +74,9 @@ h2 { font-weight: 600; font-size: clamp(32px, 4.2vw, 54px); line-height: 1.03; l
 .hero .lead { margin-top: 32px; max-width: 720px; font-size: clamp(16px, 1.45vw, 18px); line-height: 1.5; color: var(--on-dark); text-wrap: pretty; }
 .hero .local { margin-top: 28px; font-size: clamp(16px, 1.4vw, 17px); line-height: 1.5; color: var(--on-dark); text-wrap: pretty; }
 .hero .local strong { font-weight: 600; color: #fff; }
+.hero .lead a { color: #fff; text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 3px; }
+.hero .live { margin-top: 4px; font-size: clamp(16px, 1.4vw, 17px); line-height: 1.5; font-weight: 500; color: var(--ink); text-wrap: balance; }
+.hero .live a { text-decoration: underline; text-underline-offset: 3px; }
 .stage { position: relative; margin-top: clamp(28px, 3vw, 40px); padding: 92px 0 clamp(20px, 2vw, 28px); }
 .ghosts { position: absolute; inset: 0; } /* so the cards sit in the same place whether or not it moves */
 .ghost { position: absolute; height: 150px; border: 2px dashed #6d8790; border-radius: 12px; background: #14282f; padding: 12px; color: #b4c5ca; font-size: clamp(11.5px, 1.1vw, 14px); font-weight: 500; white-space: nowrap; }
