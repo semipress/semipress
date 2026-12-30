@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { SectionNav } from "./SectionNav";
+import { ViewSite } from "./ViewSite";
 
 export function Header({ children }: { children?: ReactNode }) {
   return (
@@ -11,7 +12,10 @@ export function Header({ children }: { children?: ReactNode }) {
         </Link>
         <SectionNav />
       </div>
-      <div className="flex items-center gap-4">{children}</div>
+      <div className="flex items-center gap-4">
+        <ViewSite />
+        {children}
+      </div>
     </header>
   );
 }

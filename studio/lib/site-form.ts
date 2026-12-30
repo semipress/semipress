@@ -24,6 +24,18 @@ export const LINK_FIELDS = new Set(["nav", "footer.links"]);
 export const TEXTAREA_FIELDS = new Set(["creator_bio"]);
 export const IMAGE_FIELDS = new Set(["images.logo", "images.icon", "images.favicon", "images.watermark", "images.social"]);
 
+// The site's public address from site.yml, for the View site button. Only an
+// http(s) address counts, so nothing else can end up in a link.
+export function siteAddress(data: Record<string, unknown>): string | null {
+  const value = typeof data.site_url === "string" ? data.site_url.trim() : "";
+  try {
+    const url = new URL(value);
+    return url.protocol === "http:" || url.protocol === "https:" ? url.origin : null;
+  } catch {
+    return null;
+  }
+}
+
 // A menu or footer link goes to another site (opens in a new tab on the site).
 export const isExternalLink = (href: string) => /^(https?:)?\/\//i.test(href.trim());
 

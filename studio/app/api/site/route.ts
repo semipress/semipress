@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getContentDir } from "@/lib/config";
+import { siteAddress } from "@/lib/site-form";
 import { listFontFiles, listImageFiles, readSite, saveSite } from "@/lib/site-file";
 import { toErrorResponse } from "@/lib/http";
 import { StudioError } from "@/lib/errors";
@@ -12,6 +13,7 @@ export async function GET(request: Request) {
     const contentDir = getContentDir();
     const site = await readSite(contentDir);
     if (new URL(request.url).searchParams.get("hashOnly") === "1") return NextResponse.json({ hash: site.hash });
+    if (new URL(request.url).searchParams.get("addressOnly") === "1") return NextResponse.json({ address: siteAddress(site.data) });
     const [fontFiles, imageFiles] = await Promise.all([listFontFiles(contentDir), listImageFiles(contentDir)]);
     return NextResponse.json({ ...site, fontFiles, imageFiles });
   } catch (err) {

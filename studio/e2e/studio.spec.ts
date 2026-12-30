@@ -603,3 +603,28 @@ test("clicking a Studio tab with unsaved site settings asks first, and nothing i
   await page.getByRole("navigation", { name: "Sections" }).getByRole("link", { name: "Pages" }).click();
   await expect(page).toHaveURL(/\/pages$/);
 });
+
+test("View site opens the live site in a new tab once the site address is set, and leads to the Site tab before", async ({ page }) => {
+  const siteFile = path.join(CONTENT_DIR, "site.yml");
+  const original = await fs.readFile(siteFile, "utf8");
+  try {
+    // Earlier tests may have set an address; start without one.
+    const without = original.replace(/^site_url:.*\n?/m, "").trimEnd();
+    await fs.writeFile(siteFile, `${without}\n`);
+    await signIn(page);
+    await page.goto("/");
+    // No address yet: the button takes you to the Site tab.
+    const button = page.getByRole("link", { name: /^View site/ });
+    // The first request to /api/site compiles it in dev, which can take a while.
+    await expect(button).toHaveAttribute("href", "/site", { timeout: 30_000 });
+
+    await fs.writeFile(siteFile, `${without}\nsite_url: https://example.test/\n`);
+    await page.reload();
+    const live = page.getByRole("link", { name: /View site/ });
+    await expect(live).toHaveAttribute("href", "https://example.test", { timeout: 15_000 });
+    await expect(live).toHaveAttribute("target", "_blank");
+    await expect(live).toHaveAttribute("rel", /noopener/);
+  } finally {
+    await fs.writeFile(siteFile, original);
+  }
+});
