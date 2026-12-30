@@ -11,7 +11,7 @@ export default defineConfig({
     starlight({
       title: "Semipress",
       logo: { src: "./public/favicon.svg", alt: "" },
-      description: "Your writing, on a website you own. Documentation for Semipress.",
+      description: "Semipress is a free, open-source publishing toolkit every writer deserves. This is its documentation.",
       // Unlisted until launch: search engines are told to stay away.
       head: [{ tag: "meta", attrs: { name: "robots", content: "noindex, nofollow" } }],
       social: [{ icon: "github", label: "GitHub", href: "https://github.com/semipress/semipress" }],
