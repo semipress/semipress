@@ -101,22 +101,27 @@ function LinkRows({
       ))}
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
         {pages.length > 0 && (
-          <select
-            aria-label={`Add a page to the ${noun.toLowerCase()}s`}
-            value=""
-            onChange={(e) => {
-              const page = pages.find((p) => p.href === e.target.value);
-              if (page) onChange([...value, page]);
-            }}
-            className="rounded-md border border-ink/15 bg-transparent px-2 py-1 text-accent"
-          >
-            <option value="">+ Add one of your pages…</option>
-            {pages.map((p) => (
-              <option key={p.href} value={p.href}>
-                {p.label} ({p.href})
-              </option>
-            ))}
-          </select>
+          <span className="relative inline-flex items-center">
+            <select
+              aria-label={`Add a page to the ${noun.toLowerCase()}s`}
+              value=""
+              onChange={(e) => {
+                const page = pages.find((p) => p.href === e.target.value);
+                if (page) onChange([...value, page]);
+              }}
+              className="cursor-pointer appearance-none rounded-md bg-transparent py-0.5 pl-0 pr-5 text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
+              <option value="">+ Add one of your pages</option>
+              {pages.map((p) => (
+                <option key={p.href} value={p.href}>
+                  {p.label} ({p.href})
+                </option>
+              ))}
+            </select>
+            <span aria-hidden="true" className="pointer-events-none absolute right-0 text-xs text-accent">
+              ▾
+            </span>
+          </span>
         )}
         <button type="button" onClick={() => onChange([...value, { label: "", href: "https://" }])} className="text-accent">
           + Add a link to another site
