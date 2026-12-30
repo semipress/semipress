@@ -10,6 +10,7 @@ export default defineConfig({
   integrations: [
     starlight({
       title: "Semipress",
+      logo: { src: "./public/favicon.svg", alt: "" },
       description: "Your writing, on a website you own. Documentation for Semipress.",
       // Unlisted until launch: search engines are told to stay away.
       head: [{ tag: "meta", attrs: { name: "robots", content: "noindex, nofollow" } }],

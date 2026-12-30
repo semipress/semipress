@@ -9,7 +9,8 @@ const layout = read("../src/layouts/Marketing.astro");
 const dialog = read("../src/components/SetupDialog.astro");
 const pages = {
   "the landing page": read("../src/pages/index.astro"),
-  "the How it works page": read("../src/pages/how-it-works.astro"),
+  "the Setup page": read("../src/pages/setup.astro"),
+  "the Help page": existsSync(new URL("../src/pages/help.astro", import.meta.url)) ? read("../src/pages/help.astro") : "",
 };
 
 test("the setup prompt matches the README's", () => {
@@ -33,6 +34,53 @@ test("the Create section shows how a diagram is made: words selected, Make diagr
   assert.ok(button > 0 && words > 0 && diagram > Math.max(button, words));
 });
 
+test("the Help page prices only the setup: the call's prices live on its booking page", () => {
+  const page = pages["the Help page"];
+  assert.deepEqual([...new Set(page.match(/\$\d+/g))], ["$500"]);
+  assert.match(page, /const booking = "https:\/\/cal\.com\/[^"]+"/);
+  assert.match(page, /href=\{booking\}/);
+});
+
+test("the enquiry form reaches Netlify, asks for a way to reply, and ends on a page that exists", () => {
+  const form = pages["the Help page"].match(/<form\b[\s\S]*<\/form>/)?.[0];
+  assert.ok(form, "a form on the Help page");
+  for (const bit of ['method="POST"', 'data-netlify="true"', 'data-netlify-honeypot="website"', 'name="form-name" value="help"', 'type="email"']) assert.ok(form.includes(bit), bit);
+  assert.match(form, /action="\/help\/thanks\/"/);
+  assert.ok(existsSync(new URL("../src/pages/help/thanks.astro", import.meta.url)));
+  for (const [, id] of form.matchAll(/<label for="([^"]+)"/g)) assert.ok(form.includes(`id="${id}"`), id);
+  assert.ok(!/free (15-minute )?call/i.test(pages["the Help page"]));
+});
+
+test("the Help page offers two things, and the opening buttons lead to them on the page", () => {
+  const page = pages["the Help page"];
+  const hero = page.match(/<section class="hero[\s\S]*?<\/section>/)[0];
+  const links = [...hero.matchAll(/<a class="btn[^"]*" href="([^"]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(links, ["#setup-together", "#call"]);
+  for (const l of links) assert.ok(page.includes(`<section id="${l.slice(1)}"`), l);
+  assert.ok(!page.includes("data-setup"));
+  assert.ok(!/custom feature|feature built/i.test(page + pages["the landing page"]), "custom work isn't offered for now");
+});
+
+test("writers can message on LinkedIn instead of using the form", () => {
+  const ask = pages["the Help page"].split('id="tell-me"')[1];
+  assert.match(ask, /href=\{linkedin\}/);
+  assert.match(pages["the Help page"], /const linkedin = "https:\/\/(www\.)?linkedin\.com\/in\/[^"]+"/);
+  assert.ok(ask.indexOf("{linkedin}") < ask.indexOf("<form"), "beside the form, not buried under it");
+});
+
+test("the landing page points to the Help page after the stack", () => {
+  const landing = pages["the landing page"];
+  const [stack, band, faq] = ['id="stack"', 'href="/help/"', 'id="faq"'].map((x) => landing.indexOf(x));
+  assert.ok(stack > 0 && stack < band && band < faq);
+});
+
+test("the logo is in the menu and the same mark is the browser tab icon, in the pages and the docs", () => {
+  assert.ok(existsSync(new URL("../public/favicon.svg", import.meta.url)));
+  assert.match(layout, /<a class="brand" href="\/"><img src="\/favicon.svg" alt="" width="\d+" height="\d+" \/>Semipress<\/a>/);
+  assert.match(layout, /<link rel="icon" href="\/favicon.svg"/);
+  assert.match(read("../astro.config.mjs"), /logo: \{ src: "\.\/public\/favicon\.svg"/);
+});
+
 test("the pages stay unlisted until launch", () => {
   assert.match(layout, /noindex, nofollow/);
 });
@@ -40,12 +88,12 @@ test("the pages stay unlisted until launch", () => {
 for (const [name, page] of Object.entries(pages)) {
   test(`${name} uses the shared layout, which carries the menu, the docs link and the setup guide`, () => {
     assert.match(page, /<Marketing\b/);
-    for (const link of ['href="/how-it-works/"', 'href="/#faq"', 'href="/docs/"', "<SetupDialog"]) assert.ok(layout.includes(link), link);
+    for (const link of ['href="/setup/"', 'href="/help/"', 'href="/docs/"', "<SetupDialog"]) assert.ok(layout.includes(link), link);
   });
 
   test(`${name}'s setup buttons still lead somewhere without JavaScript`, () => {
     const buttons = [...page.matchAll(/<a\b[^>]*data-setup[^>]*>/g)].map((m) => m[0]);
-    assert.ok(buttons.length >= 2);
+    assert.ok(name === "the Help page" || buttons.length >= 2);
     for (const b of buttons) assert.match(b, /href="\/docs\/getting-started\/"/);
   });
 

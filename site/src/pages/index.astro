@@ -5,20 +5,21 @@ import SectionHead from "../components/SectionHead.astro";
 import MakeDiagram from "../components/MakeDiagram.astro";
 
 const before = [
-  "Write in a doc",
-  "Make visuals in another tool",
-  "Download the images",
-  "Copy, then paste into the platform",
-  "Upload the images again",
-  "Fix the formatting",
-  "Write the search details by hand",
-  "Publish, and hope it all held together",
+  "Write in a Google Doc",
+  "Copy, paste, and fix the formatting",
+  "Make visuals in Figma",
+  "Download, upload and write image captions",
+  "Add the featured image yet again",
+  "Write the metadata and summary by hand",
+  "Tolerate all kinds of limitations",
+  "Take backups and hope you don’t lose your work",
 ];
 const after = [
-  ["Write", "in the same place you publish from"],
-  ["Create visuals", "from the words you just wrote"],
-  ["Approve the details", "that search engines and AI tools read"],
-  ["Publish", "to your own site, with one button"],
+  ["Write", "in an editor that runs on your computer"],
+  ["Visualize", "your words, in your style, using your Claude account"],
+  ["Generate", "all the tedious info for search engines and AI tools"],
+  ["Customize", "everything – from how you create to how you present"],
+  ["Publish", "to a site you run on your own infrastructure"],
 ];
 // What a writer could ask for: text, colour, preferred width.
 const asks = [
@@ -32,19 +33,19 @@ const asks = [
 const aiDoes = ["Sets up your site and explains each step", "Draws visuals from your text", "Drafts search details for you to approve", "Builds the features you describe"];
 const crawlers = [["GPTBot", "OpenAI"], ["ClaudeBot", "Anthropic"], ["Google-Extended", "Google’s AI training"], ["CCBot", "Common Crawl"]];
 const stack = [
-  ["Semipress", "Your Studio, and the site your readers visit", "Free and open source", "teal"],
-  ["Claude Code", "Sets everything up with you and helps you run it", "Included in paid Claude plans", "gold"],
-  ["Supabase", "Your database, in an account that’s yours", "Free plan", "dark"],
-  ["Netlify, Railway or Vercel", "Puts your site on the internet", "Free, or about $5 a month", ""],
-  ["GitHub", "Keeps a private backup of your writing", "Free, optional", ""],
+  ["Semipress", "Powers your Studio and your site", "Free and open source", "teal"],
+  ["Claude Code", "Helps you set Semipress up and make it your own", "Paid Claude plan", "gold"],
+  ["Supabase", "Stores your content in your own database", "Generous free plan", "dark"],
+  ["Netlify, Railway or Vercel", "Provides hosting infrastructure for your site", "Free plan on Netlify", ""],
+  ["GitHub", "Keeps a private backup of your writing", "Free plan is all you need", ""],
 ];
 const questions = [
-  ["Do I need to know how to code?", "No. Claude Code does the technical steps and explains each one in plain language. You still do a few things yourself, like creating free accounts."],
+  ["Do I need to know how to code?", "Not at all. Claude Code does the technical steps and walks you through each one in simple terms, enabling you to learn how the system works."],
   ["What does it cost?", "Semipress is free and open source. You pay for your own services: the database and hosting both have free plans, and you need a Claude plan that includes Claude Code."],
   ["Can I bring my existing posts?", "Yes. You can bring over a whole Substack archive, with its links and images, and paid posts arrive as drafts so they can’t be published by accident. From WordPress, Beehiiv and other platforms, you can bring one public post at a time."],
   ["How do newsletters work?", "You keep sending from Substack, Beehiiv or another provider, and the Subscribe button on your site takes readers there. An extension for sending newsletters straight from Semipress is coming soon."],
   ["What happens to my paid subscribers?", "Your subscriber list and payments stay with your newsletter provider. Semipress doesn’t handle either yet."],
-  ["Can I publish a book?", "Series work today. A book type, with chapters in a reading order, is next on the plan."],
+  ["Can I publish a book?", "You can create a Series of posts today. A book type with chapters in a reading order is on the roadmap."],
   ["Does it work on Windows?", "Yes, on both Mac and Windows. Windows setup is newer and still being tested."],
   ["What if I stop using it?", "Your writing is plain files on your computer. Open them in any editor and take them anywhere."],
 ];
@@ -53,22 +54,21 @@ const questions = [
   title="Semipress: the online publishing toolkit of the future"
   description="Write, create visuals and publish from one place on your own computer. Your work lives in files and a database you own. Free and open source."
 >
-  <section class="hero">
+  <section class="hero centred">
     <div class="wrap">
-      <ul class="labels"><li>Free</li><li>Open source</li><li>Runs on your computer</li><li>Your data lives in your database</li></ul>
-      <h1>The online publishing toolkit of the future.</h1>
-      <p class="lead">Gone are the days when we had to write in a doc, create visuals elsewhere, copy, paste, download, upload, take backups, adhere to platform quirks and constraints, and pray that our work remains safe in someone else’s database.</p>
+      <h1>Semipress is the publishing toolkit every writer deserves.</h1>
+      <p class="lead">Write in a doc, create visuals elsewhere, copy, paste, download, upload, take backups, adhere to platform quirks, and pray that your work remains safe in someone else’s database. Not anymore.</p>
       <div class="actions">
         <a class="btn" href="/docs/getting-started/" data-setup>Set it up with Claude</a>
         <a class="btn quiet" href="/docs/">Read the documentation</a>
       </div>
-      <p class="local"><strong>Semipress runs on your own computer.</strong> You write in its Studio, in your browser, and nothing goes online until you say so.</p>
+      <p class="local"><strong>Semipress is free, open source, and runs on your own computer.</strong></p>
       <div class="stage">
         <div class="ghosts" aria-hidden="true">
-          <div class="ghost g1">Draft.doc<i></i><i></i><i></i></div>
-          <div class="ghost g2">Design<i></i><i></i></div>
-          <div class="ghost g3">Downloads<i></i><i></i><i></i></div>
-          <div class="ghost g4">Platform<i></i><i></i></div>
+          <div class="ghost g1">Google Docs<i></i><i></i><i></i></div>
+          <div class="ghost g2">Figma<i></i><i></i></div>
+          <div class="ghost g3">Google Drive<i></i><i></i><i></i></div>
+          <div class="ghost g4">Substack<i></i><i></i></div>
         </div>
         <div class="browser">
           <div class="bar"><span class="dots" aria-hidden="true"></span><span class="address">localhost:4000</span><span class="label">Web browser</span></div>
@@ -80,7 +80,7 @@ const questions = [
 
   <section id="workflow">
     <div class="wrap">
-      <SectionHead title="Eight steps become four.">Publishing online has meant carrying your work from tool to tool. Semipress puts the writing, the visuals and the publishing in one place, so you stay with the piece until it’s live.</SectionHead>
+      <SectionHead title="Everything on your computer.">Your words, your visuals, and the tool where you create and publish from – all live on your own machine. And all your assets are backed up in your own GitHub repo.</SectionHead>
       <div class="two">
         <div class="panel before">
           <svg aria-hidden="true" viewBox="0 0 500 500" preserveAspectRatio="none"><g fill="none" stroke="#a9b5b8" stroke-width="2" stroke-dasharray="6 7"><path d="M60 110C260 40 470 150 300 220S30 210 120 320s360 0 320 90-280 60-380 30" /><path d="M420 90C300 200 60 180 90 290s300 40 340 140" /><path d="M200 80C80 180 480 260 250 350S60 400 220 460" /></g></svg>
@@ -97,56 +97,55 @@ const questions = [
         <div class="row">
           <div class="text">
             <p class="kicker">Write</p>
-            <h3>You write where you publish.</h3>
-            <p>Your draft and the finished page sit side by side. When it reads right, one button puts it on your site. There’s no second editor to paste into and no formatting to rescue.</p>
-            <p class="old">Write in a doc, paste it, fix it</p>
+            <h3>Write, edit and publish – on your computer.</h3>
+            <p>Your draft and the preview sit side by side. One click puts it on your site. There’s no second editor to paste into and no formatting to fix.</p>
+            <p class="old">Write in a Google Doc, paste it, fix it</p>
           </div>
           <div class="pic whole rise"><img src="/shots/update-site.webp" alt="The Studio listing the one change that’s about to go live" width="1338" height="790" loading="lazy" /></div>
         </div>
         <div class="row flip">
           <div class="text">
             <p class="kicker">Create</p>
-            <h3>Your visuals start from your words.</h3>
-            <p>Select a passage and ask for a diagram. It arrives in your colours and fonts, right where you’re writing. Keep it, change it or throw it away.</p>
-            <p class="old">Open a design tool, export, download, upload</p>
+            <h3>Turn your words into diagrams – on your computer.</h3>
+            <p>Select a few words or entire paragraphs and click the Make diagram button. It arrives in the style you define. Iterate using AI and place it inline with one click.</p>
+            <p class="old">Design elsewhere, resize, download, upload</p>
           </div>
           <MakeDiagram />
         </div>
         <div class="row">
           <div class="text">
             <p class="kicker">Describe</p>
-            <h3>The tedious part drafts itself.</h3>
-            <p>Search descriptions, summaries and topics are drafted from what you wrote. You read them, change what you like and approve them. Your post itself is never touched.</p>
-            <p class="old">Fill in every field by hand, for every post</p>
+            <h3>Leave the tedious bits to, well, the computer.</h3>
+            <p>Claude takes care of the metadata, summary and everything else you need to feed search and answer engines. Hand-edit all you like.</p>
+            <p class="old">Write manually for the machines</p>
           </div>
           <div class="pic rise"><img src="/shots/metadata.webp" alt="The Studio’s details form with a Suggest metadata button" width="1430" height="715" loading="lazy" /></div>
         </div>
       </div>
-      <p class="aside">Sending it as a newsletter too? One click copies the whole post, ready to paste into Substack, Beehiiv or whichever provider you use.</p>
     </div>
   </section>
 
   <section id="ownership" class="teal">
     <div class="wrap">
-      <SectionHead title="Your work lives with you.">Every post is a plain text file (Markdown) on your computer, synced to a database you own, powering the site you host.</SectionHead>
+      <SectionHead title="Your work stays in your control.">Every post is a plain text file (Markdown) on your computer, synced to your own database, powering the site hosted on your own servers.</SectionHead>
       <ul class="chain">
         <li class="rise">
           <svg aria-hidden="true" width="52" height="52" viewBox="0 0 52 52" fill="none" stroke="#00576c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="10" width="36" height="25" rx="3" /><path d="M3 42h46M17 18h18M17 25h11" /></svg>
-          <strong>Your computer</strong><span>The originals: your words, images and visuals</span>
+          <strong>Your computer</strong><span>Your words, visuals, and styles</span>
         </li>
         <li class="arrow" aria-hidden="true"><svg width="36" height="24" viewBox="0 0 36 24" fill="none" stroke="#ffc24b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h30M23 3l9 9-9 9" /></svg></li>
         <li class="rise">
           <svg aria-hidden="true" width="52" height="52" viewBox="0 0 52 52" fill="none" stroke="#00576c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="26" cy="12" rx="17" ry="6" /><path d="M9 12v28c0 3.3 7.6 6 17 6s17-2.7 17-6V12M9 26c0 3.3 7.6 6 17 6s17-2.7 17-6" /></svg>
-          <strong>Your database</strong><span>A published copy, in an account you control</span>
+          <strong>Your database</strong><span>A published copy for the site</span>
         </li>
         <li class="arrow" aria-hidden="true"><svg width="36" height="24" viewBox="0 0 36 24" fill="none" stroke="#ffc24b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h30M23 3l9 9-9 9" /></svg></li>
         <li class="rise">
           <svg aria-hidden="true" width="52" height="52" viewBox="0 0 52 52" fill="none" stroke="#00576c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="42" height="36" rx="4" /><path d="M5 18h42M12 13h.1M18 13h.1M14 27h24M14 35h15" /></svg>
-          <strong>Your site</strong><span>Your design, at your own address</span>
+          <strong>Your site</strong><span>Your design, your address, your host</span>
         </li>
       </ul>
       <div class="theirs">
-        <h3>Their database</h3>
+        <h3>External platforms</h3>
         <p>On platforms like Substack, all your files live on their servers, editable from their editor. You can ask for an export, but the originals stay with them.</p>
       </div>
     </div>
@@ -155,13 +154,13 @@ const questions = [
   <section id="readers" class="aqua">
     <div class="wrap">
       <p class="soon">Coming next</p>
-      <SectionHead title="Your readers’ words belong with yours.">A reaction, a question, a comment that makes the piece better: on a platform, all of it lives in the platform’s database. On your own site, it will live in yours, next to the writing that started it.</SectionHead>
+      <SectionHead title="Your audience engagement belongs to you.">Reactions, comments, and questions don’t belong with an external platform. With Semipress, all of it lives in your database, next to your words. And you can respond to everything right from the Studio.</SectionHead>
       <div class="two">
         <div class="panel sample">
           <h3>A quiet first hour</h3>
-          <p>The first hour of the day is the one I protect. <mark>No phone, no inbox, just a notebook and a cup of tea.</mark></p>
+          <p>The first hour of the day is the one I protect. <mark>No phone, no inbox, just Semipress and a cup of tea.</mark></p>
           <ul>
-            <li class="rise"><span>A reader</span>This is the line I needed today.</li>
+            <li class="rise"><span>A reader</span>Semipress has changed the way I work!</li>
             <li class="rise"><span>A reader</span>What do you do when the hour gets interrupted?</li>
           </ul>
         </div>
@@ -180,7 +179,7 @@ const questions = [
 
   <section id="extensible" class="dark">
     <div class="wrap">
-      <SectionHead title="Stop working around the platform.">Platforms like Substack are designed around the platform’s interests, so your ideas wait until they suit the platform. Semipress is open source and yours to change. The only limit is what you can imagine.</SectionHead>
+      <SectionHead title="Let’s say no to closed platforms.">Platforms like Substack are designed around the platform’s interests, so your ideas wait until they suit the platform. Semipress is open source and yours to change. The only limit is what you can imagine.</SectionHead>
       <div class="compare">
         <div class="limits">
           <h3>On Substack</h3>
@@ -202,7 +201,7 @@ const questions = [
 
   <section id="ai">
     <div class="wrap">
-      <SectionHead title="Use AI. Don’t feed it.">AI can take the tedious work off your hands without taking your writing as payment.</SectionHead>
+      <SectionHead title="Let’s make AI work for us, not the other way around.">Generative AI is an incredible piece of technology that we must use to our advantage, while preventing Big AI from training its models on our work without compensation.</SectionHead>
       <div class="split">
         <div class="gold">
           <h3>AI works for you</h3>
@@ -220,9 +219,16 @@ const questions = [
 
   <section id="stack" class="aqua">
     <div class="wrap">
-      <SectionHead title="Know your stack before you start.">You need a Mac or Windows PC and Claude Code. Claude helps you add everything else along the way, in accounts that belong to you. <a href="/how-it-works/">See how it works</a></SectionHead>
+      <SectionHead title="Know the stack before you start.">You need a Mac or Windows PC and Claude Code. Claude helps you add everything else along the way, in accounts that belong to you. <a href="/setup/">See how setup works</a></SectionHead>
       <ul class="stack">{stack.map(([name, role, cost, colour]) => <li class={colour || undefined}><strong>{name}</strong><span>{role}</span><b>{cost}</b></li>)}</ul>
-      <p class="after-stack">Sending a newsletter? Keep the email tool you already use, or choose any other. An extension to send newsletters straight from Semipress is coming soon.</p>
+      <p class="after-stack">One click copies a post with the formatting and diagrams, ready to paste wherever you send newsletters from. Newsletter extensions are coming soon to Semipress.</p>
+    </div>
+  </section>
+
+  <section class="teal band">
+    <div class="wrap">
+      <p>Want a hand? Get set up one-on-one, or book a call to talk it through.</p>
+      <a class="btn" href="/help/">Get help</a>
     </div>
   </section>
 

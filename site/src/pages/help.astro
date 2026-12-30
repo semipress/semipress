@@ -1,0 +1,103 @@
+---
+// Paid help from the person who built Semipress. The free setup stays the main path everywhere else.
+import Marketing from "../layouts/Marketing.astro";
+import SectionHead from "../components/SectionHead.astro";
+
+// Lengths and prices of the call are set on this booking page, so they aren't repeated here.
+const booking = "https://cal.com/astorik/semipress-support";
+// Set to false when the call's price goes up: it takes the launch offer off the page.
+const launchOffer = true;
+const linkedin = "https://www.linkedin.com/in/icanautomate";
+
+const learn = [
+  ["Your files", "Where your writing lives, and how to keep a safe copy of it."],
+  ["Your Studio", "How to write, make visuals and publish from your own computer."],
+  ["Your database and site", "What each one does, and how a post gets from your computer to your readers."],
+  ["Working with Claude", "How to ask for a change, check it, and put it right if it goes wrong."],
+  ["Updates", "How to keep Semipress up to date without touching your writing."],
+];
+const notes = [
+  ["You don’t need to pay", "Semipress is free and open source. The guided setup takes a couple of hours, and you can do it on your own."],
+  ["Your accounts stay yours", "You sign up for each service yourself. I never ask for your passwords or keys."],
+  ["What you pay others", "You need a paid Claude plan and, if you want your own address, a domain. The database and hosting have free plans."],
+  ["Moving a large archive", "If you have years of posts to bring over, mention it in the form and I’ll include the move in your quote."],
+];
+---
+<Marketing
+  title="Help: set up Semipress with the person who built it"
+  description="Set up Semipress together and learn how it works end to end, or get your questions answered on a one-on-one call."
+  current="help"
+>
+  <section class="hero help">
+    <div class="wrap">
+      <h1>Get help from the person who built it.</h1>
+      <p class="lead">I’m Arpit and I built Semipress for my own publication, Semitechnicals. I've used all publishing platform extensively but none of them make sense anymore. We're in the ownership era of software and I'd love to help set yours up.</p>
+      <div class="actions">
+        <a class="btn" href="#setup-together">Set it up together</a>
+        <a class="btn quiet" href="#call">Book a paid call</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="setup-together" class="teal">
+    <div class="wrap together">
+      <div class="pitch">
+        <h2>Set it up together.</h2>
+        <p class="price">From $500 <span>quoted for what you need</span></p>
+        <p>We go from an empty folder to a live site on your own domain, one-on-one. You make every decision, and I explain what’s happening and why.</p>
+        <p><strong>You end up with more than a site.</strong> You’ll know how the whole system works, end to end, so you can run it, change it and build on it without me.</p>
+        <a class="btn" href="#tell-me">Ask about a setup</a>
+      </div>
+      <div class="panel lessons">
+        <h3>What you’ll understand by the end</h3>
+        <ul>{learn.map(([name, what]) => <li><strong>{name}</strong>{what}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="call" class="aqua">
+    <div class="wrap talk">
+      <div>
+        <h2>Talk it through.</h2>
+        <p class="price">One-on-one call{launchOffer && <b class="tag">Launch offer</b>}</p>
+      </div>
+      <div>
+        <p>Bring whatever’s on your mind: how something works, whether Semipress suits you, where you’re stuck, or what you’d like to customize. We’ll go through it together.</p>
+        <a class="btn" href={booking}>See times and prices</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="good-to-know">
+    <div class="wrap">
+      <SectionHead title="Good to know.">A few things worth knowing, so there are no surprises.</SectionHead>
+      <ul class="points" style="--min:240px">{notes.map(([name, what]) => <li><h3>{name}</h3>{what}</li>)}</ul>
+    </div>
+  </section>
+
+  <section id="tell-me" class="gold">
+    <div class="wrap ask-me">
+      <div>
+        <h2>Tell me about your publication.</h2>
+        <p>Fill in the form and I’ll reply by email. If it looks like a good fit, we’ll take it from there.</p>
+        <p>Don’t like forms? That’s fine too.</p>
+        <a class="btn quiet" href={linkedin}>Message me on LinkedIn</a>
+      </div>
+      <!-- Netlify finds this form when it builds the site and collects what people send. It doesn't work on localhost. -->
+      <form class="panel" name="help" method="POST" action="/help/thanks/" data-netlify="true" data-netlify-honeypot="website">
+        <input type="hidden" name="form-name" value="help" />
+        <p hidden><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off" /></label></p>
+        <div class="pair">
+          <div><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required /></div>
+          <div><label for="f-email">Your email</label><input id="f-email" name="email" type="email" autocomplete="email" required /></div>
+        </div>
+        <label for="f-where">Where do you publish now?</label>
+        <input id="f-where" name="publishes-at" placeholder="A link, or “nowhere yet”" />
+        <label for="f-about">What do you write about, and what do you want your site to do?</label>
+        <textarea id="f-about" name="about" rows="5" required></textarea>
+        <button class="btn" type="submit">Send</button>
+        <p class="fine">I only use these details to reply to you.</p>
+      </form>
+    </div>
+  </section>
+</Marketing>

@@ -1,6 +1,6 @@
 # semipress.ink
 
-The landing page (`/`), How it works (`/how-it-works/`) and the documentation (`/docs`), built with [Astro](https://astro.build)
+The landing page (`/`), Setup (`/setup/`), Help (`/help/`) and the documentation (`/docs`), built with [Astro](https://astro.build)
 and [Starlight](https://starlight.astro.build). It is **not** one of the repo's npm workspaces, so
 a writer's `npm ci` never installs it.
 
@@ -9,10 +9,14 @@ copies the pages listed in `scripts/convert.mjs` into `src/content/docs/docs/gen
 Git), adding the frontmatter and fixing links. To add a page: write `docs/<name>.md`, add it to
 `PAGES` in `scripts/convert.mjs` and to the sidebar in `astro.config.mjs`.
 
-The landing page and How it works share `src/layouts/Marketing.astro` (menu, footer, setup guide) and
+The landing page, Setup and Help share `src/layouts/Marketing.astro` (menu, footer, setup guide) and
 `src/styles/marketing.css`. The setup prompt lives in `src/setup-prompt.mjs` and a test keeps it the
-same as the one in the repo's README. The Studio pictures in `public/shots/` show a made-up
-publication, never a real one.
+same as the one in the repo's README. The logo mark is `public/favicon.svg`, used in
+the menu, the docs and the browser tab. The Studio pictures in `public/shots/` show a made-up
+publication, never a real one. The paid call is booked and paid for on Cal.com,
+where its lengths and prices are set; the link is at the top of `src/pages/help.astro`. The form on that page is collected
+by Netlify Forms: turn on form detection for the site there, and an email notification for new entries.
+It can only be tested on the deployed site.
 
 ```bash
 cd site
@@ -23,6 +27,6 @@ npm test
 ```
 
 Unlisted until launch: every page says `noindex`. Remove that line in `astro.config.mjs` (and the
-one in `src/layouts/Marketing.astro`, which covers the landing page and How it works) when the
+one in `src/layouts/Marketing.astro`, which covers the landing page, Setup and Help) when the
 site goes public. Deploy on Netlify with the base
 directory set to `site` (see `netlify.toml`).
