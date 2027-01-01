@@ -91,6 +91,11 @@ test("the logo is in the menu and the same mark is the browser tab icon, in the 
   assert.match(read("../astro.config.mjs"), /logo: \{ src: "\.\/public\/favicon\.svg"/);
 });
 
+test("the docs load the heading font their styles ask for", () => {
+  assert.match(read("../src/styles/theme.css"), /h1, h2, h3[^{]*\{ font-family: "Source Serif 4"/);
+  assert.match(read("../astro.config.mjs"), /fonts\.googleapis\.com\/css2\?family=Source\+Serif\+4/);
+});
+
 test("search engines may list every page except the form's thank-you page", () => {
   assert.match(layout, /\{unlisted && <meta name="robots" content="noindex" \/>\}/);
   assert.match(read("../src/pages/help/thanks.astro"), /<Marketing\b[^>]*\bunlisted\b/);

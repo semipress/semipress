@@ -12,6 +12,12 @@ export default defineConfig({
       title: "Semipress",
       logo: { src: "./public/favicon.svg", alt: "" },
       description: "Semipress is a free, open-source publishing toolkit every writer deserves. This is its documentation.",
+      // The heading font in styles/theme.css.
+      head: [
+        { tag: "link", attrs: { rel: "preconnect", href: "https://fonts.googleapis.com" } },
+        { tag: "link", attrs: { rel: "preconnect", href: "https://fonts.gstatic.com", crossorigin: true } },
+        { tag: "link", attrs: { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" } },
+      ],
       social: [{ icon: "github", label: "GitHub", href: "https://github.com/semipress/semipress" }],
       editLink: { baseUrl: "https://github.com/semipress/semipress/edit/main/" },
       customCss: ["./src/styles/theme.css"],
