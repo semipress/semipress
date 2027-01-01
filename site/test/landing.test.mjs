@@ -96,6 +96,15 @@ test("the docs load the heading font their styles ask for", () => {
   assert.match(read("../astro.config.mjs"), /fonts\.googleapis\.com\/css2\?family=Source\+Serif\+4/);
 });
 
+test("the style guide's colours match the code", () => {
+  const guide = read("../../docs/style-guide.md");
+  const rows = (css, names) => names.map((n) => [n, css.match(new RegExp(`--${n}: (#[0-9a-f]{6})`))[1]]);
+  const site = rows(read("../src/styles/marketing.css"), ["teal", "gold", "ink", "aqua", "paper"]);
+  for (const [name, hex] of site) assert.match(guide, new RegExp(`\\(\`--${name}\`\\) \\| \`${hex}\``), name);
+  const studio = rows(read("../../web/app/globals.css"), ["color-paper", "color-ink", "color-muted", "color-accent"]);
+  for (const [name, hex] of studio) assert.match(guide, new RegExp(`\\(\`${name.slice(6)}\`\\) \\| \`${hex}\``), name);
+});
+
 test("search engines may list every page except the form's thank-you page", () => {
   assert.match(layout, /\{unlisted && <meta name="robots" content="noindex" \/>\}/);
   assert.match(read("../src/pages/help/thanks.astro"), /<Marketing\b[^>]*\bunlisted\b/);
